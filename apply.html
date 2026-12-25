@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APPLICATION | Solomon Kin Records LLC Submission Engine</title>
+    <meta name="description" content="Submit Talent — pitch a registered synthetic star to a production under the Solomon Kin Records 20/80 Global Licensing Standard.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="APPLICATION | Solomon Kin Records LLC Submission Engine">
+    <meta property="og:description" content="Submit Talent — pitch a registered synthetic star to a production under the Solomon Kin Records 20/80 Global Licensing Standard.">
+    <meta property="og:url" content="https://castaistars.com/apply.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="APPLICATION | Solomon Kin Records LLC Submission Engine">
+    <meta name="twitter:description" content="Submit Talent — pitch a registered synthetic star to a production under the Solomon Kin Records 20/80 Global Licensing Standard.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -91,8 +104,78 @@
         .text-cyan-fixed { color: #00e5ff !important; }
         .text-sub-heavy { color: #333 !important; font-weight: 800; }
     </style>
+
+    <style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+        }
+    </style>
 </head>
 <body>
+    <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav">
+        <a href="index.html">Home</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="studio-portal.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="dashboard.html">Creator Console</a>
+        <a href="community.html">Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+
 
     <nav class="supreme-header">
         <div class="flex items-center">
@@ -117,7 +200,12 @@
         </div>
 
         <div class="apply-card">
-            <form action="dashboard.html" method="GET">
+            <form action="https://formsubmit.co/infobus@solomonkinllc.com" method="POST">
+                    <input type="hidden" name="_subject" value="CASTAISTARS — Identity Pitch (Apply)">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="true">
+                    <input type="hidden" name="_next" value="https://castaistars.com/success.html">
+                    <input type="text" name="_honey" style="display:none">
                 
                 <div class="section-header">
                     <h4 class="section-title">01. Submission Targeting</h4>
@@ -125,7 +213,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
                     <div class="input-group">
                         <label class="input-label">Select Registered Star in Network</label>
-                        <select class="input-field" required>
+                        <select class="input-field" required name="registered_star">
                             <option value="">-- Choose Your Verified Asset --</option>
                             <option>Vester Neo (vSSN: 774-XX-2026)</option>
                             <option>RDA Disruption (vSSN: 102-XX-2026)</option>
@@ -137,7 +225,7 @@
                     </div>
                     <div class="input-group">
                         <label class="input-label">Project Target / Role ID</label>
-                        <input type="text" placeholder="Enter the Production Title or Agency Brief ID..." class="input-field" required>
+                        <input type="text" placeholder="Enter the Production Title or Agency Brief ID..." name="project_target" class="input-field" required>
                     </div>
                 </div>
 
@@ -147,23 +235,23 @@
                 <div class="mb-12">
                     <label class="input-label">Define Character Genre / Essence (Select Multi)</label>
                     <div class="badge-grid">
-                        <input type="checkbox" id="g1" class="badge-checkbox"><label for="g1" class="badge-label">Cyber-Noir</label>
-                        <input type="checkbox" id="g2" class="badge-checkbox"><label for="g2" class="badge-label">High-Fantasy</label>
-                        <input type="checkbox" id="g3" class="badge-checkbox"><label for="g3" class="badge-label">Modern-Luxe</label>
-                        <input type="checkbox" id="g4" class="badge-checkbox"><label for="g4" class="badge-label">Gritty-Survival</label>
-                        <input type="checkbox" id="g5" class="badge-checkbox"><label for="g5" class="badge-label">Synthetic-Pop</label>
-                        <input type="checkbox" id="g6" class="badge-checkbox"><label for="g6" class="badge-label">Historical-Auth</label>
+                        <input type="checkbox" id="g1" name="genre" value="Cyber-Noir" class="badge-checkbox"><label for="g1" class="badge-label">Cyber-Noir</label>
+                        <input type="checkbox" id="g2" name="genre" value="High-Fantasy" class="badge-checkbox"><label for="g2" class="badge-label">High-Fantasy</label>
+                        <input type="checkbox" id="g3" name="genre" value="Modern-Luxe" class="badge-checkbox"><label for="g3" class="badge-label">Modern-Luxe</label>
+                        <input type="checkbox" id="g4" name="genre" value="Gritty-Survival" class="badge-checkbox"><label for="g4" class="badge-label">Gritty-Survival</label>
+                        <input type="checkbox" id="g5" name="genre" value="Synthetic-Pop" class="badge-checkbox"><label for="g5" class="badge-label">Synthetic-Pop</label>
+                        <input type="checkbox" id="g6" name="genre" value="Historical-Auth" class="badge-checkbox"><label for="g6" class="badge-label">Historical-Auth</label>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
                     <div class="input-group">
                         <label class="input-label">Custom Genre / Archetype (Other)</label>
-                        <input type="text" placeholder="Detail your character's unique niche..." class="input-field" required>
+                        <input type="text" placeholder="Detail your character's unique niche..." name="custom_genre" class="input-field" required>
                     </div>
                     <div class="input-group">
                         <label class="input-label">Vocal Disposition / Mood</label>
-                        <input type="text" placeholder="e.g. Melancholic, Aggressive, Whispering..." class="input-field" required>
+                        <input type="text" placeholder="e.g. Melancholic, Aggressive, Whispering..." name="vocal_disposition" class="input-field" required>
                     </div>
                 </div>
 
@@ -172,7 +260,7 @@
                 </div>
                 <div class="input-group mb-12">
                     <label class="input-label">Complete Personality & Physical Profile</label>
-                    <textarea required placeholder="Describe birth motivations, physical limitations, and emotional triggers. Provide the Director with the full soul of the asset." class="input-field h-44"></textarea>
+                    <textarea required placeholder="Describe birth motivations, physical limitations, and emotional triggers. Provide the Director with the full soul of the asset." name="attribute_manifest" class="input-field h-44"></textarea>
                 </div>
 
                 <div class="section-header">
@@ -180,23 +268,23 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                     <div class="input-group">
-                        <label class="input-label">Vocal Audition (WAV)</label>
-                        <input type="file" class="input-field py-3 text-xs" required>
+                        <label class="input-label">Vocal Audition (WAV) — Asset Link</label>
+                        <input type="url" name="vocal_audition_link" class="input-field py-3 text-xs" placeholder="Paste a share link (Drive / Dropbox / WeTransfer)" required>
                     </div>
                     <div class="input-group">
-                        <label class="input-label">Visual Reel (MP4)</label>
-                        <input type="file" class="input-field py-3 text-xs" required>
+                        <label class="input-label">Visual Reel (MP4) — Asset Link</label>
+                        <input type="url" name="visual_reel_link" class="input-field py-3 text-xs" placeholder="Paste a share link (Drive / Dropbox / WeTransfer)" required>
                     </div>
                     <div class="input-group">
-                        <label class="input-label">MoCap Data (Optional)</label>
-                        <input type="file" class="input-field py-3 text-xs">
+                        <label class="input-label">MoCap Data (Optional) — Asset Link</label>
+                        <input type="url" name="mocap_link" class="input-field py-3 text-xs" placeholder="Paste a share link (FBX / BVH)">
                         <p class="text-[9px] font-black uppercase text-gray-800 mt-2">FBX / BVH Files</p>
                     </div>
                 </div>
 
                 <div class="bg-black p-10 rounded-xl border-l-[12px] border-cyan-400 mb-12 shadow-2xl">
                     <label class="flex items-start gap-6 cursor-pointer">
-                        <input type="checkbox" class="mt-1 w-6 h-6 accent-cyan-400" required>
+                        <input type="checkbox" name="authorization" value="Accepted — 20/80 Sovereign Split" class="mt-1 w-6 h-6 accent-cyan-400" required>
                         <span class="text-[12px] font-black text-white-fixed uppercase leading-relaxed tracking-wider">
                             I authorize this submission. I verify authorship and agree to the <span class="text-cyan-400">Solomon Kin Records LLC</span> 20/80 Global Licensing Standard for this specific pitch.
                         </span>

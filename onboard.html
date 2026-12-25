@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SYNTHESIS INITIALIZATION | CASTAISTARS</title>
+    <meta name="description" content="Start Synthesis — register a new AI character: identity DNA, protocol specs, and voice-sample anchoring — the first step to a Genesis Record and vSSN.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="SYNTHESIS INITIALIZATION | CASTAISTARS">
+    <meta property="og:description" content="Start Synthesis — register a new AI character: identity DNA, protocol specs, and voice-sample anchoring — the first step to a Genesis Record and vSSN.">
+    <meta property="og:url" content="https://castaistars.com/onboard.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SYNTHESIS INITIALIZATION | CASTAISTARS">
+    <meta name="twitter:description" content="Start Synthesis — register a new AI character: identity DNA, protocol specs, and voice-sample anchoring — the first step to a Genesis Record and vSSN.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -56,14 +69,84 @@
         }
         .btn-next:hover { background: #00e5ff; color: #000; border-color: #00e5ff; }
     </style>
+
+    <style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+        }
+    </style>
 </head>
 <body>
+    <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav">
+        <a href="index.html">Home</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="studio-portal.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="dashboard.html">Creator Console</a>
+        <a href="community.html">Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+
 
     <div class="onboard-axiom">Asset Synthesis Protocol // Secure Identity Extension</div>
 
     <nav class="supreme-header">
         <a href="index.html">
-            <img src="castaistars.png" class="supreme-logo" alt="Logo">
+            <img src="castaistars.png" class="supreme-logo" alt="CASTAISTARS">
         </a>
         <div class="text-[10px] font-black uppercase tracking-widest text-cyan-400">Step 01: DNA Initialization</div>
     </nav>
@@ -80,15 +163,30 @@
                 <h2 class="text-7xl md:text-8xl font-black uppercase tracking-tighter leading-[0.85]">Define the <br><span class="italic text-cyan-600">Extension.</span></h2>
             </header>
 
-            <form action="dashboard.html" method="POST">
+            <form action="https://formsubmit.co/infobus@solomonkinllc.com" method="POST">
+                    <input type="hidden" name="_subject" value="CASTAISTARS — New Character Registration (Onboard)">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="true">
+                    <input type="hidden" name="_next" value="https://castaistars.com/success.html">
+                    <input type="text" name="_honey" style="display:none">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <label class="lab-label">Creator Name</label>
+                        <input type="text" name="creator_name" class="lab-input" placeholder="Your Full Name" required>
+                    </div>
+                    <div>
+                        <label class="lab-label">Creator Email</label>
+                        <input type="email" name="creator_email" class="lab-input" placeholder="you@studio.com" required>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                     <div>
                         <label class="lab-label">Synthetic Name</label>
-                        <input type="text" class="lab-input" placeholder="e.g. CYAN ECLIPSE" required>
+                        <input type="text" class="lab-input" placeholder="e.g. CYAN ECLIPSE" name="synthetic_name" required>
                     </div>
                     <div>
                         <label class="lab-label">Market Classification</label>
-                        <select class="lab-input">
+                        <select class="lab-input" name="market_classification">
                             <option>High-Fidelity Cinema Hero</option>
                             <option>Electronic Vocal Asset</option>
                             <option>Meta-Brand Ambassador</option>
@@ -101,30 +199,31 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
                             <label class="lab-label text-[8px]">Vocal Texture</label>
-                            <input type="text" class="lab-input" placeholder="e.g. Raspy / Silk">
+                            <input type="text" class="lab-input" placeholder="e.g. Raspy / Silk" name="vocal_texture">
                         </div>
                         <div>
                             <label class="lab-label text-[8px]">Eye Color DNA</label>
-                            <input type="text" class="lab-input" placeholder="e.g. Emerald / Void">
+                            <input type="text" class="lab-input" placeholder="e.g. Emerald / Void" name="eye_color_dna">
                         </div>
                         <div>
                             <label class="lab-label text-[8px]">Height / Vessel</label>
-                            <input type="text" class="lab-input" placeholder="e.g. 5'11 Athletic">
+                            <input type="text" class="lab-input" placeholder="e.g. 5'11 Athletic" name="height_vessel">
                         </div>
                     </div>
                     
                     <label class="lab-label">Temperament & Persona Archetype</label>
-                    <textarea class="lab-input h-24" placeholder="e.g. Stoic, aggressive, futuristic, melancholic..."></textarea>
+                    <textarea class="lab-input h-24" placeholder="e.g. Stoic, aggressive, futuristic, melancholic..." name="temperament"></textarea>
                 </div>
 
-                <label class="lab-label">Voice Sample Archive (WAV/FLAC Only)</label>
-                <div class="upload-zone mb-10">
-                    <p class="text-[11px] font-black uppercase tracking-widest text-gray-400">Initialize Vocal Sync // Drag & Drop</p>
-                </div>
+                <label class="lab-label">Voice Sample Link (WAV/FLAC)</label>
+                <input type="url" name="voice_sample_link" class="lab-input" placeholder="Paste a share link — Drive / Dropbox / WeTransfer" required>
+                <label class="lab-label">Visual Anchor Link (Portrait / Reel)</label>
+                <input type="url" name="visual_anchor_link" class="lab-input" placeholder="Paste a share link to your portrait or reel">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-10">Assets are submitted as links — the agency archives your stems on approval and issues your vSSN.</p>
 
                 <div class="flex justify-between items-center">
                     <a href="index.html" class="text-[10px] font-black uppercase text-gray-400 hover:text-black">Cancel Session</a>
-                    <button type="submit" class="btn-next">Initialize Phase 02</button>
+                    <button type="submit" class="btn-next">Submit Phase 01 Registration</button>
                 </div>
             </form>
         </div>

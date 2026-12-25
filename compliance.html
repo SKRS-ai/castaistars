@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>vSSN HUB | On-Chain Synthetic Identity Registry</title>
+    <meta name="description" content="vSSN Compliance Hub — how Voice Social Security Numbers, synthetic birth certificates, and on-chain anchoring protect AI characters.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="vSSN HUB | On-Chain Synthetic Identity Registry">
+    <meta property="og:description" content="vSSN Compliance Hub — how Voice Social Security Numbers, synthetic birth certificates, and on-chain anchoring protect AI characters.">
+    <meta property="og:url" content="https://castaistars.com/compliance.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="vSSN HUB | On-Chain Synthetic Identity Registry">
+    <meta name="twitter:description" content="vSSN Compliance Hub — how Voice Social Security Numbers, synthetic birth certificates, and on-chain anchoring protect AI characters.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -94,8 +107,78 @@
         .btn-black { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; }
         .btn-black:hover { background: #00e5ff; color: #000; transform: translateY(-2px); }
     </style>
+
+    <style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+        }
+    </style>
 </head>
 <body>
+    <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav">
+        <a href="index.html">Home</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="studio-portal.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="dashboard.html">Creator Console</a>
+        <a href="community.html">Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+
 
     <nav class="supreme-header">
         <div class="flex items-center">
@@ -196,203 +279,3 @@
 
 </body>
 </html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>vSSN HUB | On-Chain Synthetic Identity Registry</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
-
-        /* HEADER: Locked 80px Height */
-        .supreme-header {
-            background-color: #000;
-            position: sticky;
-            top: 0;
-            z-index: 10000;
-            border-bottom: 1px solid #1a1a1a;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 80px; 
-        }
-
-        .supreme-logo {
-            height: 300px;
-            width: auto;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            left: 2rem;
-            z-index: 10001;
-            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
-            pointer-events: none;
-        }
-
-        /* HUB WORKSPACE: Tan Linen Professional Environment */
-        .hub-workspace {
-            background-color: #F5F5DC; 
-            color: #111;
-            padding: 180px 2rem 100px 2rem; 
-            position: relative;
-        }
-
-        /* CERTIFICATE ENHANCEMENT: Blockchain Integrated */
-        .certificate-preview {
-            background: #fff;
-            border: 2px solid #d4d4b8;
-            padding: 4rem;
-            max-width: 650px;
-            margin: 0 auto;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
-            position: relative;
-            background-image: radial-gradient(#F5F5DC 0.8px, transparent 0.8px);
-            background-size: 24px 24px;
-        }
-
-        .blockchain-tag {
-            background: #000;
-            color: #00e5ff;
-            font-size: 8px;
-            font-weight: 900;
-            padding: 4px 10px;
-            border-radius: 4px;
-            position: absolute;
-            top: 40px;
-            right: 40px;
-            letter-spacing: 2px;
-        }
-
-        .seal-gold {
-            position: absolute;
-            bottom: 3rem;
-            right: 3rem;
-            width: 110px;
-            height: 110px;
-            background: #00e5ff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            font-weight: 900;
-            text-transform: uppercase;
-            color: #000;
-            border: 5px double #000;
-            box-shadow: 0 0 20px rgba(0,229,255,0.3);
-            text-align: center;
-            line-height: 1;
-        }
-
-        .btn-black { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; }
-        .btn-black:hover { background: #00e5ff; color: #000; transform: translateY(-2px); }
-    </style>
-</head>
-<body>
-
-    <nav class="supreme-header">
-        <div class="flex items-center">
-            <a href="index.html" class="relative block w-[320px]">
-                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
-            </a>
-            <div class="hidden xl:flex gap-12 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
-                <a href="index.html" class="hover:text-white transition">Backlot</a>
-                <a href="backlot.html" class="hover:text-white transition">Talent</a>
-                <a href="compliance.html" class="text-cyan-400 border-b-2 border-cyan-400 pb-1">vSSN Hub</a>
-            </div>
-        </div>
-        <div class="flex items-center gap-6">
-            <a href="dashboard.html" class="bg-white text-black text-[9px] font-black uppercase tracking-widest px-8 py-3 rounded hover:bg-cyan-500 transition">Log Entry</a>
-        </div>
-    </nav>
-
-    <section class="hub-workspace">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            
-            <div>
-                <h3 class="text-[11px] font-black text-cyan-600 uppercase tracking-[0.5em] mb-6 underline decoration-2">Digital Sovereign Hub</h3>
-                <h2 class="text-7xl font-black tracking-tighter mb-8 leading-[0.9]">Immutable <br><span class="italic text-gray-800">Authorship.</span></h2>
-                <p class="text-lg text-gray-700 mb-10 leading-relaxed font-medium">
-                    Every vSSN registration is hard-coded into the **Solomon Kin Records LLC** blockchain profile on OpenSea. We bridge synthetic identity with decentralized security, ensuring your character’s likeness and voice remain yours—forever.
-                </p>
-                
-                <div class="grid grid-cols-1 gap-4 mb-12">
-                    <div class="flex items-center gap-6 bg-white/40 p-6 rounded-xl border border-white/60">
-                        <span class="text-3xl">🔗</span>
-                        <div>
-                            <h4 class="font-black uppercase text-xs tracking-widest">OpenSea / Blockchain Secured</h4>
-                            <p class="text-[11px] text-gray-500 mt-1 uppercase font-bold">Immutable minting of the vSSN & Likeness.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-6 bg-white/40 p-6 rounded-xl border border-white/60">
-                        <span class="text-3xl">🏛️</span>
-                        <div>
-                            <h4 class="font-black uppercase text-xs tracking-widest">Solomon Kin Media Profile</h4>
-                            <p class="text-[11px] text-gray-500 mt-1 uppercase font-bold">100% legal backing & global distribution rights.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="accounts.html" class="btn-black px-14 py-6 text-[11px] uppercase tracking-[0.4em] inline-block shadow-2xl">Initialize On-Chain Minting</a>
-            </div>
-
-            <div class="flex flex-col items-center">
-                <div class="certificate-preview">
-                    <div class="blockchain-tag">GENESIS NFT VERIFIED</div>
-
-                    <div class="text-center border-b-2 border-gray-100 pb-8 mb-10 mt-6">
-                        <h5 class="text-[10px] font-black uppercase tracking-[0.6em] text-gray-400 mb-3">Solomon Kin Records LLC Media Group</h5>
-                        <h6 class="text-3xl font-black italic tracking-tighter">Synthetic Birth Certificate</h6>
-                    </div>
-                    
-                    <div class="space-y-8">
-                        <div class="grid grid-cols-2 gap-10">
-                            <div>
-                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Persona Identity</label>
-                                <p class="text-sm font-black border-b border-gray-100 uppercase">Vester Neo</p>
-                            </div>
-                            <div>
-                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">vSSN Ledger ID</label>
-                                <p class="text-sm font-black border-b border-gray-100 text-cyan-600 font-mono">0x774...2026</p>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Human Author / Blockchain Wallet</label>
-                            <p class="text-sm font-black border-b border-gray-100 italic">[Linked OpenSea Profile]</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-10">
-                            <div>
-                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Likeness Auth</label>
-                                <p class="text-sm font-black border-b border-gray-100 uppercase">ERC-721 Secured</p>
-                            </div>
-                            <div>
-                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Vocal DNA Code</label>
-                                <p class="text-sm font-black border-b border-gray-100 font-mono text-[11px]">VERIFIED (Grit-B)</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-16 text-[9px] font-bold uppercase text-gray-400 leading-tight border-t border-gray-100 pt-8 italic">
-                        <p>This document certifying the on-chain registration of synthetic assets is protected under the 100% Master Rights protocol of Solomon Kin Records LLC.</p>
-                    </div>
-
-                    <div class="seal-gold">vSSN<br>BLOCKCHAIN<br>2026</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-40 bg-black text-center border-t border-white/5">
-        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-24 opacity-80 grayscale">
-        <p class="text-[11px] text-gray-900 uppercase tracking-[2em] font-bold italic">© 2026 Solomon Kin Records LLC | Media Group</p>
-    </footer>
-
-</body>
-</html>
-
