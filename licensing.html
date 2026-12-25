@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER PROTOCOL | Solomon Kin Records LLC, Media Group</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
+
+        /* HEADER: Locked 80px */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+        }
+
+        .legal-workspace {
+            background-color: #F5F5DC; 
+            color: #000;
+            padding: 160px 2rem 100px 2rem; 
+        }
+
+        /* THE DOWNLOADABLE DOCUMENT BOX */
+        #protocol-document {
+            background: #fff;
+            border: 1px solid #e2e2c7;
+            padding: 6rem;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+            position: relative;
+            color: #000 !important;
+        }
+
+        .seal-emboss {
+            position: absolute;
+            top: 4rem;
+            right: 4rem;
+            width: 100px;
+            height: 100px;
+            border: 4px double #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            transform: rotate(-15deg);
+            opacity: 0.2;
+        }
+
+        .clause-title { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 15px; display: inline-block; }
+        .legal-para { font-size: 13px; line-height: 1.8; margin-bottom: 25px; font-weight: 500; }
+
+        .btn-download { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; width: 100%; padding: 1.5rem; font-size: 11px; text-transform: uppercase; letter-spacing: 4px; cursor: pointer; border: none; }
+        .btn-download:hover { background: #00e5ff; color: #000; transform: translateY(-3px); }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: #fff !important; }
+            .supreme-header, .btn-download, footer { display: none !important; }
+            #protocol-document { border: none !important; box-shadow: none !important; width: 100% !important; padding: 0 !important; }
+            .legal-workspace { padding: 0 !important; background: #fff !important; }
+        }
+
+        h1, h2, h3, h4, p, span, strong { color: #000 !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-10 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
+                <a href="dashboard.html" class="hover:text-cyan-400 transition text-white">Backlot</a>
+                <a href="licensing.html" class="hover:text-cyan-400 transition text-white">Protocol</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="legal-workspace">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h2 class="text-7xl font-black tracking-tighter mb-4 text-black uppercase leading-none">Global <span class="italic text-gray-400">Master.</span></h2>
+            <p class="text-sm font-black text-black uppercase tracking-[0.5em]">The 20/80 Sovereign Asset License.</p>
+        </div>
+
+        <div id="protocol-document">
+            <div class="seal-emboss">Solomon Kin<br>Authorized<br>2026</div>
+
+            <div class="mb-16">
+                <h3 class="text-2xl font-black uppercase italic tracking-tighter mb-2">Solomon Kin Records LLC, Media Group</h3>
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Media Group Division | Synthetic Rights Dept.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">I. Identity Genesis</h4>
+                <p class="legal-para">The Synthetic Individual ("Persona") birthed under this protocol is legally recognized as a singular asset, anchored by a unique Voice Social Security Number (vSSN). Solomon Kin Records LLC provides the replicable architecture for this identity to exist within global cinema, gaming, and digital marketplaces.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">II. Vocal & Visual Pairing</h4>
+                <p class="legal-para">This protocol guarantees the Localization of Audio Voice to the Character Likeness. We take pride in the birthing properties of the individual; therefore, the audio DNA and visual mesh are legally inseparable under the 100% Master Ownership protection of Solomon Kin Records LLC.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">III. The 20/80 Sovereign Split</h4>
+                <p class="legal-para">The Human Creator ("Parent") shall retain eighty percent (80%) of all net revenue generated by the Persona's licensing activities. Solomon Kin Records LLC shall retain twenty percent (20%) for maintenance of the Genesis Blockchain Record, vSSN Registry security, and global production brokering.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">IV. Legal Finality</h4>
+                <p class="legal-para">Acceptance of this protocol via the Solomon Kin Registry constitutes a binding legal agreement. The Persona's presence on the OpenSea Genesis Ledger serves as the primary and final proof of authorship in any jurisdiction.</p>
+            </div>
+
+            <div class="mt-20 flex justify-between items-end border-t-2 border-black pt-8">
+                <div>
+                    <p class="text-[9px] font-black uppercase mb-1">Authenticated By</p>
+                    <p class="text-lg font-black italic">NMMMB</p>
+                    <p class="text-[8px] font-bold text-gray-400 uppercase">CEO & Founder, Solomon Kin Records LLC, Media Group</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[9px] font-black uppercase mb-1">System Date</p>
+                    <p class="text-sm font-bold font-mono">FEB 27, 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[900px] mx-auto mt-12">
+            <button onclick="window.print()" class="btn-download">Generate & Download Protocol PDF</button>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-20 opacity-80 grayscale">
+        <p class="text-[12px] text-gray-700 uppercase tracking-[2em] font-bold italic">© 2026 Solomon Kin Records LLC, Media Group</p>
+    </footer>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER PROTOCOL | Solomon Kin Records LLC, Media Group</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
+
+        /* HEADER: Locked 80px */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+        }
+
+        .legal-workspace {
+            background-color: #F5F5DC; 
+            color: #000;
+            padding: 160px 2rem 100px 2rem; 
+        }
+
+        /* THE DOWNLOADABLE DOCUMENT BOX */
+        #protocol-document {
+            background: #fff;
+            border: 1px solid #e2e2c7;
+            padding: 6rem;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+            position: relative;
+            color: #000 !important;
+        }
+
+        .seal-emboss {
+            position: absolute;
+            top: 4rem;
+            right: 4rem;
+            width: 100px;
+            height: 100px;
+            border: 4px double #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            transform: rotate(-15deg);
+            opacity: 0.2;
+        }
+
+        .clause-title { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 15px; display: inline-block; }
+        .legal-para { font-size: 13px; line-height: 1.8; margin-bottom: 25px; font-weight: 500; }
+
+        .btn-download { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; width: 100%; padding: 1.5rem; font-size: 11px; text-transform: uppercase; letter-spacing: 4px; cursor: pointer; border: none; }
+        .btn-download:hover { background: #00e5ff; color: #000; transform: translateY(-3px); }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: #fff !important; }
+            .supreme-header, .btn-download, footer { display: none !important; }
+            #protocol-document { border: none !important; box-shadow: none !important; width: 100% !important; padding: 0 !important; }
+            .legal-workspace { padding: 0 !important; background: #fff !important; }
+        }
+
+        h1, h2, h3, h4, p, span, strong { color: #000 !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-10 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
+                <a href="dashboard.html" class="hover:text-cyan-400 transition text-white">Backlot</a>
+                <a href="licensing.html" class="hover:text-cyan-400 transition text-white">Protocol</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="legal-workspace">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h2 class="text-7xl font-black tracking-tighter mb-4 text-black uppercase leading-none">Global <span class="italic text-gray-400">Master.</span></h2>
+            <p class="text-sm font-black text-black uppercase tracking-[0.5em]">The 20/80 Sovereign Asset License.</p>
+        </div>
+
+        <div id="protocol-document">
+            <div class="seal-emboss">Solomon Kin<br>Authorized<br>2026</div>
+
+            <div class="mb-16">
+                <h3 class="text-2xl font-black uppercase italic tracking-tighter mb-2">Solomon Kin Records LLC, Media Group</h3>
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Media Group Division | Synthetic Rights Dept.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">I. Identity Genesis</h4>
+                <p class="legal-para">The Synthetic Individual ("Persona") birthed under this protocol is legally recognized as a singular asset, anchored by a unique Voice Social Security Number (vSSN). Solomon Kin Records LLC provides the replicable architecture for this identity to exist within global cinema, gaming, and digital marketplaces.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">II. Vocal & Visual Pairing</h4>
+                <p class="legal-para">This protocol guarantees the Localization of Audio Voice to the Character Likeness. We take pride in the birthing properties of the individual; therefore, the audio DNA and visual mesh are legally inseparable under the 100% Master Ownership protection of Solomon Kin Records LLC.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">III. The 20/80 Sovereign Split</h4>
+                <p class="legal-para">The Human Creator ("Parent") shall retain eighty percent (80%) of all net revenue generated by the Persona's licensing activities. Solomon Kin Records LLC shall retain twenty percent (20%) for maintenance of the Genesis Blockchain Record, vSSN Registry security, and global production brokering.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">IV. Legal Finality</h4>
+                <p class="legal-para">Acceptance of this protocol via the Solomon Kin Registry constitutes a binding legal agreement. The Persona's presence on the OpenSea Genesis Ledger serves as the primary and final proof of authorship in any jurisdiction.</p>
+            </div>
+
+            <div class="mt-20 flex justify-between items-end border-t-2 border-black pt-8">
+                <div>
+                    <p class="text-[9px] font-black uppercase mb-1">Authenticated By</p>
+                    <p class="text-lg font-black italic">NMMMB</p>
+                    <p class="text-[8px] font-bold text-gray-400 uppercase">CEO & Founder, Solomon Kin Records LLC, Media Group</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[9px] font-black uppercase mb-1">System Date</p>
+                    <p class="text-sm font-bold font-mono">FEB 27, 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[900px] mx-auto mt-12">
+            <button onclick="window.print()" class="btn-download">Generate & Download Protocol PDF</button>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-20 opacity-80 grayscale">
+        <p class="text-[12px] text-gray-700 uppercase tracking-[2em] font-bold italic">© 2026 Solomon Kin Records LLC, Media Group</p>
+    </footer>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER PROTOCOL | Solomon Kin Records LLC, Media Group</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
+
+        /* HEADER: Locked 80px */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+        }
+
+        .legal-workspace {
+            background-color: #F5F5DC; 
+            color: #000;
+            padding: 160px 2rem 100px 2rem; 
+        }
+
+        /* THE DOWNLOADABLE DOCUMENT BOX */
+        #protocol-document {
+            background: #fff;
+            border: 1px solid #e2e2c7;
+            padding: 6rem;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+            position: relative;
+            color: #000 !important;
+        }
+
+        .seal-emboss {
+            position: absolute;
+            top: 4rem;
+            right: 4rem;
+            width: 100px;
+            height: 100px;
+            border: 4px double #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            transform: rotate(-15deg);
+            opacity: 0.2;
+        }
+
+        .clause-title { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 15px; display: inline-block; }
+        .legal-para { font-size: 13px; line-height: 1.8; margin-bottom: 25px; font-weight: 500; }
+
+        .btn-download { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; width: 100%; padding: 1.5rem; font-size: 11px; text-transform: uppercase; letter-spacing: 4px; cursor: pointer; border: none; }
+        .btn-download:hover { background: #00e5ff; color: #000; transform: translateY(-3px); }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: #fff !important; }
+            .supreme-header, .btn-download, footer { display: none !important; }
+            #protocol-document { border: none !important; box-shadow: none !important; width: 100% !important; padding: 0 !important; }
+            .legal-workspace { padding: 0 !important; background: #fff !important; }
+        }
+
+        h1, h2, h3, h4, p, span, strong { color: #000 !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-10 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
+                <a href="dashboard.html" class="hover:text-cyan-400 transition text-white">Backlot</a>
+                <a href="licensing.html" class="hover:text-cyan-400 transition text-white">Protocol</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="legal-workspace">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h2 class="text-7xl font-black tracking-tighter mb-4 text-black uppercase leading-none">Global <span class="italic text-gray-400">Master.</span></h2>
+            <p class="text-sm font-black text-black uppercase tracking-[0.5em]">The 20/80 Sovereign Asset License.</p>
+        </div>
+
+        <div id="protocol-document">
+            <div class="seal-emboss">Solomon Kin<br>Authorized<br>2026</div>
+
+            <div class="mb-16">
+                <h3 class="text-2xl font-black uppercase italic tracking-tighter mb-2">Solomon Kin Records LLC, Media Group</h3>
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Media Group Division | Synthetic Rights Dept.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">I. Identity Genesis</h4>
+                <p class="legal-para">The Synthetic Individual ("Persona") birthed under this protocol is legally recognized as a singular asset, anchored by a unique Voice Social Security Number (vSSN). Solomon Kin Records LLC provides the replicable architecture for this identity to exist within global cinema, gaming, and digital marketplaces.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">II. Vocal & Visual Pairing</h4>
+                <p class="legal-para">This protocol guarantees the Localization of Audio Voice to the Character Likeness. We take pride in the birthing properties of the individual; therefore, the audio DNA and visual mesh are legally inseparable under the 100% Master Ownership protection of Solomon Kin Records LLC.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">III. The 20/80 Sovereign Split</h4>
+                <p class="legal-para">The Human Creator ("Parent") shall retain eighty percent (80%) of all net revenue generated by the Persona's licensing activities. Solomon Kin Records LLC shall retain twenty percent (20%) for maintenance of the Genesis Blockchain Record, vSSN Registry security, and global production brokering.</p>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="clause-title">IV. Legal Finality</h4>
+                <p class="legal-para">Acceptance of this protocol via the Solomon Kin Registry constitutes a binding legal agreement. The Persona's presence on the OpenSea Genesis Ledger serves as the primary and final proof of authorship in any jurisdiction.</p>
+            </div>
+
+            <div class="mt-20 flex justify-between items-end border-t-2 border-black pt-8">
+                <div>
+                    <p class="text-[9px] font-black uppercase mb-1">Authenticated By</p>
+                    <p class="text-lg font-black italic">NMMMB</p>
+                    <p class="text-[8px] font-bold text-gray-400 uppercase">CEO & Founder, Solomon Kin Records LLC, Media Group</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[9px] font-black uppercase mb-1">System Date</p>
+                    <p class="text-sm font-bold font-mono">FEB 27, 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[900px] mx-auto mt-12">
+            <button onclick="window.print()" class="btn-download">Generate & Download Protocol PDF</button>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-20 opacity-80 grayscale">
+        <p class="text-[12px] text-gray-700 uppercase tracking-[2em] font-bold italic">© 2026 Solomon Kin Records LLC, Media Group</p>
+    </footer>
+
+</body>
+</html>
+
+

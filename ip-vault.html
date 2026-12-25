@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP VAULT | Solomon Kin Records LLC High-Security Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+
+        /* HEADER: Locked 80px */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+            pointer-events: none;
+        }
+
+        /* WORKSPACE: Tan Linen */
+        .vault-workspace {
+            background-color: #F5F5DC; 
+            padding: 160px 2rem 100px 2rem; 
+            min-height: 100vh;
+        }
+
+        .vault-card {
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 20px;
+            padding: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.1);
+        }
+
+        /* LEDGER TABLE CONTRAST */
+        .ledger-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+        .ledger-header { border-bottom: 3px solid #000; text-align: left; }
+        .ledger-header th { padding: 1.5rem 1rem; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: #000 !important; }
+        
+        .ledger-row { border-bottom: 1px solid #eee; }
+        .ledger-row td { padding: 2rem 1rem; vertical-align: middle; color: #000 !important; }
+
+        /* THE FIX: vSSN CHIP CONTRAST */
+        .vssn-chip { 
+            font-family: monospace; 
+            background: #000; 
+            color: #00e5ff !important; /* Forces Cyan on Black */
+            padding: 8px 14px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: 900; 
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        /* THE FIX: INITIALIZE VAULT ENTRY BUTTON */
+        .btn-initialize { 
+            background: #000; 
+            color: #fff !important; 
+            border: 2px solid #000;
+            padding: 20px 40px; 
+            font-size: 11px; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            transition: 0.3s; 
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-initialize:hover { 
+            background: #00e5ff; 
+            color: #000 !important; /* Flips text to black on cyan hover */
+            border-color: #00e5ff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,229,255,0.3);
+        }
+
+        .btn-action { 
+            background: #000; color: #fff !important; font-weight: 900; border-radius: 4px; 
+            padding: 12px 24px; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; 
+            transition: 0.3s; border: none; cursor: pointer;
+        }
+        .btn-action:hover { background: #00e5ff; color: #000 !important; }
+
+        /* GLOBAL VISIBILITY OVERRIDES */
+        h1, h2, h3, h4, p, span, label, td, th { color: #000 !important; }
+        .text-white-fixed { color: #fff !important; }
+        .text-cyan-fixed { color: #00e5ff !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-10 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
+                <a href="dashboard.html" class="hover:text-cyan-400 transition text-white-fixed">Console</a>
+                <a href="backlot.html" class="hover:text-cyan-400 transition text-white-fixed">Registry</a>
+                <a href="licensing.html" class="hover:text-cyan-400 transition text-white-fixed">Licensing</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <span class="text-[9px] font-black uppercase text-gray-500 tracking-widest italic text-white-fixed">Archive Protection Active</span>
+        </div>
+    </nav>
+
+    <section class="vault-workspace">
+        <div class="max-w-6xl mx-auto text-center mb-16">
+            <h3 class="text-[11px] font-black text-cyan-600 uppercase tracking-[0.8em] mb-4 italic text-cyan-fixed">IP Identity Repository</h3>
+            <h2 class="text-8xl font-black tracking-tighter mb-4 text-black uppercase leading-none">The <span class="italic text-gray-700">Vault.</span></h2>
+            <p class="text-sm font-black text-black uppercase tracking-[0.5em]">Advancing the Security of Birthed Individuals.</p>
+        </div>
+
+        <div class="vault-card">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6 bg-black p-10 rounded-xl">
+                <div class="flex items-center gap-6">
+                    <div class="h-14 w-14 bg-white rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🔒</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-black uppercase text-white-fixed">Archive Protection Status: MAXIMUM</h4>
+                        <p class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest text-cyan-fixed">Biometric Encryption Synced to vSSN Registry</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-[9px] font-black uppercase mb-1 text-white-fixed">System Integrity</p>
+                    <span class="border border-cyan-400 text-cyan-400 text-[9px] font-black px-4 py-2 rounded text-cyan-fixed uppercase">Blockchain Confirmed</span>
+                </div>
+            </div>
+
+            <table class="ledger-table">
+                <thead class="ledger-header">
+                    <tr>
+                        <th class="text-black">Persona Identity</th>
+                        <th class="text-black">On-Chain Ledger Hash</th>
+                        <th class="text-black">vSSN Credentials</th>
+                        <th class="text-right text-black">Technical Access</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="ledger-row">
+                        <td>
+                            <div class="flex flex-col">
+                                <span class="text-lg font-black uppercase tracking-tighter">Vester Neo</span>
+                                <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest italic">Baritone Grit-B // Genesis-1</span>
+                            </div>
+                        </td>
+                        <td><span class="font-mono text-[10px] text-gray-500">0x8823f4b2e91...2026</span></td>
+                        <td><span class="vssn-chip">774-XX-2026</span></td>
+                        <td class="text-right"><button class="btn-action">Extract DNA</button></td>
+                    </tr>
+                    <tr class="ledger-row">
+                        <td>
+                            <div class="flex flex-col">
+                                <span class="text-lg font-black uppercase tracking-tighter">M3 Persona</span>
+                                <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest italic">Tenor Sonic-Sharp // Genesis-1</span>
+                            </div>
+                        </td>
+                        <td><span class="font-mono text-[10px] text-gray-500">0x1192d3f9a88...2026</span></td>
+                        <td><span class="vssn-chip">889-XX-2026</span></td>
+                        <td class="text-right"><button class="btn-action">Extract DNA</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-20 text-center border-t-2 border-black/5 pt-16">
+                <p class="text-[11px] font-black uppercase tracking-widest text-gray-400 mb-8 italic">Add Advanced Biometric Security to a New Individual Asset?</p>
+                <a href="accounts.html" class="btn-initialize">Initialize Vault Entry</a>
+            </div>
+        </div>
+
+        <div class="mt-20 max-w-4xl mx-auto text-center">
+            <p class="text-sm font-black italic uppercase leading-loose text-black">
+                "We secure what you birth. The Vault is the final authority in character world-building." <br>
+                <span class="text-gray-400">— Solomon Kin Records LLC</span>
+            </p>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center border-t border-white/5">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-20 opacity-80 grayscale">
+        <p class="text-[12px] text-gray-700 uppercase tracking-[2em] font-bold italic leading-none">© 2026 Solomon Kin Records LLC | Media Group</p>
+    </footer>
+
+</body>
+</html>
+

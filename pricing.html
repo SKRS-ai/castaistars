@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRICING | The 4-Tier Evolutionary System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+
+        /* SUPREME HEADER: Locked 80px */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+            pointer-events: none;
+        }
+
+        /* PRICING WORKSPACE: Tan Linen */
+        .pricing-workspace {
+            background-color: #F5F5DC; 
+            color: #000;
+            padding: 160px 2rem 100px 2rem; 
+            min-height: 100vh;
+        }
+
+        /* 4-COLUMN GRID */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tier-card {
+            background: #fff;
+            border: 1px solid #e2e2c7;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+        .tier-card:hover { transform: translateY(-10px); border-color: #00e5ff; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+
+        .tier-titan { border: 2px solid #00e5ff; position: relative; }
+        .titan-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #00e5ff; color: #000; font-size: 8px; font-weight: 900; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+
+        .price-val { font-size: 3.5rem; font-weight: 900; letter-spacing: -3px; color: #000; line-height: 1; margin-bottom: 0.5rem; }
+        .price-sub { font-size: 10px; font-weight: 800; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+
+        .feature-list { list-style: none; margin: 2rem 0; flex-grow: 1; }
+        .feature-item { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; color: #333; display: flex; align-items: center; gap: 8px; }
+        .check-green { color: #00e5ff; }
+        .x-red { color: #ff4d4d; opacity: 0.5; }
+
+        .btn-supreme { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; width: 100%; padding: 1.1rem; text-align: center; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .btn-supreme:hover { background: #00e5ff; color: #000; }
+
+        .linen-text { color: #000 !important; }
+        .linen-sub { color: #555 !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-8 text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="backlot.html" class="hover:text-white transition">Registry</a>
+                <a href="compliance.html" class="hover:text-white transition">vSSN Hub</a>
+            </div>
+        </div>
+        <a href="accounts.html" class="bg-white text-black text-[9px] font-black uppercase tracking-widest px-7 py-3 rounded hover:bg-cyan-500 transition">Begin Birthing</a>
+    </nav>
+
+    <section class="pricing-workspace">
+        <div class="max-w-5xl mx-auto text-center mb-20">
+            <h3 class="text-[10px] font-black text-cyan-600 uppercase tracking-[0.6em] mb-4 italic">The Ecosystem of Character Building</h3>
+            <h2 class="text-6xl font-black tracking-tighter mb-6 linen-text uppercase">The Hierarchy of <span class="italic text-gray-400">Creation.</span></h2>
+            <p class="text-sm font-bold leading-loose linen-sub uppercase tracking-wider">
+                From simple incubation to global empire building. Choose the tier that matches your character's pride.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+            
+            <div class="tier-card">
+                <h4 class="text-[9px] font-black uppercase tracking-[0.3em] mb-6 text-gray-400">01. Incubator</h4>
+                <div class="price-val">$0</div>
+                <p class="price-sub">Free Exploration</p>
+                <ul class="feature-list">
+                    <li class="feature-item"><span class="check-green">✔</span> Single Image Birth</li>
+                    <li class="feature-item"><span class="x-red">✘</span> No vSSN Registry</li>
+                    <li class="feature-item"><span class="x-red">✘</span> No Vocal DNA Pairing</li>
+                    <li class="feature-item"><span class="x-red">✘</span> No Licensing Shield</li>
+                </ul>
+                <a href="accounts.html" class="btn-supreme">Start Free</a>
+            </div>
+
+            <div class="tier-card">
+                <h4 class="text-[9px] font-black uppercase tracking-[0.3em] mb-6 text-gray-400">02. Genesis</h4>
+                <div class="price-val">$49<span class="text-xs">/mo</span></div>
+                <p class="price-sub">Protected Identity</p>
+                <ul class="feature-list">
+                    <li class="feature-item"><span class="check-green">✔</span> Verified vSSN Credentials</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Multi-Asset Gallery</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Basic Vocal Pairing</li>
+                    <li class="feature-item"><span class="check-green">✔</span> 20/80 Licensing Hub</li>
+                </ul>
+                <a href="accounts.html" class="btn-supreme">Register Identity</a>
+            </div>
+
+            <div class="tier-card tier-titan">
+                <div class="titan-tag">Most Sovereign</div>
+                <h4 class="text-[9px] font-black uppercase tracking-[0.3em] mb-6 text-cyan-500">03. Titan</h4>
+                <div class="price-val">$149<span class="text-xs">/mo</span></div>
+                <p class="price-sub">On-Chain Authority</p>
+                <ul class="feature-list">
+                    <li class="feature-item"><span class="check-green">✔</span> OpenSea Blockchain Mint</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Advanced Vocal DNA Tuning</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Direct Casting Match</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Video Reel Mastery</li>
+                </ul>
+                <a href="accounts.html" class="bg-cyan-400 text-black btn-supreme border-none hover:bg-black hover:text-white">Evolve to Titan</a>
+            </div>
+
+            <div class="tier-card">
+                <h4 class="text-[9px] font-black uppercase tracking-[0.3em] mb-6 text-gray-400">04. Empire</h4>
+                <div class="price-val">$499<span class="text-xs">/mo</span></div>
+                <p class="price-sub">World Building</p>
+                <ul class="feature-list">
+                    <li class="feature-item"><span class="check-green">✔</span> Global Media Concierge</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Unlimited Persona Slots</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Legal Protection Retainer</li>
+                    <li class="feature-item"><span class="check-green">✔</span> Custom Audio Localization</li>
+                </ul>
+                <a href="accounts.html" class="btn-supreme">Build Empire</a>
+            </div>
+
+        </div>
+
+        <div class="mt-32 max-w-4xl mx-auto border-t border-black/10 pt-16 text-center">
+            <h4 class="text-[10px] font-black uppercase tracking-[0.8em] mb-8">The Supreme Acknowledgment</h4>
+            <p class="text-sm font-black italic uppercase leading-loose linen-text">
+                "We take pride in your character. Image identity is our anchor, and localizing your vocal frequency is the birthing right of the digital individual. Register your star in the only place that recognizes the Advanced Hybrid."
+            </p>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center border-t border-white/5">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-20 opacity-80 grayscale">
+        <p class="text-[11px] text-gray-900 uppercase tracking-[2em] font-bold italic leading-none">© 2026 Solomon Kin Records LLC | Media Group</p>
+    </footer>
+
+</body>
+</html>
+

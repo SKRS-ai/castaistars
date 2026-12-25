@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASTAISTARS | Synthetic Talent Agency | Solomon Kin Records</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+
+        .intro-axiom {
+            font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8em;
+            color: #00e5ff; text-align: center; padding: 20px 0; border-bottom: 1px solid #1a1a1a;
+            animation: pulseFade 4s infinite;
+        }
+        @keyframes pulseFade { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        .supreme-header {
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 10000; height: 90px;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 3rem;
+            border-bottom: 1px solid #222;
+        }
+        .supreme-logo { height: 280px; transition: 0.5s; cursor: pointer; }
+
+        .hero-split { height: 90vh; display: flex; border-bottom: 2px solid #000; }
+        .gate {
+            flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 4rem; position: relative; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden; cursor: pointer; text-decoration: none;
+        }
+        .gate:first-child { border-right: 1px solid #222; background: #050505; }
+        .gate:last-child { background: #080808; }
+        .gate-title { font-size: 10px; font-weight: 900; letter-spacing: 0.6em; color: #555; margin-bottom: 2rem; }
+        .gate-btn { font-size: 4rem; font-weight: 900; text-transform: uppercase; color: #fff; line-height: 0.9; transition: 0.4s; }
+        .gate-desc { font-size: 12px; font-weight: 400; color: #444; margin-top: 2rem; max-width: 300px; text-align: center; transition: 0.4s; }
+        .gate:hover .gate-btn { color: #00e5ff; transform: scale(1.05); }
+        .gate:hover .gate-desc { color: #fff; }
+        .gate:hover { flex: 1.2; background: #111; }
+
+        .backlot-preview { background: #F5F5DC; padding: 100px 3rem; color: #000; }
+        .talent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+        .talent-card {
+            height: 380px; background-size: cover; background-position: center; border: 2px solid #000;
+            position: relative; display: flex; align-items: flex-end; padding: 1.5rem; overflow: hidden;
+            transition: 0.4s;
+        }
+        .talent-card:hover { transform: translateY(-15px); border-color: #00e5ff; box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+        .talent-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000 40%, transparent); z-index: 1; }
+        .talent-info { position: relative; z-index: 2; }
+        .talent-name { font-size: 18px; font-weight: 900; color: #00e5ff !important; text-transform: uppercase; }
+        .talent-role { font-size: 9px; font-weight: 700; color: #fff; text-transform: uppercase; opacity: 0.7; }
+
+        /* FOOTER LINK STYLING */
+        .footer-link-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: left; max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+        .footer-col h5 { font-size: 10px; font-weight: 900; color: #00e5ff; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1.5rem; }
+        .footer-col a { display: block; color: #555; text-decoration: none; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.8rem; transition: 0.3s; }
+        .footer-col a:hover { color: #fff; transform: translateX(5px); }
+    </style>
+</head>
+<body>
+
+    <div class="intro-axiom">Secure the Identity // Localize the Voice // Anchor the Soul</div>
+
+    <nav class="supreme-header">
+        <a href="index.html">
+            <img src="castaistars.png" class="supreme-logo" alt="Logo">
+        </a>
+        <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <a href="backlot.html" class="hover:text-cyan-400">Registry</a>
+            <a href="studio-portal.html" class="hover:text-cyan-400">Studio Portal</a>
+            <a href="dashboard.html" class="hover:text-cyan-400">Creator Console</a>
+            <a href="licensing.html" class="hover:text-cyan-400">Shield</a>
+            <a href="accounts.html" class="border border-gray-700 px-4 py-2 hover:border-cyan-400 hover:text-cyan-400 transition">My Account</a>
+        </div>
+    </nav>
+
+    <section class="hero-split">
+        <a href="backlot.html" class="gate">
+            <span class="gate-title">Executive Access</span>
+            <h2 class="gate-btn">Studios &<br>Directors</h2>
+            <p class="gate-desc">Scout the world's first verified registry of high-fidelity synthetic talent. Acquire the DNA for your next production.</p>
+        </a>
+        <a href="dashboard.html" class="gate">
+            <span class="gate-title">Creator Console</span>
+            <h2 class="gate-btn" style="color:#00e5ff">Synthesis &<br>Creators</h2>
+            <p class="gate-desc">Birth your asset. Secure vSSN compliance. Enter the global marketplace with 80% sovereignty intact.</p>
+        </a>
+    </section>
+
+    <section class="backlot-preview">
+        <div class="mb-16">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-400 text-center">Registry Preview</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter text-center">The <span class="italic">Founding.</span></h2>
+        </div>
+        <div class="talent-grid">
+            <div class="talent-card" style="background-image: url('DANTE VEX.png');"><div class="talent-info"><span class="talent-name">Dante Vex</span><p class="talent-role">Lead Vocalist / RDA Disruption</p></div></div>
+            <div class="talent-card" style="background-image: url('Eva SKRMG.png');"><div class="talent-info"><span class="talent-name">Eva</span><p class="talent-role">The Hunter / Filth Factor</p></div></div>
+            <div class="talent-card" style="background-image: url('Hackathon.png');"><div class="talent-info"><span class="talent-name">M3 Persona</span><p class="talent-role">Mixing Artist / DJ Independent</p></div></div>
+            <div class="talent-card" style="background-image: url('PRINCE RAZ SKRMG IK.png');"><div class="talent-info"><span class="talent-name">Prince Raz</span><p class="talent-role">Island King / SKRMG Artist</p></div></div>
+            <div class="talent-card" style="background-image: url('vesper_neo.png');"><div class="talent-info"><span class="talent-name">Vester Neo</span><p class="talent-role">Electronic Identity / Indie DJ</p></div></div>
+            <div class="talent-card" style="background-image: url('Hana Heat SKRMG.png');"><div class="talent-info"><span class="talent-name">Hana Heat</span><p class="talent-role">Cloudy Vision / Filth Factor</p></div></div>
+            <div class="talent-card" style="background-image: url('Mr Kenny K.png');"><div class="talent-info"><span class="talent-name">Mr. Kenny K</span><p class="talent-role">Captain / Staff of Filth</p></div></div>
+            <div class="talent-card" style="background-image: url('YUNGBRO SKRMG.png');"><div class="talent-info"><span class="talent-name">Yungbro</span><p class="talent-role">"One Night Again" / SKRMG</p></div></div>
+            <div class="talent-card" style="background-image: url('ECHO GREY.png');"><div class="talent-info"><span class="talent-name">Echo Grey</span><p class="talent-role">Lead Guitarist / RDA Disruption</p></div></div>
+            <div class="talent-card" style="background-image: url('CYPHER GREY.png');"><div class="talent-info"><span class="talent-name">Cypher Grey</span><p class="talent-role">Piano Player / RDA Disruption</p></div></div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-black border-t border-white/5">
+        <div class="footer-link-grid">
+            <div class="footer-col">
+                <h5>The Backlot</h5>
+                <a href="backlot.html">Full Registry</a>
+                <a href="studio-portal.html">Studio Portal</a>
+                <a href="inquiry.html">Talent Inquiry</a>
+                <a href="pricing.html">Licensing Rates</a>
+            </div>
+            <div class="footer-col">
+                <h5>Creator Lab</h5>
+                <a href="dashboard.html">Creator Console</a>
+                <a href="apply.html">Submit Talent</a>
+                <a href="onboard.html">Start Synthesis</a>
+                <a href="community.html">Creator Community</a>
+            </div>
+            <div class="footer-col">
+                <h5>Governance</h5>
+                <a href="ip-vault.html">The IP Vault</a>
+                <a href="licensing.html">Licensing Protocol</a>
+                <a href="compliance.html">vSSN Compliance</a>
+                <a href="success.html">Case Studies</a>
+            </div>
+            <div class="footer-col">
+                <h5>Agency</h5>
+                <a href="accounts.html">Member Login</a>
+                <a href="contact.html">General Contact</a>
+                <a href="support.html">Agency Support</a>
+                <a href="pricing.html">Corporate Pricing</a>
+            </div>
+        </div>
+
+        <div class="text-center mt-20">
+            <img src="castaistars.png" class="footer-logo mx-auto h-[200px] opacity-50" alt="Logo">
+            <h2 class="text-[12px] font-black uppercase tracking-[1em] text-gray-700 mt-10">A Division of Solomon Kin Records LLC</h2>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

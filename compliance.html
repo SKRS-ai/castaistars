@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vSSN HUB | On-Chain Synthetic Identity Registry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+
+        /* HEADER: Locked 80px Height */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+            pointer-events: none;
+        }
+
+        /* HUB WORKSPACE: Tan Linen Professional Environment */
+        .hub-workspace {
+            background-color: #F5F5DC; 
+            color: #111;
+            padding: 180px 2rem 100px 2rem; 
+            position: relative;
+        }
+
+        /* CERTIFICATE ENHANCEMENT: Blockchain Integrated */
+        .certificate-preview {
+            background: #fff;
+            border: 2px solid #d4d4b8;
+            padding: 4rem;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+            position: relative;
+            background-image: radial-gradient(#F5F5DC 0.8px, transparent 0.8px);
+            background-size: 24px 24px;
+        }
+
+        .blockchain-tag {
+            background: #000;
+            color: #00e5ff;
+            font-size: 8px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 4px;
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            letter-spacing: 2px;
+        }
+
+        .seal-gold {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            width: 110px;
+            height: 110px;
+            background: #00e5ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #000;
+            border: 5px double #000;
+            box-shadow: 0 0 20px rgba(0,229,255,0.3);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .btn-black { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; }
+        .btn-black:hover { background: #00e5ff; color: #000; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-12 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Backlot</a>
+                <a href="backlot.html" class="hover:text-white transition">Talent</a>
+                <a href="compliance.html" class="text-cyan-400 border-b-2 border-cyan-400 pb-1">vSSN Hub</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="dashboard.html" class="bg-white text-black text-[9px] font-black uppercase tracking-widest px-8 py-3 rounded hover:bg-cyan-500 transition">Log Entry</a>
+        </div>
+    </nav>
+
+    <section class="hub-workspace">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            
+            <div>
+                <h3 class="text-[11px] font-black text-cyan-600 uppercase tracking-[0.5em] mb-6 underline decoration-2">Digital Sovereign Hub</h3>
+                <h2 class="text-7xl font-black tracking-tighter mb-8 leading-[0.9]">Immutable <br><span class="italic text-gray-800">Authorship.</span></h2>
+                <p class="text-lg text-gray-700 mb-10 leading-relaxed font-medium">
+                    Every vSSN registration is hard-coded into the **Solomon Kin Records LLC** blockchain profile on OpenSea. We bridge synthetic identity with decentralized security, ensuring your character’s likeness and voice remain yours—forever.
+                </p>
+                
+                <div class="grid grid-cols-1 gap-4 mb-12">
+                    <div class="flex items-center gap-6 bg-white/40 p-6 rounded-xl border border-white/60">
+                        <span class="text-3xl">🔗</span>
+                        <div>
+                            <h4 class="font-black uppercase text-xs tracking-widest">OpenSea / Blockchain Secured</h4>
+                            <p class="text-[11px] text-gray-500 mt-1 uppercase font-bold">Immutable minting of the vSSN & Likeness.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 bg-white/40 p-6 rounded-xl border border-white/60">
+                        <span class="text-3xl">🏛️</span>
+                        <div>
+                            <h4 class="font-black uppercase text-xs tracking-widest">Solomon Kin Media Profile</h4>
+                            <p class="text-[11px] text-gray-500 mt-1 uppercase font-bold">100% legal backing & global distribution rights.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="accounts.html" class="btn-black px-14 py-6 text-[11px] uppercase tracking-[0.4em] inline-block shadow-2xl">Initialize On-Chain Minting</a>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="certificate-preview">
+                    <div class="blockchain-tag">GENESIS NFT VERIFIED</div>
+
+                    <div class="text-center border-b-2 border-gray-100 pb-8 mb-10 mt-6">
+                        <h5 class="text-[10px] font-black uppercase tracking-[0.6em] text-gray-400 mb-3">Solomon Kin Records LLC Media Group</h5>
+                        <h6 class="text-3xl font-black italic tracking-tighter">Synthetic Birth Certificate</h6>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-2 gap-10">
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Persona Identity</label>
+                                <p class="text-sm font-black border-b border-gray-100 uppercase">Vester Neo</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">vSSN Ledger ID</label>
+                                <p class="text-sm font-black border-b border-gray-100 text-cyan-600 font-mono">0x774...2026</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Human Author / Blockchain Wallet</label>
+                            <p class="text-sm font-black border-b border-gray-100 italic">[Linked OpenSea Profile]</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-10">
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Likeness Auth</label>
+                                <p class="text-sm font-black border-b border-gray-100 uppercase">ERC-721 Secured</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Vocal DNA Code</label>
+                                <p class="text-sm font-black border-b border-gray-100 font-mono text-[11px]">VERIFIED (Grit-B)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 text-[9px] font-bold uppercase text-gray-400 leading-tight border-t border-gray-100 pt-8 italic">
+                        <p>This document certifying the on-chain registration of synthetic assets is protected under the 100% Master Rights protocol of Solomon Kin Records LLC.</p>
+                    </div>
+
+                    <div class="seal-gold">vSSN<br>BLOCKCHAIN<br>2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center border-t border-white/5">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-24 opacity-80 grayscale">
+        <p class="text-[11px] text-gray-900 uppercase tracking-[2em] font-bold italic">© 2026 Solomon Kin Records LLC | Media Group</p>
+    </footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vSSN HUB | On-Chain Synthetic Identity Registry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+
+        /* HEADER: Locked 80px Height */
+        .supreme-header {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px; 
+        }
+
+        .supreme-logo {
+            height: 300px;
+            width: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 2rem;
+            z-index: 10001;
+            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
+            pointer-events: none;
+        }
+
+        /* HUB WORKSPACE: Tan Linen Professional Environment */
+        .hub-workspace {
+            background-color: #F5F5DC; 
+            color: #111;
+            padding: 180px 2rem 100px 2rem; 
+            position: relative;
+        }
+
+        /* CERTIFICATE ENHANCEMENT: Blockchain Integrated */
+        .certificate-preview {
+            background: #fff;
+            border: 2px solid #d4d4b8;
+            padding: 4rem;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+            position: relative;
+            background-image: radial-gradient(#F5F5DC 0.8px, transparent 0.8px);
+            background-size: 24px 24px;
+        }
+
+        .blockchain-tag {
+            background: #000;
+            color: #00e5ff;
+            font-size: 8px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 4px;
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            letter-spacing: 2px;
+        }
+
+        .seal-gold {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            width: 110px;
+            height: 110px;
+            background: #00e5ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #000;
+            border: 5px double #000;
+            box-shadow: 0 0 20px rgba(0,229,255,0.3);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .btn-black { background: #000; color: #fff; font-weight: 900; border-radius: 4px; transition: 0.3s; }
+        .btn-black:hover { background: #00e5ff; color: #000; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav class="supreme-header">
+        <div class="flex items-center">
+            <a href="index.html" class="relative block w-[320px]">
+                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+            </a>
+            <div class="hidden xl:flex gap-12 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Backlot</a>
+                <a href="backlot.html" class="hover:text-white transition">Talent</a>
+                <a href="compliance.html" class="text-cyan-400 border-b-2 border-cyan-400 pb-1">vSSN Hub</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="dashboard.html" class="bg-white text-black text-[9px] font-black uppercase tracking-widest px-8 py-3 rounded hover:bg-cyan-500 transition">Log Entry</a>
+        </div>
+    </nav>
+
+    <section class="hub-workspace">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            
+            <div>
+                <h3 class="text-[11px] font-black text-cyan-600 uppercase tracking-[0.5em] mb-6 underline decoration-2">Digital Sovereign Hub</h3>
+                <h2 class="text-7xl font-black tracking-tighter mb-8 leading-[0.9]">Immutable <br><span class="italic text-gray-800">Authorship.</span></h2>
+                <p class="text-lg text-gray-700 mb-10 leading-relaxed font-medium">
+                    Every vSSN registration is hard-coded into the **Solomon Kin Records LLC** blockchain profile on OpenSea. We bridge synthetic identity with decentralized security, ensuring your character’s likeness and voice remain yours—forever.
+                </p>
+                
+                <div class="grid grid-cols-1 gap-4 mb-12">
+                    <div class="flex items-center gap-6 bg-white/40 p-6 rounded-xl border border-white/60">
+                        <span class="text-3xl">🔗</span>
+                        <div>
+                            <h4 class="font-black uppercase text-xs tracking-widest">OpenSea / Blockchain Secured</h4>
+                            <p class="text-[11px] text-gray-500 mt-1 uppercase font-bold">Immutable minting of the vSSN & Likeness.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 bg-white/40 p-6 rounded-xl border border-white/60">
+                        <span class="text-3xl">🏛️</span>
+                        <div>
+                            <h4 class="font-black uppercase text-xs tracking-widest">Solomon Kin Media Profile</h4>
+                            <p class="text-[11px] text-gray-500 mt-1 uppercase font-bold">100% legal backing & global distribution rights.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="accounts.html" class="btn-black px-14 py-6 text-[11px] uppercase tracking-[0.4em] inline-block shadow-2xl">Initialize On-Chain Minting</a>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="certificate-preview">
+                    <div class="blockchain-tag">GENESIS NFT VERIFIED</div>
+
+                    <div class="text-center border-b-2 border-gray-100 pb-8 mb-10 mt-6">
+                        <h5 class="text-[10px] font-black uppercase tracking-[0.6em] text-gray-400 mb-3">Solomon Kin Records LLC Media Group</h5>
+                        <h6 class="text-3xl font-black italic tracking-tighter">Synthetic Birth Certificate</h6>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-2 gap-10">
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Persona Identity</label>
+                                <p class="text-sm font-black border-b border-gray-100 uppercase">Vester Neo</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">vSSN Ledger ID</label>
+                                <p class="text-sm font-black border-b border-gray-100 text-cyan-600 font-mono">0x774...2026</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Human Author / Blockchain Wallet</label>
+                            <p class="text-sm font-black border-b border-gray-100 italic">[Linked OpenSea Profile]</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-10">
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Likeness Auth</label>
+                                <p class="text-sm font-black border-b border-gray-100 uppercase">ERC-721 Secured</p>
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-black uppercase text-gray-400 block mb-1">Vocal DNA Code</label>
+                                <p class="text-sm font-black border-b border-gray-100 font-mono text-[11px]">VERIFIED (Grit-B)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 text-[9px] font-bold uppercase text-gray-400 leading-tight border-t border-gray-100 pt-8 italic">
+                        <p>This document certifying the on-chain registration of synthetic assets is protected under the 100% Master Rights protocol of Solomon Kin Records LLC.</p>
+                    </div>
+
+                    <div class="seal-gold">vSSN<br>BLOCKCHAIN<br>2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-40 bg-black text-center border-t border-white/5">
+        <img src="castaistars.png" alt="CASTAISTARS" class="h-[300px] mx-auto mb-24 opacity-80 grayscale">
+        <p class="text-[11px] text-gray-900 uppercase tracking-[2em] font-bold italic">© 2026 Solomon Kin Records LLC | Media Group</p>
+    </footer>
+
+</body>
+</html>
+
