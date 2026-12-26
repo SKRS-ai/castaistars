@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yungbro — Certified Character Profile | CASTAISTARS</title>
+    <meta name="description" content="Certified character profile: Yungbro — registered AI star, VSSN-2026-00428. Certified birth record, Parent of Record, voice dossier, rights matrix, and licensing availability under the plain-English license terms.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="Yungbro — Certified Character Profile">
+    <meta property="og:description" content="Certified character profile: Yungbro — registered AI star, VSSN-2026-00428. Certified birth record, Parent of Record, voice dossier, rights matrix, and licensing availability under the plain-English license terms.">
+    <meta property="og:url" content="https://castaistars.com/character-yungbro.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yungbro — Certified Character Profile">
+    <meta name="twitter:description" content="Certified character profile: Yungbro — registered AI star, VSSN-2026-00428. Certified birth record, Parent of Record, voice dossier, rights matrix, and licensing availability under the plain-English license terms.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+        .intro-axiom { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8em; color: #00e5ff; text-align: center; padding: 20px 0; border-bottom: 1px solid #1a1a1a; }
+        .supreme-header { background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10000; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; border-bottom: 1px solid #222; }
+        .supreme-logo { height: 280px; transition: 0.5s; cursor: pointer; }
+        .footer-link-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: left; max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+        .footer-col h5 { font-size: 10px; font-weight: 900; color: #00e5ff; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1.5rem; }
+        .footer-col a { display: block; color: #555; text-decoration: none; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.8rem; transition: 0.3s; }
+        .footer-col a:hover { color: #fff; transform: translateX(5px); }
+        .panel { border: 1px solid rgba(255,255,255,0.1); background: #0a0a0a; padding: 2rem; }
+        .panel h5 { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4em; color: #00e5ff; margin-bottom: 1rem; }
+        .panel p { font-size: 12px; font-weight: 300; line-height: 1.9; color: #9ca3af; }
+        .chip { display: inline-block; border: 1px solid rgba(255,255,255,0.15); padding: 8px 14px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: #d1d5db; margin: 0 6px 10px 0; transition: 0.3s; }
+        .chip:hover { border-color: #00e5ff; color: #00e5ff; }
+        .vssn-box { font-family: monospace; background: #000; color: #00e5ff; padding: 10px 15px; border: 1px solid rgba(0,229,255,0.4); letter-spacing: 2px; display: inline-block; }
+        .badge-rep { display: inline-block; background: #00e5ff; color: #000; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 18px; }
+        .badge-line { display: inline-block; border: 1px solid rgba(0,229,255,0.5); color: #00e5ff; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
+        .badge-off { display: inline-block; border: 1px solid rgba(255,255,255,0.15); color: #6b7280; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
+        .sample-ribbon { background: #00e5ff; color: #000; text-align: center; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; padding: 12px 16px; line-height: 2; }
+        .stat-num { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
+        .stat-lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; margin-top: 0.6rem; }
+        .slot { border: 2px dashed rgba(255,255,255,0.18); background: #070707; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1rem; min-height: 170px; }
+        .slot span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; }
+        .slot strong { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; color: #e5e7eb; margin-bottom: 0.5rem; }
+        .spec-lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; margin-bottom: 0.4rem; }
+        .spec-val { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; }
+        .frm label { display: block; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.35em; color: #9ca3af; margin-bottom: 0.8rem; }
+        .frm input[type=text], .frm input[type=email], .frm select, .frm textarea { width: 100%; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 1rem; font-weight: 600; font-size: 13px; margin-bottom: 1.6rem; outline: none; transition: 0.3s; font-family: 'Inter', sans-serif; }
+        .frm input:focus, .frm select:focus, .frm textarea:focus { border-color: #00e5ff; }
+        .btn-solid { display: inline-block; background: #fff; color: #000; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-solid:hover { background: #00e5ff; }
+        .btn-line { display: inline-block; border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; }
+        .btn-line:hover { border-color: #00e5ff; color: #00e5ff; }
+        .rights-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .rights-table th { text-align: left; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; color: #00e5ff; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .rights-table td { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d1d5db; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .ok { color: #00e5ff; font-weight: 900; }
+
+    </style>
+
+
+    <style id="cert-2026-12-25">
+        .cert-frame { border: 1px solid rgba(0,229,255,0.45); outline: 1px solid rgba(0,229,255,0.18); outline-offset: 6px; background: #050505; padding: 2.5rem; }
+        .cert-head { text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 1.6rem; margin-bottom: 2.2rem; }
+        .portrait-wrap { position: relative; min-height: 560px; background-size: cover; background-position: center top; border: 1px solid rgba(0,229,255,0.35); }
+        .portrait-slot { position: relative; min-height: 560px; border: 1px dashed rgba(0,229,255,0.35); background: #070707; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        .seal-overlay { position: absolute; right: 18px; bottom: 18px; width: 168px; height: 168px; filter: drop-shadow(0 6px 22px rgba(0,0,0,0.85)); }
+        .fp-box { font-family: monospace; font-size: 11px; line-height: 1.9; word-break: break-all; background: #000; border: 1px solid rgba(0,229,255,0.4); color: #00e5ff; padding: 14px 16px; letter-spacing: 1px; }
+        .media-frame { border: 2px dashed rgba(255,255,255,0.18); background: #070707; aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1rem; }
+        .media-frame span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; }
+        .media-frame strong { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; color: #e5e7eb; margin-bottom: 0.6rem; }
+        .audio-state audio { width: 100%; margin-top: 0.6rem; }
+        @media (max-width: 860px) { .portrait-wrap, .portrait-slot { min-height: 380px; } .seal-overlay { width: 128px; height: 128px; } .cert-frame { padding: 1.4rem; } }
+    </style>
+    <style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+            .backlot-preview { padding: 60px 1.1rem !important; }
+            .talent-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)) !important; }
+        }
+    </style>
+</head>
+<body>
+    <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav">
+        <a href="index.html">Home</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="studio-portal.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="studios.html">For Studios &amp; Producers</a>
+        <a href="casting.html">Casting Agencies</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="representation.html">Representation</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="dashboard.html">Creator Console</a>
+        <a href="kin-pages.html">Kin Pages</a>
+        <a href="profile.html">Member Profile — Sample</a>
+        <a href="character-profile.html">Character Profile — Sample</a>
+        <a href="community.html">Kin Pages — Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+
+
+    <nav class="supreme-header">
+        <a href="index.html">
+            <img src="castaistars.png" class="supreme-logo" alt="CASTAISTARS">
+        </a>
+        <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <a href="backlot.html" class="hover:text-cyan-400">Registry</a>
+            <a href="studio-portal.html" class="hover:text-cyan-400">Studio Portal</a>
+            <a href="dashboard.html" class="hover:text-cyan-400">Creator Console</a>
+            <a href="licensing.html" class="hover:text-cyan-400">Shield</a>
+            <a href="accounts.html" class="border border-gray-700 px-4 py-2 hover:border-cyan-400 hover:text-cyan-400 transition">My Account</a>
+        </div>
+    </nav>
+
+    <div class="sample-ribbon" style="background:#0a0a0a; color:#00e5ff; border-bottom:1px solid rgba(0,229,255,0.4);">Official Registry Document — Certified Character Record &#183; Cast AI Stars Registry</div>
+
+    <section class="py-16 px-6 md:px-12">
+        <div class="max-w-6xl mx-auto">
+            <a href="kin-pages.html" class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 hover:text-cyan-400" style="text-decoration:none;">&#8592; Back to Kin Pages — The Directory</a>
+
+            <div class="cert-frame mt-10">
+                <div class="cert-head">
+                    <img src="castaistars.png" alt="CASTAISTARS" style="height:74px; margin:0 auto 1rem;">
+                    <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-3" style="color:#00e5ff;">Cast AI Stars Registry &#183; MMXX Registry Protocol</h4>
+                    <h2 class="text-4xl font-black uppercase tracking-tighter">Certificate of <span class="italic" style="color:#00e5ff;">Character Registration</span></h2>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-gray-500 mt-4">Certified Birth Record &#183; Show-Business Character Document</p>
+                    <p class="mt-5"><span class="vssn-box text-xs">Certificate No. VSSN-2026-00428</span></p>
+                </div>
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                    <div>
+                        <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4" style="color:#00e5ff;">Certified AI Star // Registered Character</h4>
+                        <h1 class="text-8xl font-black uppercase tracking-tighter leading-[0.85]">Yungbro<span style="color:#00e5ff;">.</span></h1>
+                        <p class="text-sm font-light leading-loose text-gray-400 mt-5 max-w-2xl">&quot;One Night Again&quot; — SKRMG recording artist.</p>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-500 mt-3">Original Character · Voice</p>
+                    </div>
+                    <div class="flex flex-col gap-3 items-start lg:items-end">
+                        <span class="badge-rep">Represented by Cast AI Stars</span>
+                        <span class="badge-line">Available for Licensing</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="portrait-wrap" style="background-image:url('YUNGBRO SKRMG.png');"><svg class="seal-overlay" viewBox="0 0 200 200" role="img" aria-label="Cast AI Stars certification seal — Yungbro, VSSN-2026-00428">
+  <defs><path id="seal-ring-yungbro" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+  <circle cx="100" cy="100" r="97" fill="rgba(0,0,0,0.86)" stroke="#00e5ff" stroke-width="2"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#00e5ff" stroke-width="0.75" opacity="0.55"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#00e5ff" stroke-width="1"/>
+  <text font-family="Inter, sans-serif" font-size="13" font-weight="900" letter-spacing="3" fill="#00e5ff"><textPath href="#seal-ring-yungbro" textLength="474" lengthAdjust="spacingAndGlyphs">CAST AI STARS &#8226; CERTIFIED AI STAR &#8226;</textPath></text>
+  <polygon points="100,66 105.9,80.1 121,81 109.5,91.5 113.1,106.1 100,98 86.9,106.1 90.5,91.5 79,81 94.1,80.1" fill="#00e5ff"/>
+  <text x="100" y="126" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#ffffff" letter-spacing="1">VSSN-2026-00428</text>
+  <text x="100" y="141" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" font-weight="900" fill="#9ca3af" letter-spacing="2">REGISTRY FINGERPRINT</text>
+  <text x="100" y="154" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#00e5ff" letter-spacing="1">7582FB6827</text>
+</svg></div>
+                    <div class="space-y-8">
+                        <div class="panel" style="padding:2.5rem;">
+                            <h5>Parent of Record</h5>
+                            <p class="spec-lbl">Creator &amp; Parent of Record</p>
+                            <p class="spec-val" style="font-size:18px;">Nehemiah M. Brown</p>
+                            <p class="mt-4">This character was created by its Parent of Record and is registered under the parent's name. The creator keeps ownership — Cast AI Stars sells the license, the presentation, and the submission. <a href="parent-nehemiah-brown.html" style="color:#00e5ff;">The Parent Profile &#8594;</a></p>
+                            <div class="grid grid-cols-2 gap-6 mt-8">
+                                <div><p class="spec-lbl">Genesis Record</p><p class="spec-val">On File &#183; 2026</p></div>
+                                <div><p class="spec-lbl">Identity Status</p><p class="spec-val">Certified AI Star</p></div>
+                                <div><p class="spec-lbl">Licensing Shield</p><p class="spec-val">Active</p></div>
+                                <div><p class="spec-lbl">Registry</p><p class="spec-val">Cast AI Stars</p></div>
+                            </div>
+                        </div>
+                        <div class="panel" style="padding:2.5rem;">
+                            <h5>Certification</h5>
+                            <div class="flex flex-wrap gap-2">
+                            <span class="badge-line">vSSN Registered</span>
+                            <span class="badge-line">IP-Vault Sealed</span>
+                            <span class="badge-line">CDA Verified</span>
+                            <span class="badge-line">Consent-Cleared Seed</span>
+                            <span class="badge-line">Zero-Replica Attested</span>
+                            <span class="badge-line">Multi-Scene Locked</span>
+                            </div>
+                            <p class="mt-6">The seal on this character's portrait carries the registry ID and registry fingerprint below. A seal that does not match this record is not a Cast AI Stars certification.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel mt-8" style="padding:2.5rem;">
+                    <h5>Registry Fingerprint &#183; IP-Vault Deposit</h5>
+                    <div class="fp-box">SHA-256 &#183; 7582fb682792b50b21156ca024f1ecfecb639eecc491d5ed2cbea848c1b8c34e</div>
+                    <p class="mt-5">This fingerprint is issued by the Cast AI Stars registry from this character's registration record — name, registry ID, and Parent of Record. The character's work is anchored under this fingerprint in the registry, and the IP-Vault deposit (character bible, portrait masters, and provenance record) is held under registry ID VSSN-2026-00428. Blockchain anchoring is in integration: when the on-chain anchor completes, its live blockchain reference will publish to this page.</p>
+                </div>
+            </div>
+
+            <div class="panel mt-10" style="padding:2.5rem;">
+                <h5>Temperament &amp; Persona</h5>
+                <p style="font-size:13px;">Yungbro is an SKRMG recording artist — documented with the featured single &quot;One Night&quot; and the release &quot;One Night Again,&quot; available for sync licensing, cinematic features, and brand collaborations. The full persona bible and performance records are held in the IP Vault under this registration.</p>
+            </div>
+
+            <div class="panel mt-8" style="padding:2.5rem;">
+                <h5>Voice &amp; Persona Dossier</h5>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            <div><p class="spec-lbl">Voice Type</p><p class="spec-val">On file with the registry</p></div>
+                            <div><p class="spec-lbl">Vocal Range</p><p class="spec-val">On file with the registry</p></div>
+                            <div><p class="spec-lbl">Age Band</p><p class="spec-val">On file with the registry</p></div>
+                            <div><p class="spec-lbl">Tone</p><p class="spec-val">On file with the registry</p></div>
+                            <div><p class="spec-lbl">Accent / Language</p><p class="spec-val">On file with the registry</p></div>
+                            <div><p class="spec-lbl">Archetype</p><p class="spec-val">On file with the registry</p></div>
+                </div>
+                <p class="mt-6">This character's voice and persona record is held on its vSSN file with the registry and publishes with the character's media package. If it isn't on the record, it isn't authorized. <a href="voices.html" style="color:#00e5ff;">The Voice Registry &#8594;</a></p>
+            </div>
+
+            <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Audition <span class="italic" style="color:#00e5ff;">Reel.</span></h3>
+            <div class="media-frame">
+                <strong>Audition Reel</strong>
+                <span>Audition reel — in production / submission on file</span>
+                <p class="text-[11px] font-light leading-loose text-gray-500 mt-4 max-w-xl">The character's most prized audition video screens in this frame. The reel publishes here with the character's media package — no stand-ins, no stock footage.</p>
+            </div>
+
+            <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Voice &amp; <span class="italic" style="color:#00e5ff;">Music.</span></h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="panel audio-state" style="padding:2.5rem;">
+                    <h5>Voice Sample</h5>
+                    <p>Voice sample — on file with the registry under VSSN-2026-00428. Playback publishes with the character's media package.</p>
+                    <audio controls preload="none" aria-label="Voice sample player — Yungbro"></audio>
+                </div>
+                <div class="panel audio-state" style="padding:2.5rem;">
+                    <h5>Music</h5>
+                    <p>Music — on file with the registry under VSSN-2026-00428. Playback publishes with the character's media package.</p>
+                    <audio controls preload="none" aria-label="Music player — Yungbro"></audio>
+                </div>
+            </div>
+
+            <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">AI Generation <span class="italic" style="color:#00e5ff;">Output.</span></h3>
+            <div class="panel" style="padding:2.5rem;">
+                <h5>AI Generation Output</h5>
+                <p style="font-size:13px;">This is the output area of the certified record. As the registry's AI layer comes online, the AI-generated outputs and characteristic analysis produced from this character's registered details will appear here — generated from the record, tied to the same registry fingerprint. Nothing appears in this area that did not come from this character's own registration.</p>
+                <div class="media-frame mt-6">
+                    <strong>Output Area</strong>
+                    <span>AI layer in integration — output publishes here</span>
+                </div>
+            </div>
+            <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Rights <span class="italic" style="color:#00e5ff;">Matrix.</span></h3>
+            <div style="overflow-x:auto;">
+            <table class="rights-table">
+                <tr><th>Use Category</th><th>Face / Likeness</th><th>Voice (vSSN)</th><th>Terms</th></tr>
+                <tr><td>Pitch / Animatics</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td><a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a></td></tr>
+                <tr><td>Indie / Festival</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td><a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a></td></tr>
+                <tr><td>Commercial / Ads</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>Per-Campaign</td></tr>
+                <tr><td>Gaming</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>Per-Title</td></tr>
+                <tr><td>Music Sync</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td><a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a></td></tr>
+            </table>
+            </div>
+            <div class="text-center mt-14 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="inquiry.html" class="btn-solid">Inquire About This Star</a>
+                <a href="verify.html" class="btn-line">Verify the vSSN</a>
+                <a href="parent-nehemiah-brown.html" class="btn-line">Meet the Parent</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-black border-t border-white/5">
+        <div class="footer-link-grid">
+            <div class="footer-col">
+                <h5>The Backlot</h5>
+                <a href="backlot.html">Full Registry</a>
+                <a href="studio-portal.html">Studio Portal</a>
+                <a href="studios.html">For Studios &amp; Producers</a>
+                <a href="casting.html">Casting Agencies</a>
+                <a href="voices.html">Voice Registry</a>
+                <a href="stories.html">Stories — Realm Slate</a>
+                <a href="inquiry.html">Talent Inquiry</a>
+                <a href="pricing.html">Licensing Rates</a>
+            </div>
+            <div class="footer-col">
+                <h5>Creator Lab</h5>
+                <a href="dashboard.html">Creator Console</a>
+                <a href="profile.html">Member Profile</a>
+                <a href="character-profile.html">Character Profile</a>
+                <a href="representation.html">Representation</a>
+                <a href="apply.html">Submit Talent</a>
+                <a href="onboard.html">Start Synthesis</a>
+                <a href="kin-pages.html">Kin Pages</a>
+                <a href="community.html">Kin Pages — Community</a>
+            </div>
+            <div class="footer-col">
+                <h5>Governance</h5>
+                <a href="ip-vault.html">The IP Vault</a>
+                <a href="verify.html">Verify a vSSN</a>
+                <a href="licensing.html">Licensing Protocol</a>
+                <a href="licensing-terms.html">License Terms</a>
+                <a href="compliance.html">vSSN Compliance</a>
+                <a href="disclosures.html">AI Disclosures</a>
+                <a href="trust-safety.html">Trust &amp; Safety</a>
+                <a href="success.html">Case Studies</a>
+            </div>
+            <div class="footer-col">
+                <h5>Agency</h5>
+                <a href="accounts.html">Member Login</a>
+                <a href="contact.html">General Contact</a>
+                <a href="support.html">Agency Support</a>
+                <a href="pricing.html">Corporate Pricing</a>
+            </div>
+        </div>
+
+        <div class="text-center mt-20">
+            <img src="castaistars.png" class="footer-logo mx-auto h-[200px] opacity-50" alt="Logo">
+            <h2 class="text-[12px] font-black uppercase tracking-[1em] text-gray-700 mt-10">A Division of Solomon Kin Records LLC</h2>
+        </div>
+    </footer>
+
+</body>
+</html>
