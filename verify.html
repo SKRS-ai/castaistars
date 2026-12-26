@@ -161,14 +161,14 @@
         <div class="max-w-3xl mx-auto text-center">
             <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-6 text-gray-500">Public Verification</h4>
             <h1 class="text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-8">Verify a <span class="italic" style="color:#00e5ff;">vSSN.</span></h1>
-            <p class="text-sm font-light leading-loose text-gray-400 mb-12">Enter a vSSN to check the record behind a registered voice and face. A verified record shows the character, the Parent of Record, the tier, and the clearance status — so a studio, agency, or collaborator can confirm they are dealing with the real identity, and no replica.</p>
+            <p class="text-sm font-light leading-loose text-gray-400 mb-12">Enter a vSSN, a character&rsquo;s name, or the Parent of Record&rsquo;s name to check the record behind a registered voice and face. A verified record shows the character, the Parent of Record, the tier, and the clearance status — so a studio, agency, or collaborator can confirm they are dealing with the real identity, and no replica.</p>
             <form id="vssnLookup" class="frm" style="text-align:left;">
-                <label>vSSN</label>
-                <input type="text" id="vssnInput" placeholder="e.g. VSSN-2026-00419" autocomplete="off">
+                <label>vSSN, Character Name, or Parent Name</label>
+                <input type="text" id="vssnInput" placeholder="e.g. VSSN-2026-00419, Dante Vex, or Nehemiah M. Brown" autocomplete="off">
                 <div class="text-center"><button type="submit" class="btn-solid">Check the Record</button></div>
             </form>
             <div id="vssnResult" class="mt-10" style="text-align:left;"></div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">Founding registry: VSSN-2026-00419 through VSSN-2026-00434 &middot; Enter PARENT-OF-RECORD for the Parent of Record &middot; Enter SAMPLE-MEMBER for the labeled sample member record</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">Search by vSSN (founding registry: VSSN-2026-00419 through VSSN-2026-00434) &middot; By character name (e.g. Dante Vex) &middot; By parent name (Nehemiah M. Brown) &middot; Enter SAMPLE-MEMBER for the labeled sample member record</p>
         </div>
     </section>
 
@@ -206,23 +206,100 @@
             "SAMPLE-MEMBER": {name:"Jordan Avery — SAMPLE MEMBER RECORD (Demonstration Only)", parent:"Sample — not a Parent of Record for any registered character", status:"Sample Record — Not a Registry Certification", fingerprint:"None — sample records carry no registry fingerprint.", profile:"profile.html", profileLabel:"View Sample Member Profile"}
         };
         var form = document.getElementById('vssnLookup'), out = document.getElementById('vssnResult');
+
+        function norm(s){ return (s || '').toLowerCase().replace(/[.\u2019']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' '); }
+        function compactKey(s){ return (s || '').toUpperCase().replace(/[^A-Z0-9]+/g,''); }
+
+        var CHARACTERS = [];
+        Object.keys(REGISTRY).forEach(function(k){
+            if (k.indexOf('VSSN-') === 0) CHARACTERS.push({vssn:k, rec:REGISTRY[k]});
+        });
+
+        function recordCard(key, r){
+            return '<div class="panel" style="padding:2.5rem;"><h5>&#10003; Record Found — ' + r.status + '</h5>' +
+            '<div class="grid grid-cols-2 gap-6">' +
+            '<div><p class="spec-lbl">Character</p><p class="spec-val">' + r.name + '</p></div>' +
+            '<div><p class="spec-lbl">vSSN</p><p class="spec-val">' + key + '</p></div>' +
+            '<div><p class="spec-lbl">Parent of Record</p><p class="spec-val">' + r.parent + '</p></div>' +
+            '<div><p class="spec-lbl">Certification Status</p><p class="spec-val">' + r.status + '</p></div>' +
+            '</div>' +
+            '<div style="margin-top:1.5rem;"><p class="spec-lbl">Registry Fingerprint (SHA-256)</p><p class="vssn-box" style="word-break:break-all; letter-spacing:1px;">' + r.fingerprint + '</p></div>' +
+            '<div style="margin-top:2rem;"><a class="btn-solid" href="' + r.profile + '">' + (r.profileLabel || 'View Certified Profile') + '</a></div>' +
+            '</div>';
+        }
+
+        function compactCard(c){
+            var r = c.rec;
+            return '<div class="panel" style="padding:1.6rem; margin-top:1rem;">' +
+            '<div class="grid grid-cols-2 gap-6">' +
+            '<div><p class="spec-lbl">Character</p><p class="spec-val">' + r.name + '</p></div>' +
+            '<div><p class="spec-lbl">vSSN</p><p class="spec-val">' + c.vssn + '</p></div>' +
+            '<div><p class="spec-lbl">Parent of Record</p><p class="spec-val">' + r.parent + '</p></div>' +
+            '<div><p class="spec-lbl">Certification Status</p><p class="spec-val">' + r.status + '</p></div>' +
+            '</div>' +
+            '<div style="margin-top:1rem;"><p class="spec-lbl">Registry Fingerprint (SHA-256)</p><p class="vssn-box" style="word-break:break-all; letter-spacing:1px;">' + r.fingerprint + '</p></div>' +
+            '<div style="margin-top:1.4rem;"><a class="btn-line" href="' + r.profile + '">View Certified Profile</a></div>' +
+            '</div>';
+        }
+
+        function parentResults(){
+            var html = recordCard('PARENT-OF-RECORD', REGISTRY['PARENT-OF-RECORD']);
+            html += '<h3 class="text-2xl font-black uppercase tracking-tight" style="margin-top:2.5rem;">Characters Registered to This Parent (' + CHARACTERS.length + ')</h3>';
+            CHARACTERS.forEach(function(c){ html += compactCard(c); });
+            return html;
+        }
+
+        var PARENT_QUERIES = ['nehemiah m brown','nehemiah brown','nehemiah','brown','parent of record','parent'];
+        var SAMPLE_QUERIES = ['sample member','jordan avery','jordan','avery'];
+
         form.addEventListener('submit', function(e){
             e.preventDefault();
-            var key = (document.getElementById('vssnInput').value || '').trim().toUpperCase();
+            var raw = (document.getElementById('vssnInput').value || '').trim();
+            var key = raw.toUpperCase();
+            var q = norm(raw);
+            var html = null;
+
+            // 1) Exact registry key (vSSN or special key), incl. vSSN typed without dashes.
             var r = REGISTRY[key];
+            if (!r) {
+                var ck = compactKey(raw);
+                Object.keys(REGISTRY).forEach(function(k){ if (compactKey(k) === ck) { key = k; r = REGISTRY[k]; } });
+            }
             if (r) {
-                out.innerHTML = '<div class="panel" style="padding:2.5rem;"><h5>&#10003; Record Found — ' + r.status + '</h5>' +
-                '<div class="grid grid-cols-2 gap-6">' +
-                '<div><p class="spec-lbl">Character</p><p class="spec-val">' + r.name + '</p></div>' +
-                '<div><p class="spec-lbl">vSSN</p><p class="spec-val">' + key + '</p></div>' +
-                '<div><p class="spec-lbl">Parent of Record</p><p class="spec-val">' + r.parent + '</p></div>' +
-                '<div><p class="spec-lbl">Certification Status</p><p class="spec-val">' + r.status + '</p></div>' +
-                '</div>' +
-                '<div style="margin-top:1.5rem;"><p class="spec-lbl">Registry Fingerprint (SHA-256)</p><p class="vssn-box" style="word-break:break-all; letter-spacing:1px;">' + r.fingerprint + '</p></div>' +
-                '<div style="margin-top:2rem;"><a class="btn-solid" href="' + r.profile + '">' + (r.profileLabel || 'View Certified Profile') + '</a></div>' +
-                '</div>';
+                html = (key === 'PARENT-OF-RECORD') ? parentResults() : recordCard(key, r);
+            }
+
+            // 2) Parent-name search: the Parent of Record + every character registered to him.
+            if (!html && PARENT_QUERIES.indexOf(q) !== -1) {
+                html = parentResults();
+            }
+
+            // 3) Character-name search: exact or partial (substring) match on a character's name.
+            if (!html && q) {
+                var exact = [], partial = [];
+                CHARACTERS.forEach(function(c){
+                    var n = norm(c.rec.name);
+                    if (n === q) exact.push(c);
+                    else if (n.indexOf(q) !== -1 || q.indexOf(n) !== -1) partial.push(c);
+                });
+                var matches = exact.length ? exact : partial;
+                if (matches.length === 1) {
+                    html = recordCard(matches[0].vssn, matches[0].rec);
+                } else if (matches.length > 1) {
+                    html = '<h3 class="text-2xl font-black uppercase tracking-tight">' + matches.length + ' Records Match That Name</h3>';
+                    matches.forEach(function(c){ html += compactCard(c); });
+                }
+            }
+
+            // 4) The labeled sample member record, by its own name only.
+            if (!html && SAMPLE_QUERIES.indexOf(q) !== -1) {
+                html = recordCard('SAMPLE-MEMBER', REGISTRY['SAMPLE-MEMBER']);
+            }
+
+            if (html) {
+                out.innerHTML = html;
             } else {
-                out.innerHTML = '<div class="panel" style="padding:2.5rem; border-color:rgba(255,120,120,0.4);"><h5 style="color:#f87171;">No Record Found</h5><p>No registry record matches that vSSN. An unmatched vSSN means the identity is not registered with Cast AI Stars — treat any use of it as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
+                out.innerHTML = '<div class="panel" style="padding:2.5rem; border-color:rgba(255,120,120,0.4);"><h5 style="color:#f87171;">No Record Found</h5><p>No registry record matches that search. You can search by vSSN, by character name, or by the Parent of Record&rsquo;s name. An unmatched identity is not registered with Cast AI Stars — treat any use of it as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
             }
         });
     })();
