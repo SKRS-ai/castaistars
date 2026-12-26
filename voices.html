@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Voice Registry — vSSN | CASTAISTARS</title>
-    <meta name="description" content="The Voice Registry: every registered Cast AI Stars voice carries a vSSN and a declared taxonomy — voice type, vocal range, age band, tone, accent, language, and archetype — paired to the character's face.">
+    <meta name="description" content="The Voice Registry: every registered Cast AI Stars voice carries a vSSN and a declared taxonomy — voice type, vocal range, age band, accent/language, tone, archetype, and specialty tags — paired to the character's face.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
     <meta property="og:title" content="The Voice Registry — vSSN | CASTAISTARS">
-    <meta property="og:description" content="The Voice Registry: every registered Cast AI Stars voice carries a vSSN and a declared taxonomy — voice type, vocal range, age band, tone, accent, language, and archetype — paired to the character's face.">
+    <meta property="og:description" content="The Voice Registry: every registered Cast AI Stars voice carries a vSSN and a declared taxonomy — voice type, vocal range, age band, accent/language, tone, archetype, and specialty tags — paired to the character's face.">
     <meta property="og:url" content="https://castaistars.com/voices.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Voice Registry — vSSN | CASTAISTARS">
-    <meta name="twitter:description" content="The Voice Registry: every registered Cast AI Stars voice carries a vSSN and a declared taxonomy — voice type, vocal range, age band, tone, accent, language, and archetype — paired to the character's face.">
+    <meta name="twitter:description" content="The Voice Registry: every registered Cast AI Stars voice carries a vSSN and a declared taxonomy — voice type, vocal range, age band, accent/language, tone, archetype, and specialty tags — paired to the character's face.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
@@ -37,8 +37,9 @@
         .vssn-box { font-family: monospace; background: #000; color: #00e5ff; padding: 10px 15px; border: 1px solid rgba(0,229,255,0.4); letter-spacing: 2px; display: inline-block; }
         .badge-rep { display: inline-block; background: #00e5ff; color: #000; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 18px; }
         .badge-line { display: inline-block; border: 1px solid rgba(0,229,255,0.5); color: #00e5ff; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
+        .badge-off { display: inline-block; border: 1px solid rgba(255,255,255,0.15); color: #6b7280; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
         .sample-ribbon { background: #00e5ff; color: #000; text-align: center; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; padding: 12px 16px; line-height: 2; }
-        .stat-num { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
+        .stat-num { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
         .stat-lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; margin-top: 0.6rem; }
         .slot { border: 2px dashed rgba(255,255,255,0.18); background: #070707; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1rem; min-height: 170px; }
         .slot span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; }
@@ -52,6 +53,10 @@
         .btn-solid:hover { background: #00e5ff; }
         .btn-line { display: inline-block; border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; }
         .btn-line:hover { border-color: #00e5ff; color: #00e5ff; }
+        .rights-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .rights-table th { text-align: left; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; color: #00e5ff; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .rights-table td { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d1d5db; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .ok { color: #00e5ff; font-weight: 900; }
 
     </style>
 
@@ -126,6 +131,7 @@
         <a href="licensing.html">Licensing — Shield</a>
         <a href="compliance.html">vSSN Compliance</a>
         <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
         <a href="invitation.html">Request Invitation</a>
         <a href="contact.html">Contact</a>
         <a href="support.html">Support</a>
@@ -155,9 +161,9 @@
         <div class="max-w-5xl mx-auto text-center">
             <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-6 text-gray-500">The Voice Registry</h4>
             <h1 class="text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-8">A Voice Is<br><span class="italic" style="color:#00e5ff;">An Identity.</span></h1>
-            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto mb-10">A character's voice is as ownable as its face. At registration, every Cast AI Stars voice is issued a <span class="text-white font-bold">vSSN — a Voice Social Security Number</span> — and declared across the taxonomy below: type, range, age band, tone, accent, language, and archetype. Voice and face live on one record, inseparable under the Master Protocol.</p>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto mb-10">A character's voice is as ownable as its face. At registration, every Cast AI Stars voice is issued a <span class="text-white font-bold">vSSN — a Voice Social Security Number</span> — and declared across the taxonomy below: type, range, age band, accent and language, tone, archetype, and specialty tags. Voice and face live on one record, inseparable under the Master Protocol.</p>
             <span class="vssn-box text-sm">vSSN · VOICE SOCIAL SECURITY NUMBER</span>
-            <p class="text-xs font-light text-gray-500 mt-8">The compliance framework behind the vSSN lives on the <a href="compliance.html" style="color:#00e5ff;">vSSN Compliance</a> page.</p>
+            <p class="text-xs font-light text-gray-500 mt-8">The compliance framework behind the vSSN lives on the <a href="compliance.html" style="color:#00e5ff;">vSSN Compliance</a> page — and any record can be checked at <a href="verify.html" style="color:#00e5ff;">Verify a vSSN</a>.</p>
         </div>
     </section>
 
@@ -176,40 +182,40 @@
         <div class="max-w-6xl mx-auto space-y-16">
             <div>
                 <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Voice <span class="italic" style="color:#00e5ff;">Types.</span></h3>
-                <div><span class="chip">Hero / Protagonist</span><span class="chip">Villain / Antagonist</span><span class="chip">Mentor / Guide</span><span class="chip">Comic Relief</span><span class="chip">Narrator / Voice of God</span><span class="chip">Love Interest</span><span class="chip">Sidekick / Companion</span><span class="chip">Authority / Commander</span><span class="chip">Everyman / Relatable Lead</span><span class="chip">Trickster</span><span class="chip">Guardian / Protector</span><span class="chip">Rebel / Outlaw</span><span class="chip">Child</span><span class="chip">Elder / Sage</span><span class="chip">Creature / Monster</span><span class="chip">Robotic / AI</span><span class="chip">Androgynous / Ambiguous</span><span class="chip">Ensemble / Multi-Role</span></div>
+                <div><span class="chip">Lead</span><span class="chip">Supporting</span><span class="chip">Ensemble/Background</span><span class="chip">Narration/Documentary</span><span class="chip">Commercial/Promo</span><span class="chip">Animation</span><span class="chip">Video Game</span><span class="chip">Audiobook</span><span class="chip">Podcast/Host</span><span class="chip">Singing</span><span class="chip">Whisper/ASMR</span><span class="chip">AI Assistant/System</span></div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
                     <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Vocal <span class="italic" style="color:#00e5ff;">Ranges.</span></h3>
-                    <div><span class="chip">Sub-Bass / Deep Bass</span><span class="chip">Bass</span><span class="chip">Baritone</span><span class="chip">Tenor</span><span class="chip">Countertenor</span><span class="chip">Alto</span><span class="chip">Mezzo-Soprano</span><span class="chip">Soprano</span><span class="chip">Falsetto-Capable</span><span class="chip">Wide / Multi-Octave</span><span class="chip">Non-Vocal / Instrumental</span></div>
+                    <div><span class="chip">Soprano</span><span class="chip">Mezzo-Soprano</span><span class="chip">Alto/Contralto</span><span class="chip">Tenor</span><span class="chip">Baritone</span><span class="chip">Bass</span><span class="chip">Countertenor</span><span class="chip">Child Soprano</span><span class="chip">Adolescent (Changing)</span><span class="chip">Androgynous/Gender-Neutral</span><span class="chip">Non-Human/Synthetic</span></div>
                 </div>
                 <div>
                     <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Age <span class="italic" style="color:#00e5ff;">Bands.</span></h3>
-                    <div><span class="chip">Child · 4–9</span><span class="chip">Pre-Teen · 10–12</span><span class="chip">Teen · 13–17</span><span class="chip">Young Adult · 18–29</span><span class="chip">Adult · 30–44</span><span class="chip">Middle-Aged · 45–59</span><span class="chip">Senior · 60–79</span><span class="chip">Ancient · 80+</span><span class="chip">Ageless / Timeless</span></div>
+                    <div><span class="chip">Child 5–9</span><span class="chip">Pre-Teen 10–12</span><span class="chip">Teen 13–17</span><span class="chip">Young Adult 18–25</span><span class="chip">Adult 26–35</span><span class="chip">Mature Adult 36–50</span><span class="chip">Senior 51–65</span><span class="chip">Elder 66+</span><span class="chip">Ageless/Timeless</span><span class="chip">Ancient/Mythic</span></div>
                 </div>
             </div>
             <div>
                 <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Tones.</h3>
-                <div><span class="chip">Warm</span><span class="chip">Gravelly</span><span class="chip">Silky</span><span class="chip">Commanding</span><span class="chip">Whimsical</span><span class="chip">Menacing</span><span class="chip">Heroic</span><span class="chip">Sultry</span><span class="chip">Raspy</span><span class="chip">Crystalline / Clear</span><span class="chip">Breathy</span><span class="chip">Booming</span><span class="chip">Deadpan</span><span class="chip">Earnest</span><span class="chip">Dry / Sarcastic</span><span class="chip">Melancholic</span><span class="chip">Eerie</span><span class="chip">Playful</span><span class="chip">Regal</span><span class="chip">Weathered</span><span class="chip">Bright / Energetic</span><span class="chip">Soothing / Calm</span></div>
+                <div><span class="chip">Warm</span><span class="chip">Cold</span><span class="chip">Authoritative</span><span class="chip">Playful</span><span class="chip">Sarcastic</span><span class="chip">Menacing</span><span class="chip">Seductive</span><span class="chip">Innocent</span><span class="chip">Wise</span><span class="chip">Energetic</span><span class="chip">Calm</span><span class="chip">Urgent</span><span class="chip">Melancholic</span><span class="chip">Joyful</span><span class="chip">Mysterious</span><span class="chip">Robotic/Flat</span><span class="chip">Breathless</span><span class="chip">Gravelly</span><span class="chip">Smooth</span><span class="chip">Nasal</span><span class="chip">Raspy</span><span class="chip">Honeyed</span></div>
+            </div>
+            <div>
+                <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Accents &amp; <span class="italic" style="color:#00e5ff;">Languages.</span></h3>
+                <div><span class="chip">General American</span><span class="chip">British RP</span><span class="chip">Cockney/London</span><span class="chip">Scottish</span><span class="chip">Irish</span><span class="chip">Welsh</span><span class="chip">Australian</span><span class="chip">New Zealand</span><span class="chip">Canadian</span><span class="chip">South African</span><span class="chip">Indian English</span><span class="chip">Caribbean English</span><span class="chip">Southern US</span><span class="chip">New York/Brooklyn</span><span class="chip">Midwestern US</span><span class="chip">Boston</span><span class="chip">Texas/Southwestern US</span><span class="chip">AAVE</span><span class="chip">Chicano/Latino-American English</span><span class="chip">Asian-American English</span><span class="chip">Spanish (Latin American)</span><span class="chip">Spanish (Castilian)</span><span class="chip">French (Parisian)</span><span class="chip">French (Quebecois)</span><span class="chip">German</span><span class="chip">Italian</span><span class="chip">Portuguese (Brazilian)</span><span class="chip">Portuguese (European)</span><span class="chip">Russian</span><span class="chip">Mandarin</span><span class="chip">Cantonese</span><span class="chip">Japanese</span><span class="chip">Korean</span><span class="chip">Hindi</span><span class="chip">Arabic (Modern Standard)</span><span class="chip">Arabic (Egyptian/Levantine)</span><span class="chip">Hebrew</span><span class="chip">Dutch</span><span class="chip">Swedish</span><span class="chip">Norwegian</span><span class="chip">Danish</span><span class="chip">Polish</span><span class="chip">Turkish</span><span class="chip">Vietnamese</span><span class="chip">Thai</span><span class="chip">Indonesian</span><span class="chip">Elvish/High Fantasy</span><span class="chip">Dwarvish/Nordic Fantasy</span><span class="chip">Alien/Extraterrestrial</span><span class="chip">Robotic/Synthetic</span><span class="chip">Ancient/Archaic</span></div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
-                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Accents.</h3>
-                    <div><span class="chip">Neutral American</span><span class="chip">Southern U.S.</span><span class="chip">New York / Urban U.S.</span><span class="chip">Midwest U.S.</span><span class="chip">Western U.S.</span><span class="chip">British — RP</span><span class="chip">British — Regional</span><span class="chip">Irish</span><span class="chip">Scottish</span><span class="chip">Australian / NZ</span><span class="chip">French</span><span class="chip">German</span><span class="chip">Italian</span><span class="chip">Spanish — European</span><span class="chip">Spanish — Latin American</span><span class="chip">Portuguese</span><span class="chip">Eastern European</span><span class="chip">Middle Eastern</span><span class="chip">African</span><span class="chip">Caribbean</span><span class="chip">East Asian</span><span class="chip">South Asian</span><span class="chip">Southeast Asian</span><span class="chip">Non-Human / Synthetic</span></div>
+                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Archetypes.</h3>
+                    <div><span class="chip">Hero</span><span class="chip">Anti-Hero</span><span class="chip">Villain</span><span class="chip">Mentor/Sage</span><span class="chip">Trickster</span><span class="chip">Lover/Romantic Lead</span><span class="chip">Comic Relief</span><span class="chip">Guardian/Protector</span><span class="chip">Rebel</span><span class="chip">Innocent/Childlike</span><span class="chip">Ruler/Monarch</span><span class="chip">Explorer/Adventurer</span><span class="chip">Creator/Artist</span><span class="chip">Caregiver/Healer</span><span class="chip">Everyman/Everywoman</span><span class="chip">Shadow/Dark Mirror</span><span class="chip">Jester</span><span class="chip">Outlaw</span><span class="chip">Magician/Mystic</span><span class="chip">Sage/Scholar</span></div>
                 </div>
                 <div>
-                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Languages.</h3>
-                    <div><span class="chip">English</span><span class="chip">Spanish</span><span class="chip">French</span><span class="chip">German</span><span class="chip">Italian</span><span class="chip">Portuguese</span><span class="chip">Japanese</span><span class="chip">Korean</span><span class="chip">Mandarin</span><span class="chip">Hindi</span><span class="chip">Arabic</span><span class="chip">Multilingual</span><span class="chip">Non-Verbal / Vocalise</span></div>
+                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Specialty <span class="italic" style="color:#00e5ff;">Tags.</span></h3>
+                    <div><span class="chip">ADR/Dubbing Ready</span><span class="chip">Lip-Sync Optimized</span><span class="chip">Singing Range Verified</span><span class="chip">Accent Code-Switching</span><span class="chip">Bilingual</span><span class="chip">Multilingual (3+)</span><span class="chip">Whisper/Intimate</span><span class="chip">Shout/Battle Cry</span><span class="chip">Creature/Non-Human Vocalization</span><span class="chip">Elder/Ancient Voice</span><span class="chip">Child Voice (Parental Consent on File)</span><span class="chip">Celebrity Sound-Alike (with Consent)</span><span class="chip">Historical Figure (Public Domain)</span></div>
                 </div>
-            </div>
-            <div>
-                <h3 class="text-3xl font-black uppercase tracking-tighter mb-6">Archetypes.</h3>
-                <div><span class="chip">The Hero</span><span class="chip">The Villain</span><span class="chip">The Mentor</span><span class="chip">The Trickster</span><span class="chip">The Lover</span><span class="chip">The Rebel</span><span class="chip">The Ruler</span><span class="chip">The Sage</span><span class="chip">The Innocent</span><span class="chip">The Guardian</span><span class="chip">The Jester</span><span class="chip">The Explorer</span><span class="chip">The Creator</span><span class="chip">The Caregiver</span><span class="chip">The Everyman</span><span class="chip">The Shadow</span><span class="chip">The Sovereign</span><span class="chip">The Outlaw</span><span class="chip">The Magician</span><span class="chip">Custom / Hybrid</span></div>
             </div>
         </div>
         <div class="max-w-4xl mx-auto text-center mt-24">
             <h3 class="text-4xl font-black uppercase tracking-tighter mb-6">Put your character's voice <span class="italic" style="color:#00e5ff;">on the record.</span></h3>
-            <p class="text-sm font-light text-gray-400 leading-loose mb-10">Registration declares the voice, issues the vSSN, and anchors both to the Genesis Record — before anyone else can claim the sound of your star.</p>
+            <p class="text-sm font-light text-gray-400 leading-loose mb-10">Registration declares the voice across this taxonomy, issues the vSSN, and anchors both to the Genesis Record — before anyone else can claim the sound of your star.</p>
             <a href="onboard.html" class="btn-solid">Start Registration</a>
         </div>
     </section>
@@ -223,6 +229,7 @@
                 <a href="studios.html">For Studios &amp; Producers</a>
                 <a href="casting.html">Casting Agencies</a>
                 <a href="voices.html">Voice Registry</a>
+                <a href="stories.html">Stories — Realm Slate</a>
                 <a href="inquiry.html">Talent Inquiry</a>
                 <a href="pricing.html">Licensing Rates</a>
             </div>
@@ -240,8 +247,12 @@
             <div class="footer-col">
                 <h5>Governance</h5>
                 <a href="ip-vault.html">The IP Vault</a>
+                <a href="verify.html">Verify a vSSN</a>
                 <a href="licensing.html">Licensing Protocol</a>
+                <a href="licensing-terms.html">License Terms</a>
                 <a href="compliance.html">vSSN Compliance</a>
+                <a href="disclosures.html">AI Disclosures</a>
+                <a href="trust-safety.html">Trust &amp; Safety</a>
                 <a href="success.html">Case Studies</a>
             </div>
             <div class="footer-col">

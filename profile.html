@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Member Profile — Sample | CASTAISTARS</title>
-    <meta name="description" content="The CASTAISTARS member profile: a studio-grade public page for a represented creator and their registered AI characters — vSSN-verified, presented by the agency. Sample template.">
+    <meta name="description" content="The CASTAISTARS member profile: studio identity bar, character stage, roster grid, voice & persona dossier, IP provenance and rights matrix, credits, and the booking & clearance desk. Sample template featuring Dante Vex.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
     <meta property="og:title" content="Member Profile — Sample | CASTAISTARS">
-    <meta property="og:description" content="The CASTAISTARS member profile: a studio-grade public page for a represented creator and their registered AI characters — vSSN-verified, presented by the agency. Sample template.">
+    <meta property="og:description" content="The CASTAISTARS member profile: studio identity bar, character stage, roster grid, voice & persona dossier, IP provenance and rights matrix, credits, and the booking & clearance desk. Sample template featuring Dante Vex.">
     <meta property="og:url" content="https://castaistars.com/profile.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Member Profile — Sample | CASTAISTARS">
-    <meta name="twitter:description" content="The CASTAISTARS member profile: a studio-grade public page for a represented creator and their registered AI characters — vSSN-verified, presented by the agency. Sample template.">
+    <meta name="twitter:description" content="The CASTAISTARS member profile: studio identity bar, character stage, roster grid, voice & persona dossier, IP provenance and rights matrix, credits, and the booking & clearance desk. Sample template featuring Dante Vex.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
@@ -37,8 +37,9 @@
         .vssn-box { font-family: monospace; background: #000; color: #00e5ff; padding: 10px 15px; border: 1px solid rgba(0,229,255,0.4); letter-spacing: 2px; display: inline-block; }
         .badge-rep { display: inline-block; background: #00e5ff; color: #000; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 18px; }
         .badge-line { display: inline-block; border: 1px solid rgba(0,229,255,0.5); color: #00e5ff; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
+        .badge-off { display: inline-block; border: 1px solid rgba(255,255,255,0.15); color: #6b7280; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
         .sample-ribbon { background: #00e5ff; color: #000; text-align: center; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; padding: 12px 16px; line-height: 2; }
-        .stat-num { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
+        .stat-num { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
         .stat-lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; margin-top: 0.6rem; }
         .slot { border: 2px dashed rgba(255,255,255,0.18); background: #070707; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1rem; min-height: 170px; }
         .slot span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; }
@@ -52,10 +53,20 @@
         .btn-solid:hover { background: #00e5ff; }
         .btn-line { display: inline-block; border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; }
         .btn-line:hover { border-color: #00e5ff; color: #00e5ff; }
+        .rights-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .rights-table th { text-align: left; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; color: #00e5ff; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .rights-table td { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d1d5db; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .ok { color: #00e5ff; font-weight: 900; }
 
         .profile-hero { background: radial-gradient(ellipse at 20% 0%, rgba(0,229,255,0.14), transparent 55%), linear-gradient(160deg, #0b1220 0%, #050505 55%, #000 100%); }
         .avatar-ring { width: 120px; height: 120px; border-radius: 9999px; border: 2px solid #00e5ff; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 900; color: #00e5ff; background: #06121a; letter-spacing: 0.05em; flex: none; }
-        .char-art { background: radial-gradient(ellipse at 50% 20%, rgba(0,229,255,0.22), transparent 60%), linear-gradient(200deg, #0d1b2a 0%, #050505 70%); min-height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 2rem; border: 1px solid rgba(0,229,255,0.35); }
+        .char-stage { position: relative; min-height: 520px; background-size: cover; background-position: center top; border: 1px solid rgba(0,229,255,0.35); display: flex; align-items: flex-end; padding: 2.5rem; overflow: hidden; }
+        .char-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000 22%, transparent 65%); }
+        .char-stage > div { position: relative; z-index: 2; }
+        .roster-card { border: 1px solid rgba(255,255,255,0.1); background: #0a0a0a; overflow: hidden; transition: 0.3s; }
+        .roster-card:hover { border-color: #00e5ff; }
+        .roster-art { height: 300px; background-size: cover; background-position: center top; position: relative; }
+        .roster-art.slot { background: radial-gradient(ellipse at 50% 20%, rgba(0,229,255,0.18), transparent 60%), linear-gradient(200deg, #0d1b2a, #050505); display: flex; align-items: center; justify-content: center; }
 
     </style>
 
@@ -130,6 +141,7 @@
         <a href="licensing.html">Licensing — Shield</a>
         <a href="compliance.html">vSSN Compliance</a>
         <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
         <a href="invitation.html">Request Invitation</a>
         <a href="contact.html">Contact</a>
         <a href="support.html">Support</a>
@@ -153,7 +165,7 @@
         </div>
     </nav>
 
-    <div class="sample-ribbon">Sample Member Profile — The page every Cast AI Stars member receives. Names, character &amp; figures below are a sample.</div>
+    <div class="sample-ribbon">Sample Member Profile — The page every Cast AI Stars member receives. Names &amp; figures below are a sample; the featured character is from the documented registry.</div>
 
     <section class="profile-hero py-20 px-6 md:px-12 border-b border-white/5">
         <div class="max-w-6xl mx-auto">
@@ -166,51 +178,44 @@
                 </div>
                 <div class="flex flex-col gap-3 items-center md:items-end">
                     <span class="badge-rep">Represented by Cast AI Stars</span>
-                    <span class="badge-line">Representation Active — Genesis Tier</span>
+                    <span class="badge-line">Tier — Genesis</span>
                 </div>
             </div>
             <div class="flex flex-wrap gap-3 mt-12 justify-center md:justify-start">
-                <span class="badge-line">&#10003; vSSN Verified</span>
-                <span class="badge-line">&#10003; Genesis Record Anchored</span>
-                <span class="badge-line">&#10003; Parent of Record — Verified</span>
-                <span class="badge-line">&#10003; Licensing Shield — Active</span>
+                <span class="badge-line">&#10003; vSSN Registered</span>
+                <span class="badge-line">&#10003; IP-Vault Sealed</span>
+                <span class="badge-line">&#10003; CDA Verified</span>
+                <span class="badge-line">&#10003; Consent-Cleared Seed</span>
+                <span class="badge-line">&#10003; Zero-Replica Attested</span>
+                <span class="badge-line">&#10003; Multi-Scene Locked</span>
+                <span class="badge-off">REALAiiD Layer-1 Attested — Verification-Gated · Not Yet Attested</span>
             </div>
         </div>
     </section>
 
     <section class="py-14 px-6 md:px-12" style="background:#050505;">
         <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="panel"><div class="stat-num">3</div><div class="stat-lbl">Characters Registered</div></div>
-            <div class="panel"><div class="stat-num">2</div><div class="stat-lbl">Licenses Issued</div></div>
-            <div class="panel"><div class="stat-num">7</div><div class="stat-lbl">Presentations &amp; Submissions</div></div>
-            <div class="panel"><div class="stat-num">80%</div><div class="stat-lbl">Creator Sovereign Split</div></div>
+            <div class="panel"><div class="stat-num" style="font-size:1.15rem; letter-spacing:0.05em;">VSSN-2026-00419</div><div class="stat-lbl">Featured vSSN ID</div></div>
+            <div class="panel"><div class="stat-num">3</div><div class="stat-lbl">Roster Count</div></div>
+            <div class="panel"><div class="stat-num">98</div><div class="stat-lbl">Continuity Score</div></div>
+            <div class="panel"><div class="stat-num">LOCKED</div><div class="stat-lbl">Voice-ID Lock</div></div>
+            <div class="panel"><div class="stat-num">72H</div><div class="stat-lbl">Median Delivery — Sample</div></div>
+            <div class="panel"><div class="stat-num">92%</div><div class="stat-lbl">Clearance Completeness</div></div>
+            <div class="panel"><div class="stat-num">GENESIS</div><div class="stat-lbl">Tier Badge</div></div>
+            <div class="panel"><div class="stat-num">14</div><div class="stat-lbl">IP-Vault Deposits</div></div>
         </div>
     </section>
 
     <section class="py-20 px-6 md:px-12 border-t border-white/5">
         <div class="max-w-6xl mx-auto">
-            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">Primary Character</h4>
-            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">The <span class="italic" style="color:#00e5ff;">Showcase.</span></h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="char-art">
-                    <p class="text-[9px] font-black uppercase tracking-[0.5em] text-gray-500 mb-6">Primary Character Artwork — Member Media Slot</p>
-                    <h3 class="text-8xl font-black uppercase tracking-tighter leading-[0.85]">Nova<br><span class="italic" style="color:#00e5ff;">Vale</span></h3>
-                    <p class="text-[10px] font-bold uppercase tracking-[0.35em] text-gray-400 mt-8">High-Fidelity Cinema Hero · The Guardian</p>
-                </div>
-                <div class="panel" style="padding:2.5rem;">
-                    <h5>Registered Identity</h5>
-                    <p class="mb-6">Nova Vale is a registered synthetic star of Cast AI Stars. Her face, visual design, and voice are one inseparable identity on the Genesis Record — anchored to her Parent of Record and protected under the Master Protocol.</p>
-                    <div class="mb-8">
-                        <p class="spec-lbl">Authenticated vSSN</p>
-                        <span class="vssn-box text-xs">512-XX-2026 · SAMPLE</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-6 mb-10">
-                        <div><p class="spec-lbl">Parent of Record</p><p class="spec-val">Jordan Avery</p></div>
-                        <div><p class="spec-lbl">Market Classification</p><p class="spec-val">Cinema Hero</p></div>
-                        <div><p class="spec-lbl">Voice Type</p><p class="spec-val">Hero / Protagonist</p></div>
-                        <div><p class="spec-lbl">Archetype</p><p class="spec-val">The Guardian</p></div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-4">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">Hero Reel &amp; Character Stage</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">Featured <span class="italic" style="color:#00e5ff;">Star.</span></h2>
+            <div class="char-stage" style="background-image: url('DANTE VEX.png');">
+                <div>
+                    <p class="text-[9px] font-black uppercase tracking-[0.5em] text-gray-400 mb-4">Hero Reel — Member Media Stage</p>
+                    <h3 class="text-7xl font-black uppercase tracking-tighter leading-[0.85]">Dante <span class="italic" style="color:#00e5ff;">Vex</span></h3>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.35em] text-gray-300 mt-6">Lead Vocalist / RDA Disruption · vSSN-2026-00419 · Sample Record</p>
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
                         <a href="character-profile.html" class="btn-solid">Full Character Profile</a>
                         <a href="inquiry.html" class="btn-line">License This Character</a>
                     </div>
@@ -221,56 +226,115 @@
 
     <section class="py-20 px-6 md:px-12 border-t border-white/5" style="background:#050505;">
         <div class="max-w-6xl mx-auto">
-            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">Voice Profile</h4>
-            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">One Face. <span class="italic" style="color:#00e5ff;">One Voice.</span></h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <div class="panel"><p class="spec-lbl">Voice Type</p><p class="spec-val">Hero / Protagonist</p></div>
-                <div class="panel"><p class="spec-lbl">Vocal Range</p><p class="spec-val">Alto</p></div>
-                <div class="panel"><p class="spec-lbl">Age Band</p><p class="spec-val">Young Adult · 18–29</p></div>
-                <div class="panel"><p class="spec-lbl">Tone</p><p class="spec-val">Warm · Commanding</p></div>
-                <div class="panel"><p class="spec-lbl">Accent</p><p class="spec-val">Neutral American</p></div>
-                <div class="panel"><p class="spec-lbl">Language</p><p class="spec-val">English</p></div>
-                <div class="panel"><p class="spec-lbl">Voice Pairing</p><p class="spec-val">Paired &amp; Anchored</p></div>
-                <div class="panel"><p class="spec-lbl">Voice Registry</p><p class="spec-val"><a href="voices.html" style="color:#00e5ff; text-decoration:none;">vSSN Record &#8594;</a></p></div>
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">The Roster</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">Every Star, <span class="italic" style="color:#00e5ff;">On Record.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="roster-card">
+                    <div class="roster-art" style="background-image: url('DANTE VEX.png');"></div>
+                    <div class="p-6">
+                        <p class="spec-val" style="font-size:16px;">Dante Vex</p>
+                        <p class="text-[10px] font-mono text-cyan-400 tracking-widest mt-1">VSSN-2026-00419 · SAMPLE</p>
+                        <p class="text-xs font-light text-gray-400 mt-3 leading-relaxed">Lead vocalist of RDA Disruption — a front-man built for the main stage.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="badge-line">vSSN Registered</span>
+                            <span class="badge-line">Singing Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="roster-card">
+                    <div class="roster-art slot"><span class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-500">Portrait — Member Media Slot</span></div>
+                    <div class="p-6">
+                        <p class="spec-val" style="font-size:16px;">Koda-9</p>
+                        <p class="text-[10px] font-mono text-cyan-400 tracking-widest mt-1">VSSN-2026-00420 · SAMPLE</p>
+                        <p class="text-xs font-light text-gray-400 mt-3 leading-relaxed">A synthetic sidekick with a system voice and a loyal streak.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="badge-line">vSSN Registered</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="roster-card">
+                    <div class="roster-art slot"><span class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-500">Portrait — Member Media Slot</span></div>
+                    <div class="p-6">
+                        <p class="spec-val" style="font-size:16px;">Madame Lueur</p>
+                        <p class="text-[10px] font-mono text-cyan-400 tracking-widest mt-1">VSSN-2026-00421 · SAMPLE</p>
+                        <p class="text-xs font-light text-gray-400 mt-3 leading-relaxed">An elder mentor voice — honeyed, wise, and impossible to rush.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="badge-line">vSSN Registered</span>
+                            <span class="badge-line">IP-Vault Sealed</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <section class="py-20 px-6 md:px-12 border-t border-white/5">
         <div class="max-w-6xl mx-auto">
-            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">Media Gallery</h4>
-            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">The <span class="italic" style="color:#00e5ff;">Vault Door.</span></h2>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="slot"><strong>Portrait Gallery</strong><span>Member Media Slot</span></div>
-                <div class="slot"><strong>Motion Reel</strong><span>Member Media Slot</span></div>
-                <div class="slot"><strong>Voice Reel</strong><span>Member Media Slot</span></div>
-                <div class="slot"><strong>Stills &amp; Key Art</strong><span>Member Media Slot</span></div>
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">Voice &amp; Persona Dossier — Dante Vex</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">One Face. <span class="italic" style="color:#00e5ff;">One Voice.</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="panel"><p class="spec-lbl">Voice Type</p><p class="spec-val">Lead · Singing</p></div>
+                <div class="panel"><p class="spec-lbl">Vocal Range</p><p class="spec-val">Baritone</p></div>
+                <div class="panel"><p class="spec-lbl">Age Band</p><p class="spec-val">Adult · 26–35</p></div>
+                <div class="panel"><p class="spec-lbl">Tone</p><p class="spec-val">Gravelly · Energetic</p></div>
+                <div class="panel"><p class="spec-lbl">Accent / Language</p><p class="spec-val">General American</p></div>
+                <div class="panel"><p class="spec-lbl">Archetype</p><p class="spec-val">Rebel</p></div>
+                <div class="panel"><p class="spec-lbl">Specialty</p><p class="spec-val">Singing Range Verified · Shout/Battle Cry</p></div>
+                <div class="panel"><p class="spec-lbl">Voice Registry</p><p class="spec-val"><a href="voices.html" style="color:#00e5ff; text-decoration:none;">Taxonomy &#8594;</a></p></div>
             </div>
+            <div class="panel mt-8" style="padding:2.5rem;">
+                <h5>About the Creator</h5>
+                <p style="font-size:13px;">Jordan Avery is a digital sculptor building original synthetic performers for film, games, and brand worlds. Every character on this profile was imagined, designed, and voiced under Avery's direction — and every one is registered here, under Avery's name as Parent of Record. Representation by Cast AI Stars covers presentation, submission, and licensing for the full roster, under the 20/80 Sovereign Split: the creator keeps 80% of every license.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 md:px-12 border-t border-white/5" style="background:#050505;">
+        <div class="max-w-6xl mx-auto">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">IP Provenance &amp; Rights Matrix — Dante Vex</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">Cleared, <span class="italic" style="color:#00e5ff;">By Category.</span></h2>
+            <div style="overflow-x:auto;">
+            <table class="rights-table">
+                <tr><th>Use Category</th><th>Face / Likeness</th><th>Voice (vSSN)</th><th>Status</th></tr>
+                <tr><td>Pitch / Animatics</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>On Record</td></tr>
+                <tr><td>Indie / Festival</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>On Record</td></tr>
+                <tr><td>Commercial / Ads</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>Per-Campaign License</td></tr>
+                <tr><td>Gaming</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>Per-Title License</td></tr>
+                <tr><td>Music Sync</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>On Record</td></tr>
+            </table>
+            </div>
+            <p class="text-xs font-light text-gray-500 mt-6 leading-loose">Provenance: Genesis Record anchored 2026 · 14 IP-Vault deposits · CDA copyright verification on file. Plain-English terms for every category: <a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a>. Verify this record any time: <a href="verify.html" style="color:#00e5ff;">Verify a vSSN</a>.</p>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 md:px-12 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">Credits &amp; Treatments</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-12">The Work, <span class="italic" style="color:#00e5ff;">Labeled Honestly.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="panel"><h5>RDA Disruption — Live Persona</h5><p>Front-man identity for the RDA Disruption act, carried across music and media.</p><p class="mt-4"><span class="badge-line">Development</span></p></div>
+                <div class="panel"><h5>Character Treatment — Dante Vex</h5><p>Origin treatment and persona bible for the featured star, held in the IP Vault.</p><p class="mt-4"><span class="badge-line">Concept</span></p></div>
+                <div class="panel"><h5>Realm Slate — Attachments</h5><p>Characters from this roster are attached to treatments on the Realm slate as they develop.</p><p class="mt-4"><span class="badge-line">Concept</span></p></div>
+            </div>
+            <p class="text-xs font-light text-gray-500 mt-8">Nothing on this profile is presented as a produced credit unless it is one. Development and Concept labels are the standard here. <a href="stories.html" style="color:#00e5ff;">The Realm Slate &#8594;</a></p>
         </div>
     </section>
 
     <section class="py-20 px-6 md:px-12 border-t border-white/5" style="background:#050505;">
         <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div class="panel lg:col-span-2" style="padding:2.5rem;">
-                <h5>About the Creator</h5>
-                <p class="mb-4" style="font-size:13px;">Jordan Avery is a digital sculptor building original synthetic performers for film, games, and brand worlds. Every character on this profile was imagined, designed, and voiced under Avery's direction — and every one is registered here, under Avery's name as Parent of Record.</p>
-                <p style="font-size:13px;">Representation by Cast AI Stars covers presentation, submission, and licensing for the full roster below, under the 20/80 Sovereign Split: the creator keeps 80% of every license.</p>
+                <h5>Booking &amp; Clearance Desk</h5>
+                <p class="mb-4" style="font-size:13px;">All booking for this roster runs through the Cast AI Stars desk. Clearance completeness for the featured star stands at 92% — identity, voice, and rights documentation on record and verifiable before any license is signed.</p>
+                <p style="font-size:13px;">Studios and casting agencies: send the brief, and the desk answers with presentation, availability, and license terms under the Master Protocol.</p>
             </div>
-            <div class="panel" style="padding:2.5rem;">
-                <h5>Also on This Roster</h5>
-                <div class="mb-6">
-                    <p class="spec-val mb-1">Koda-9</p>
-                    <p class="text-[10px] uppercase tracking-widest text-gray-500">Robotic / AI · Sidekick — vSSN Sample Record</p>
-                </div>
-                <div>
-                    <p class="spec-val mb-1">Madame Lueur</p>
-                    <p class="text-[10px] uppercase tracking-widest text-gray-500">Elder / Sage · Mentor — vSSN Sample Record</p>
-                </div>
+            <div class="panel flex flex-col justify-center gap-4" style="padding:2.5rem;">
+                <a href="inquiry.html" class="btn-solid" style="text-align:center;">Book This Roster</a>
+                <a href="verify.html" class="btn-line" style="text-align:center;">Verify the vSSN</a>
             </div>
         </div>
         <div class="max-w-6xl mx-auto text-center mt-20">
             <h3 class="text-4xl font-black uppercase tracking-tighter mb-6">This profile is <span class="italic" style="color:#00e5ff;">yours</span> when you register.</h3>
-            <p class="text-sm font-light text-gray-400 max-w-2xl mx-auto mb-10 leading-loose">Every Cast AI Stars member receives a studio-grade profile like this one — your name as Parent, your characters showcased, your voice on the record, and the agency presenting you to the industry.</p>
+            <p class="text-sm font-light text-gray-400 max-w-2xl mx-auto mb-10 leading-loose">Every Cast AI Stars member receives a studio-grade profile like this one — your name as Parent, your characters on stage, your voice on the record, and the agency presenting you to the industry.</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <a href="onboard.html" class="btn-solid">Birth Your Character</a>
                 <a href="representation.html" class="btn-line">How Representation Works</a>
@@ -287,6 +351,7 @@
                 <a href="studios.html">For Studios &amp; Producers</a>
                 <a href="casting.html">Casting Agencies</a>
                 <a href="voices.html">Voice Registry</a>
+                <a href="stories.html">Stories — Realm Slate</a>
                 <a href="inquiry.html">Talent Inquiry</a>
                 <a href="pricing.html">Licensing Rates</a>
             </div>
@@ -304,8 +369,12 @@
             <div class="footer-col">
                 <h5>Governance</h5>
                 <a href="ip-vault.html">The IP Vault</a>
+                <a href="verify.html">Verify a vSSN</a>
                 <a href="licensing.html">Licensing Protocol</a>
+                <a href="licensing-terms.html">License Terms</a>
                 <a href="compliance.html">vSSN Compliance</a>
+                <a href="disclosures.html">AI Disclosures</a>
+                <a href="trust-safety.html">Trust &amp; Safety</a>
                 <a href="success.html">Case Studies</a>
             </div>
             <div class="footer-col">

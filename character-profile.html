@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Character Profile — Nova Vale (Sample) | CASTAISTARS</title>
-    <meta name="description" content="Character profile template: a registered synthetic star's full showcase — vSSN identity, voice DNA, temperament, and licensing availability. Sample character.">
+    <title>Character Profile — Dante Vex (Sample) | CASTAISTARS</title>
+    <meta name="description" content="Character profile: Dante Vex — registered synthetic star, vSSN-2026-00419 (sample record). Voice DNA, persona dossier, rights matrix, and licensing availability under the plain-English license terms.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
-    <meta property="og:title" content="Character Profile — Nova Vale (Sample) | CASTAISTARS">
-    <meta property="og:description" content="Character profile template: a registered synthetic star's full showcase — vSSN identity, voice DNA, temperament, and licensing availability. Sample character.">
+    <meta property="og:title" content="Character Profile — Dante Vex (Sample) | CASTAISTARS">
+    <meta property="og:description" content="Character profile: Dante Vex — registered synthetic star, vSSN-2026-00419 (sample record). Voice DNA, persona dossier, rights matrix, and licensing availability under the plain-English license terms.">
     <meta property="og:url" content="https://castaistars.com/character-profile.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Character Profile — Nova Vale (Sample) | CASTAISTARS">
-    <meta name="twitter:description" content="Character profile template: a registered synthetic star's full showcase — vSSN identity, voice DNA, temperament, and licensing availability. Sample character.">
+    <meta name="twitter:title" content="Character Profile — Dante Vex (Sample) | CASTAISTARS">
+    <meta name="twitter:description" content="Character profile: Dante Vex — registered synthetic star, vSSN-2026-00419 (sample record). Voice DNA, persona dossier, rights matrix, and licensing availability under the plain-English license terms.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
@@ -37,8 +37,9 @@
         .vssn-box { font-family: monospace; background: #000; color: #00e5ff; padding: 10px 15px; border: 1px solid rgba(0,229,255,0.4); letter-spacing: 2px; display: inline-block; }
         .badge-rep { display: inline-block; background: #00e5ff; color: #000; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 18px; }
         .badge-line { display: inline-block; border: 1px solid rgba(0,229,255,0.5); color: #00e5ff; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
+        .badge-off { display: inline-block; border: 1px solid rgba(255,255,255,0.15); color: #6b7280; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 10px 16px; }
         .sample-ribbon { background: #00e5ff; color: #000; text-align: center; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; padding: 12px 16px; line-height: 2; }
-        .stat-num { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
+        .stat-num { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1; }
         .stat-lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; margin-top: 0.6rem; }
         .slot { border: 2px dashed rgba(255,255,255,0.18); background: #070707; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1rem; min-height: 170px; }
         .slot span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; }
@@ -52,8 +53,10 @@
         .btn-solid:hover { background: #00e5ff; }
         .btn-line { display: inline-block; border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; }
         .btn-line:hover { border-color: #00e5ff; color: #00e5ff; }
-
-        .char-art { background: radial-gradient(ellipse at 50% 18%, rgba(0,229,255,0.22), transparent 60%), linear-gradient(200deg, #0d1b2a 0%, #050505 70%); min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 2rem; border: 1px solid rgba(0,229,255,0.35); }
+        .rights-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .rights-table th { text-align: left; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; color: #00e5ff; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .rights-table td { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d1d5db; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .ok { color: #00e5ff; font-weight: 900; }
 
     </style>
 
@@ -128,6 +131,7 @@
         <a href="licensing.html">Licensing — Shield</a>
         <a href="compliance.html">vSSN Compliance</a>
         <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
         <a href="invitation.html">Request Invitation</a>
         <a href="contact.html">Contact</a>
         <a href="support.html">Support</a>
@@ -151,7 +155,7 @@
         </div>
     </nav>
 
-    <div class="sample-ribbon">Sample Character Profile — The detail page every registered character receives. This character is a sample.</div>
+    <div class="sample-ribbon">Sample Character Profile — The detail page every registered character receives. This record is a sample, featuring a documented registry character.</div>
 
     <section class="py-16 px-6 md:px-12">
         <div class="max-w-6xl mx-auto">
@@ -159,7 +163,7 @@
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mt-10 mb-14">
                 <div>
                     <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4" style="color:#00e5ff;">Character Profile // Registered Star</h4>
-                    <h1 class="text-8xl font-black uppercase tracking-tighter leading-[0.85]">Nova <span class="italic" style="color:#00e5ff;">Vale</span></h1>
+                    <h1 class="text-8xl font-black uppercase tracking-tighter leading-[0.85]">Dante <span class="italic" style="color:#00e5ff;">Vex</span></h1>
                 </div>
                 <div class="flex flex-col gap-3 items-start lg:items-end">
                     <span class="badge-rep">Represented by Cast AI Stars</span>
@@ -168,34 +172,36 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="char-art">
-                    <p class="text-[9px] font-black uppercase tracking-[0.5em] text-gray-500 mb-6">Character Artwork — Member Media Slot</p>
-                    <h3 class="text-8xl font-black uppercase tracking-tighter leading-[0.85]">Nova<br><span class="italic" style="color:#00e5ff;">Vale</span></h3>
-                    <p class="text-[10px] font-bold uppercase tracking-[0.35em] text-gray-400 mt-8">High-Fidelity Cinema Hero</p>
-                </div>
+                <div style="min-height:560px; background-size:cover; background-position:center top; border:1px solid rgba(0,229,255,0.35); background-image:url('DANTE VEX.png');"></div>
                 <div class="space-y-8">
                     <div class="panel" style="padding:2.5rem;">
                         <h5>Registered Identity</h5>
                         <div class="mb-8">
                             <p class="spec-lbl">Authenticated vSSN</p>
-                            <span class="vssn-box text-xs">512-XX-2026 · SAMPLE</span>
+                            <span class="vssn-box text-xs">VSSN-2026-00419 · SAMPLE</span>
                         </div>
                         <div class="grid grid-cols-2 gap-6">
-                            <div><p class="spec-lbl">Parent of Record</p><p class="spec-val">Jordan Avery</p></div>
+                            <div><p class="spec-lbl">Parent of Record</p><p class="spec-val">Jordan Avery · Sample</p></div>
                             <div><p class="spec-lbl">Genesis Record</p><p class="spec-val">Anchored · 2026</p></div>
                             <div><p class="spec-lbl">Identity Status</p><p class="spec-val">Verified Artist</p></div>
                             <div><p class="spec-lbl">Licensing Shield</p><p class="spec-val">Active</p></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-8">
+                            <span class="badge-line">vSSN Registered</span>
+                            <span class="badge-line">IP-Vault Sealed</span>
+                            <span class="badge-line">CDA Verified</span>
+                            <span class="badge-line">Multi-Scene Locked</span>
                         </div>
                     </div>
                     <div class="panel" style="padding:2.5rem;">
                         <h5>Voice DNA</h5>
                         <div class="grid grid-cols-2 gap-6">
-                            <div><p class="spec-lbl">Voice Type</p><p class="spec-val">Hero / Protagonist</p></div>
-                            <div><p class="spec-lbl">Vocal Range</p><p class="spec-val">Alto</p></div>
-                            <div><p class="spec-lbl">Age Band</p><p class="spec-val">Young Adult · 18–29</p></div>
-                            <div><p class="spec-lbl">Tone</p><p class="spec-val">Warm · Commanding</p></div>
-                            <div><p class="spec-lbl">Accent</p><p class="spec-val">Neutral American</p></div>
-                            <div><p class="spec-lbl">Language</p><p class="spec-val">English</p></div>
+                            <div><p class="spec-lbl">Voice Type</p><p class="spec-val">Lead · Singing</p></div>
+                            <div><p class="spec-lbl">Vocal Range</p><p class="spec-val">Baritone</p></div>
+                            <div><p class="spec-lbl">Age Band</p><p class="spec-val">Adult · 26–35</p></div>
+                            <div><p class="spec-lbl">Tone</p><p class="spec-val">Gravelly · Energetic</p></div>
+                            <div><p class="spec-lbl">Accent / Language</p><p class="spec-val">General American</p></div>
+                            <div><p class="spec-lbl">Archetype</p><p class="spec-val">Rebel</p></div>
                         </div>
                         <p class="mt-6">Voice and face are paired on one vSSN record. If it isn't on the record, it isn't authorized. <a href="voices.html" style="color:#00e5ff;">The Voice Registry &#8594;</a></p>
                     </div>
@@ -204,18 +210,23 @@
 
             <div class="panel mt-8" style="padding:2.5rem;">
                 <h5>Temperament &amp; Persona</h5>
-                <p style="font-size:13px;">Stoic under pressure, warm in command. Nova Vale carries a guardian's instinct — the first through the door and the last to leave. Built for heroic leads in cinema, series, and interactive worlds where the audience has to trust the face on screen.</p>
+                <p style="font-size:13px;">A front-man's voltage with a rebel's edge. Dante Vex was built to hold a stage and a storyline at the same time — lead vocalist of RDA Disruption, and a lead character for music-driven film, series, and game worlds.</p>
             </div>
 
-            <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Licensing <span class="italic" style="color:#00e5ff;">Availability.</span></h3>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="panel text-center"><h5 style="letter-spacing:0.3em;">Cameo</h5><p>Short-form appearances, social, and campaign moments.</p></div>
-                <div class="panel text-center"><h5 style="letter-spacing:0.3em;">Supporting</h5><p>Recurring roles across a season, series, or product line.</p></div>
-                <div class="panel text-center"><h5 style="letter-spacing:0.3em;">Lead</h5><p>Principal casting for features, games, and flagship campaigns.</p></div>
-                <div class="panel text-center"><h5 style="letter-spacing:0.3em;">The Crossover</h5><p>Multi-world licensing — one identity, every medium.</p></div>
+            <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Rights <span class="italic" style="color:#00e5ff;">Matrix.</span></h3>
+            <div style="overflow-x:auto;">
+            <table class="rights-table">
+                <tr><th>Use Category</th><th>Face / Likeness</th><th>Voice (vSSN)</th><th>Terms</th></tr>
+                <tr><td>Pitch / Animatics</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td><a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a></td></tr>
+                <tr><td>Indie / Festival</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td><a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a></td></tr>
+                <tr><td>Commercial / Ads</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>Per-Campaign</td></tr>
+                <tr><td>Gaming</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td>Per-Title</td></tr>
+                <tr><td>Music Sync</td><td class="ok">Cleared</td><td class="ok">Cleared</td><td><a href="licensing-terms.html" style="color:#00e5ff;">License Terms</a></td></tr>
+            </table>
             </div>
             <div class="text-center mt-14 flex flex-col sm:flex-row justify-center gap-4">
                 <a href="inquiry.html" class="btn-solid">Inquire About This Star</a>
+                <a href="verify.html" class="btn-line">Verify the vSSN</a>
                 <a href="profile.html" class="btn-line">Meet the Creator</a>
             </div>
         </div>
@@ -230,6 +241,7 @@
                 <a href="studios.html">For Studios &amp; Producers</a>
                 <a href="casting.html">Casting Agencies</a>
                 <a href="voices.html">Voice Registry</a>
+                <a href="stories.html">Stories — Realm Slate</a>
                 <a href="inquiry.html">Talent Inquiry</a>
                 <a href="pricing.html">Licensing Rates</a>
             </div>
@@ -247,8 +259,12 @@
             <div class="footer-col">
                 <h5>Governance</h5>
                 <a href="ip-vault.html">The IP Vault</a>
+                <a href="verify.html">Verify a vSSN</a>
                 <a href="licensing.html">Licensing Protocol</a>
+                <a href="licensing-terms.html">License Terms</a>
                 <a href="compliance.html">vSSN Compliance</a>
+                <a href="disclosures.html">AI Disclosures</a>
+                <a href="trust-safety.html">Trust &amp; Safety</a>
                 <a href="success.html">Case Studies</a>
             </div>
             <div class="footer-col">
