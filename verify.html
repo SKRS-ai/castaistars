@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verify a vSSN | CASTAISTARS</title>
-    <meta name="description" content="Public vSSN lookup: check a Cast AI Stars voice-identity record. Demonstration template running on sample data only.">
+    <meta name="description" content="Public vSSN lookup: check a Cast AI Stars voice-identity record against the live certified registry.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
     <meta property="og:title" content="Verify a vSSN | CASTAISTARS">
-    <meta property="og:description" content="Public vSSN lookup: check a Cast AI Stars voice-identity record. Demonstration template running on sample data only.">
+    <meta property="og:description" content="Public vSSN lookup: check a Cast AI Stars voice-identity record against the live certified registry.">
     <meta property="og:url" content="https://castaistars.com/verify.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Verify a vSSN | CASTAISTARS">
-    <meta name="twitter:description" content="Public vSSN lookup: check a Cast AI Stars voice-identity record. Demonstration template running on sample data only.">
+    <meta name="twitter:description" content="Public vSSN lookup: check a Cast AI Stars voice-identity record against the live certified registry.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
@@ -155,7 +155,7 @@
         </div>
     </nav>
 
-    <div class="sample-ribbon">Demonstration Lookup — This template runs on sample data only. Live registry verification opens with the production registry.</div>
+    <div class="sample-ribbon">Live Registry Verification — The records below are the certified records of the Cast AI Stars Registry.</div>
 
     <section class="py-24 px-6 md:px-12">
         <div class="max-w-3xl mx-auto text-center">
@@ -168,7 +168,7 @@
                 <div class="text-center"><button type="submit" class="btn-solid">Check the Record</button></div>
             </form>
             <div id="vssnResult" class="mt-10" style="text-align:left;"></div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">Sample records in this demo: VSSN-2026-00419 · VSSN-2026-00420 · VSSN-2026-00421</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">Founding registry: VSSN-2026-00419 through VSSN-2026-00434 &middot; Enter PARENT-OF-RECORD for the Parent of Record &middot; Enter SAMPLE-MEMBER for the labeled sample member record</p>
         </div>
     </section>
 
@@ -186,28 +186,43 @@
 
     <script>
     (function(){
-        var SAMPLE = {
-            "VSSN-2026-00419": {name:"Dante Vex", parent:"Jordan Avery (Sample)", tier:"Genesis", status:"Verified — Sample Record", clearance:"92%", badges:"vSSN Registered · IP-Vault Sealed · CDA Verified · Zero-Replica Attested · Multi-Scene Locked"},
-            "VSSN-2026-00420": {name:"Koda-9", parent:"Jordan Avery (Sample)", tier:"Genesis", status:"Verified — Sample Record", clearance:"88%", badges:"vSSN Registered"},
-            "VSSN-2026-00421": {name:"Madame Lueur", parent:"Jordan Avery (Sample)", tier:"Genesis", status:"Verified — Sample Record", clearance:"90%", badges:"vSSN Registered · IP-Vault Sealed"}
+        var PARENT = "Nehemiah M. Brown";
+        var REGISTRY = {
+            "VSSN-2026-00419": {name:"Dante Vex", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"d446cff2a03a3ba9e044dd38c8e6cab10b56f315087cd1f43100389f2b09b2d3", profile:"character-dante-vex.html"},
+            "VSSN-2026-00422": {name:"Vester Neo", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"42c131c852c1a3bbe2694c04b8263e931c025a85813dcac3cf9e5ae17b25fc35", profile:"character-vester-neo.html"},
+            "VSSN-2026-00423": {name:"M3", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"7b070a5a9b96bc0d6aaad8466412e4b3a7da8c0b31b65883bcf5e2efea0e7b6e", profile:"character-m3.html"},
+            "VSSN-2026-00424": {name:"Eva", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"32051f88c9f31bb7c1bd0306c9cb18fba4be13ba1b8abde5b023f167779d0938", profile:"character-eva.html"},
+            "VSSN-2026-00425": {name:"Prince Raz", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"5f8d6fe204f1f02e4e19831e79874c2ced4313e64d9a91f538d7528fb6c312a9", profile:"character-prince-raz.html"},
+            "VSSN-2026-00426": {name:"Hana Heat", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"28f332bf070dbaa4f87c29485feb782aa4580cbd9baf9fecc0796471b26f5b44", profile:"character-hana-heat.html"},
+            "VSSN-2026-00427": {name:"Mr. Kenny K", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"0bf99323104b33c262c397c43fb82ed575ab6eaa8db4bd3fe7e7936925340b4d", profile:"character-mr-kenny-k.html"},
+            "VSSN-2026-00428": {name:"Yungbro", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"7582fb682792b50b21156ca024f1ecfecb639eecc491d5ed2cbea848c1b8c34e", profile:"character-yungbro.html"},
+            "VSSN-2026-00429": {name:"Echo Grey", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"e391c7db6f25ca53b628530b0dce4ced7bbda1e1a4ef45462ff591d9e8aac8c4", profile:"character-echo-grey.html"},
+            "VSSN-2026-00430": {name:"Cypher Grey", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"61b77a44ef4bb8c059abe93660a34de9b35c8a0741e5f547e73cb836f5e68ea1", profile:"character-cypher-grey.html"},
+            "VSSN-2026-00431": {name:"Sloane Richter", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"bfaf24f24981c2c5d802871949ef10a6142c1adb1dfe97d4f82910b1d438214c", profile:"character-sloane-richter.html"},
+            "VSSN-2026-00432": {name:"Echo Synth", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"c9041bcdfb6f443f5b150cc32abd011cbb05409008bee958f57e5b702ad153cd", profile:"character-echo-synth.html"},
+            "VSSN-2026-00433": {name:"Kaelen Vane", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"7855514b9d3b7b6c485337e63c73b79d0929e431b868c5e82830315b7b903c1f", profile:"character-kaelen-vane.html"},
+            "VSSN-2026-00434": {name:"3dayz Ahead", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"73984d2343280bb01cc796fe354e7ac802cb3c5684dda6a417bf01cf351cecfd", profile:"character-3dayz-ahead.html"},
+            "PARENT-OF-RECORD": {name:"Nehemiah M. Brown — Creator & Parent of Record", parent:"Parent of Record for the founding registry: 14 certified characters (VSSN-2026-00419, VSSN-2026-00422 – VSSN-2026-00434)", status:"Verified — Parent of Record", fingerprint:"See each character record for its individual registry fingerprint.", profile:"parent-nehemiah-brown.html", profileLabel:"View Parent Profile"},
+            "SAMPLE-MEMBER": {name:"Jordan Avery — SAMPLE MEMBER RECORD (Demonstration Only)", parent:"Sample — not a Parent of Record for any registered character", status:"Sample Record — Not a Registry Certification", fingerprint:"None — sample records carry no registry fingerprint.", profile:"profile.html", profileLabel:"View Sample Member Profile"}
         };
         var form = document.getElementById('vssnLookup'), out = document.getElementById('vssnResult');
         form.addEventListener('submit', function(e){
             e.preventDefault();
             var key = (document.getElementById('vssnInput').value || '').trim().toUpperCase();
-            var r = SAMPLE[key];
+            var r = REGISTRY[key];
             if (r) {
                 out.innerHTML = '<div class="panel" style="padding:2.5rem;"><h5>&#10003; Record Found — ' + r.status + '</h5>' +
                 '<div class="grid grid-cols-2 gap-6">' +
                 '<div><p class="spec-lbl">Character</p><p class="spec-val">' + r.name + '</p></div>' +
                 '<div><p class="spec-lbl">vSSN</p><p class="spec-val">' + key + '</p></div>' +
                 '<div><p class="spec-lbl">Parent of Record</p><p class="spec-val">' + r.parent + '</p></div>' +
-                '<div><p class="spec-lbl">Tier</p><p class="spec-val">' + r.tier + '</p></div>' +
-                '<div><p class="spec-lbl">Clearance Completeness</p><p class="spec-val">' + r.clearance + '</p></div>' +
-                '<div><p class="spec-lbl">Badges</p><p class="spec-val">' + r.badges + '</p></div>' +
-                '</div></div>';
+                '<div><p class="spec-lbl">Certification Status</p><p class="spec-val">' + r.status + '</p></div>' +
+                '</div>' +
+                '<div style="margin-top:1.5rem;"><p class="spec-lbl">Registry Fingerprint (SHA-256)</p><p class="vssn-box" style="word-break:break-all; letter-spacing:1px;">' + r.fingerprint + '</p></div>' +
+                '<div style="margin-top:2rem;"><a class="btn-solid" href="' + r.profile + '">' + (r.profileLabel || 'View Certified Profile') + '</a></div>' +
+                '</div>';
             } else {
-                out.innerHTML = '<div class="panel" style="padding:2.5rem; border-color:rgba(255,120,120,0.4);"><h5 style="color:#f87171;">No Record Found</h5><p>No sample record matches that vSSN. In the live registry, an unmatched vSSN means the identity is not registered with Cast AI Stars — treat any use of it as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
+                out.innerHTML = '<div class="panel" style="padding:2.5rem; border-color:rgba(255,120,120,0.4);"><h5 style="color:#f87171;">No Record Found</h5><p>No registry record matches that vSSN. An unmatched vSSN means the identity is not registered with Cast AI Stars — treat any use of it as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
             }
         });
     })();
