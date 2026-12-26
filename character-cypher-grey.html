@@ -121,6 +121,19 @@
             .talent-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)) !important; }
         }
     </style>
+
+    <style id="cas-tabs-2026-12-26">
+        .cas-tabbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2.5rem; }
+        .cas-tab { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #9ca3af; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 14px 22px; cursor: pointer; transition: 0.3s; }
+        .cas-tab:hover { color: #00e5ff; border-color: rgba(0,229,255,0.5); }
+        .cas-tab.active { background: #00e5ff; color: #000; border-color: #00e5ff; }
+        .cas-pane[hidden] { display: none; }
+        .fit-list { list-style: none; margin: 0; padding: 0; }
+        .fit-list li { font-size: 12px; font-weight: 300; line-height: 1.9; color: #9ca3af; padding: 10px 0 10px 22px; border-bottom: 1px solid rgba(255,255,255,0.06); position: relative; }
+        .fit-list li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; background: #00e5ff; }
+        .fit-list li strong { color: #fff; font-weight: 700; }
+        @media (max-width: 640px) { .cas-tab { flex: 1 1 40%; text-align: center; padding: 12px 8px; } }
+    </style>
   <link rel="canonical" href="https://castaistars.com/character-cypher-grey.html">
 </head>
 <body>
@@ -128,7 +141,7 @@
     <nav class="skr-mnav" id="skrMnav">
         <a href="index.html">Home</a>
         <a href="backlot.html">Registry — The Backlot</a>
-        <a href="studio-portal.html">Studio Portal</a>
+        <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
         <a href="studios.html">For Studios &amp; Producers</a>
         <a href="casting.html">Casting Agencies</a>
@@ -137,7 +150,7 @@
         <a href="representation.html">Representation</a>
         <a href="onboard.html">Start Synthesis</a>
         <a href="apply.html">Submit Talent</a>
-        <a href="dashboard.html">Creator Console</a>
+        <a href="creator-council.html">Creator Council</a>
         <a href="kin-pages.html">Kin Pages</a>
         <a href="profile.html">Member Profile — Sample</a>
         <a href="character-profile.html">Character Profile — Sample</a>
@@ -163,8 +176,8 @@
         </a>
         <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
             <a href="backlot.html" class="hover:text-cyan-400">Registry</a>
-            <a href="studio-portal.html" class="hover:text-cyan-400">Studio Portal</a>
-            <a href="dashboard.html" class="hover:text-cyan-400">Creator Console</a>
+            <a href="studio-access.html" class="hover:text-cyan-400">Studio Portal</a>
+            <a href="creator-council.html" class="hover:text-cyan-400">Creator Council</a>
             <a href="licensing.html" class="hover:text-cyan-400">Shield</a>
             <a href="accounts.html" class="border border-gray-700 px-4 py-2 hover:border-cyan-400 hover:text-cyan-400 transition">My Account</a>
         </div>
@@ -251,11 +264,31 @@
                 </div>
             </div>
 
+            <div class="cas-tabbar" role="tablist" aria-label="Character profile sections">
+                <button type="button" class="cas-tab active" data-tab="brief" role="tab">Studio Brief</button>
+                <button type="button" class="cas-tab" data-tab="voice" role="tab">Voice Dossier</button>
+                <button type="button" class="cas-tab" data-tab="media" role="tab">Media</button>
+                <button type="button" class="cas-tab" data-tab="rights" role="tab">Rights &amp; Licensing</button>
+            </div>
+            <div class="cas-pane" data-pane="brief">
             <div class="panel mt-10" style="padding:2.5rem;">
                 <h5>Temperament &amp; Persona</h5>
                 <p style="font-size:13px;">Cypher Grey is the piano player of RDA Disruption. The full persona bible, instrument and performance records are held in the IP Vault under this registration.</p>
             </div>
 
+            <div class="panel mt-8" style="padding:2.5rem;">
+                <h5>Perfect Fit For — Studio Brief</h5>
+                <p class="spec-lbl">Project Types This Character Was Built For</p>
+                <ul class="fit-list">
+                        <li><strong>Ensemble music productions</strong> — the piano seat of RDA Disruption.</li>
+                        <li><strong>Score-led drama</strong> — a pianist persona for productions built around live instrumentation.</li>
+                        <li><strong>Concert & performance content</strong> — instrument and performance records held in the IP Vault under this registration.</li>
+                        <li><strong>Music sync</strong> — piano-driven cues and on-screen performance scenes.</li>
+                </ul>
+                <p class="mt-6">Casting against this brief: <a href="inquiry.html" style="color:#00e5ff;">send a talent inquiry</a>, or <a href="studio-access.html" style="color:#00e5ff;">open a brief at the Studio Portal</a> — every license runs under the rights matrix on the Rights &amp; Licensing tab.</p>
+            </div>
+            </div>
+            <div class="cas-pane" data-pane="voice" hidden>
             <div class="panel mt-8" style="padding:2.5rem;">
                 <h5>Voice &amp; Persona Dossier</h5>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
@@ -269,6 +302,8 @@
                 <p class="mt-6">This character's voice and persona record is held on its vSSN file with the registry and publishes with the character's media package. If it isn't on the record, it isn't authorized. <a href="voices.html" style="color:#00e5ff;">The Voice Registry &#8594;</a></p>
             </div>
 
+            </div>
+            <div class="cas-pane" data-pane="media" hidden>
             <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Audition <span class="italic" style="color:#00e5ff;">Reel.</span></h3>
             <div class="media-frame">
                 <strong>Audition Reel</strong>
@@ -299,6 +334,8 @@
                     <span>AI layer in integration — output publishes here</span>
                 </div>
             </div>
+            </div>
+            <div class="cas-pane" data-pane="rights" hidden>
             <h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Rights <span class="italic" style="color:#00e5ff;">Matrix.</span></h3>
             <div style="overflow-x:auto;">
             <table class="rights-table">
@@ -315,6 +352,7 @@
                 <a href="verify.html" class="btn-line">Verify the vSSN</a>
                 <a href="parent-nehemiah-brown.html" class="btn-line">Meet the Parent</a>
             </div>
+            </div>
         </div>
     </section>
 
@@ -323,7 +361,7 @@
             <div class="footer-col">
                 <h5>The Backlot</h5>
                 <a href="backlot.html">Full Registry</a>
-                <a href="studio-portal.html">Studio Portal</a>
+                <a href="studio-access.html">Studio Portal</a>
                 <a href="studios.html">For Studios &amp; Producers</a>
                 <a href="casting.html">Casting Agencies</a>
                 <a href="voices.html">Voice Registry</a>
@@ -333,7 +371,7 @@
             </div>
             <div class="footer-col">
                 <h5>Creator Lab</h5>
-                <a href="dashboard.html">Creator Console</a>
+                <a href="creator-council.html">Creator Council</a>
                 <a href="profile.html">Member Profile</a>
                 <a href="character-profile.html">Character Profile</a>
                 <a href="representation.html">Representation</a>
@@ -367,6 +405,19 @@
             <h2 class="text-[12px] font-black uppercase tracking-[1em] text-gray-700 mt-10">A Division of Solomon Kin Records LLC</h2>
         </div>
     </footer>
+
+    <script>
+    (function(){
+        var tabs = document.querySelectorAll('.cas-tab'), panes = document.querySelectorAll('.cas-pane');
+        function show(name){
+            tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-tab') === name); });
+            panes.forEach(function(p){ if (p.getAttribute('data-pane') === name) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); } });
+        }
+        tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.getAttribute('data-tab')); if (history.replaceState) history.replaceState(null, '', '#' + t.getAttribute('data-tab')); }); });
+        var h = (location.hash || '').replace('#', '');
+        if (['brief','voice','media','rights'].indexOf(h) >= 0) show(h);
+    })();
+    </script>
 
 </body>
 </html>

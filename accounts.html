@@ -70,7 +70,11 @@
         }
         .btn-primary:hover { background: #00e5ff; color: #000; border-color: #00e5ff; transform: translateY(-2px); }
 
-        .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 2rem; }
+        .social-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 2rem; }
+        @media (max-width: 640px) { .social-grid { grid-template-columns: 1fr; } }
+        .social-note { display: none; border: 2px solid #000; background: #fff; padding: 1rem 1.2rem; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 2rem; }
+        .reg-error { display: none; border: 2px solid #b00020; background: #fff; color: #b00020; padding: 1rem 1.2rem; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 1.5rem; }
+        select.auth-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
         
         .btn-social {
             background: #fff; border: 2px solid #000; padding: 1rem;
@@ -142,7 +146,7 @@
     <nav class="skr-mnav" id="skrMnav">
         <a href="index.html">Home</a>
         <a href="backlot.html">Registry — The Backlot</a>
-        <a href="studio-portal.html">Studio Portal</a>
+        <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
         <a href="studios.html">For Studios &amp; Producers</a>
         <a href="casting.html">Casting Agencies</a>
@@ -151,7 +155,7 @@
         <a href="representation.html">Representation</a>
         <a href="onboard.html">Start Synthesis</a>
         <a href="apply.html">Submit Talent</a>
-        <a href="dashboard.html">Creator Console</a>
+        <a href="creator-council.html">Creator Council</a>
         <a href="kin-pages.html">Kin Pages</a>
         <a href="profile.html">Member Profile — Sample</a>
         <a href="character-profile.html">Character Profile — Sample</a>
@@ -190,13 +194,17 @@
                 </header>
 
                 <div class="social-grid">
-                    <button class="btn-social" onclick="window.location.href='invitation.html'">
+                    <button type="button" class="btn-social" data-provider="Google">
                         <img src="https://www.google.com/favicon.ico" class="w-4 h-4" alt="Google"> Google
                     </button>
-                    <button class="btn-social" onclick="window.location.href='invitation.html'">
+                    <button type="button" class="btn-social" data-provider="Apple">
                         <img src="https://www.apple.com/favicon.ico" class="w-4 h-4" alt="Apple"> Apple
                     </button>
+                    <button type="button" class="btn-social" data-provider="X">
+                        <img src="https://x.com/favicon.ico" class="w-4 h-4" alt="X"> X
+                    </button>
                 </div>
+                <div class="social-note" id="socialNote" role="status"></div>
 
                 <div class="divider"><span>OR DIRECT ACCESS</span></div>
 
@@ -204,7 +212,7 @@
                     <input type="hidden" name="_subject" value="CASTAISTARS — Access Request (Accounts)">
                     <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_captcha" value="true">
-                    <input type="hidden" name="_next" value="https://castaistars.com/accounts.html">
+                    <input type="hidden" name="_next" value="https://castaistars.com/success.html">
                     <input type="text" name="_honey" style="display:none">
                     <div class="mb-2">
                         <label class="protocol-label">V-SSN / Email Address</label>
@@ -223,13 +231,97 @@
                 <footer class="mt-16 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
                     <div>
                         <p class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-400 mb-2">New Creator?</p>
-                        <a href="onboard.html" class="text-[12px] font-black uppercase border-b-2 border-black hover:text-cyan-500 hover:border-cyan-500 transition-all duration-300">Initialize Account</a>
+                        <a href="#register" class="text-[12px] font-black uppercase border-b-2 border-black hover:text-cyan-500 hover:border-cyan-500 transition-all duration-300">Initialize Account</a>
                     </div>
                     <a href="support.html" class="text-[10px] font-black uppercase text-gray-400 hover:text-black tracking-widest transition">Recovery Protocol</a>
                 </footer>
+
+                <div class="divider" id="register"><span>NEW CREATOR — REGISTER</span></div>
+
+                <header class="mb-10">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.8em] text-gray-400 mb-3">Create Your Account</h4>
+                    <h2 class="text-5xl font-black uppercase tracking-tighter leading-[0.85]">Register.</h2>
+                </header>
+
+                <form id="regForm" action="https://formsubmit.co/infobus@solomonkinllc.com" method="POST" novalidate>
+                    <input type="hidden" name="_subject" value="CASTAISTARS — Account Registration (My Account)">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="true">
+                    <input type="hidden" name="_next" value="https://castaistars.com/success.html">
+                    <input type="text" name="_honey" style="display:none">
+
+                    <div class="mb-2">
+                        <label class="protocol-label" for="regName">Full Name — Parent of Record</label>
+                        <input type="text" id="regName" class="auth-input" placeholder="YOUR FULL NAME" name="creator_name" required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="protocol-label" for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" class="auth-input" placeholder="YOU@STUDIO.COM" name="email" required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="protocol-label" for="regTier">Membership Tier</label>
+                        <select id="regTier" class="auth-input" name="membership_tier" required>
+                            <option value="Incubator — Free">Incubator — Free · 1 Character Included</option>
+                            <option value="Genesis — $49/mo">Genesis — $49/mo · 5 Characters Included</option>
+                            <option value="Titan — $149/mo">Titan — $149/mo · 20 Characters Included</option>
+                            <option value="Empire — $499/mo">Empire — $499/mo · Unlimited Characters</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="protocol-label" for="regPassword">Password</label>
+                        <input type="password" id="regPassword" class="auth-input" placeholder="••••••••••••" autocomplete="new-password">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="protocol-label" for="regPasswordConfirm">Confirm Password</label>
+                        <input type="password" id="regPasswordConfirm" class="auth-input" placeholder="••••••••••••" autocomplete="new-password">
+                    </div>
+
+                    <div class="reg-error" id="regError" role="alert"></div>
+
+                    <p class="mb-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Read before you register: submitting this form registers your application with the agency today — it does not create an active account. Your confirmation email and your account activation complete when the member platform launches, and no account is active until that confirmation arrives. Paid tiers: no payment is taken today — checkout opens at the payment launch, and your tier selection records your intent. Your password is checked here in your browser and is never sent to us or stored by this page; you set it for real at activation.</p>
+
+                    <button type="submit" class="btn-primary">Submit Registration</button>
+                </form>
             </div>
         </div>
     </div>
+
+    <script>
+    (function(){
+        var note = document.getElementById('socialNote');
+        document.querySelectorAll('.btn-social').forEach(function(btn){
+            btn.addEventListener('click', function(){
+                var provider = btn.getAttribute('data-provider');
+                note.textContent = provider + ' sign-in activates with the member platform launch. Register with your email below — your confirmation email and account activation complete at launch.';
+                note.style.display = 'block';
+            });
+        });
+        var form = document.getElementById('regForm');
+        var pw = document.getElementById('regPassword');
+        var pw2 = document.getElementById('regPasswordConfirm');
+        var err = document.getElementById('regError');
+        function showError(msg){ err.textContent = msg; err.style.display = 'block'; }
+        form.addEventListener('submit', function(e){
+            err.style.display = 'none';
+            if (pw.value.length < 8) {
+                e.preventDefault();
+                showError('Password must be at least 8 characters. Re-enter it, then confirm it below.');
+                pw.focus();
+                return;
+            }
+            if (pw.value !== pw2.value) {
+                e.preventDefault();
+                showError('Passwords do not match. The Confirm Password field must repeat the Password field exactly before this registration can be submitted.');
+                pw2.focus();
+                return;
+            }
+        });
+    })();
+    </script>
 
 </body>
 </html>
