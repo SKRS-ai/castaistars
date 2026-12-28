@@ -135,6 +135,14 @@
         @media (max-width: 640px) { .cas-tab { flex: 1 1 40%; text-align: center; padding: 12px 8px; } }
     </style>
   <link rel="canonical" href="https://castaistars.com/character-cypher-grey.html">
+<style id="cas-gallery-2026-12-27">
+.gallery-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin-top:1.6rem; }
+.gallery-item { position:relative; overflow:hidden; border:1px solid rgba(0,229,255,0.35); background:#070707; margin:0; }
+.gallery-item img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center top; transition:transform .6s ease, filter .6s ease; }
+.gallery-item:hover img { transform:scale(1.05); filter:brightness(1.08); }
+.gallery-item figcaption { position:absolute; left:0; right:0; bottom:0; padding:26px 14px 10px; background:linear-gradient(transparent, rgba(0,0,0,0.88)); font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:0.3em; color:#00e5ff; }
+@media (max-width:640px){ .gallery-grid{ grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
@@ -264,6 +272,18 @@
                 </div>
             </div>
 
+<h3 class="text-4xl font-black uppercase tracking-tighter mt-20 mb-10">Star <span class="italic" style="color:#00e5ff;">Gallery.</span></h3>
+<div class="panel" style="padding:2.5rem;">
+<h5>The Star in Frame — Images</h5>
+<p class="spec-lbl">Scenes From the Record · Cypher Grey · VSSN-2026-00430</p>
+<p class="mt-4" style="font-size:13px;">The pianist in his natural registers — the concert stage, the studio, the carpet, the lounge. Every frame generated from this character's certified record.</p>
+<div class="gallery-grid">
+<figure class="gallery-item"><img src="cypher-grey-gallery-1.jpg" alt="Cypher Grey — grand piano on a concert stage, spotlight" loading="lazy"><figcaption>Live — Concert Stage</figcaption></figure>
+<figure class="gallery-item"><img src="cypher-grey-gallery-2.jpg" alt="Cypher Grey — intimate studio piano session" loading="lazy"><figcaption>In Session — Studio</figcaption></figure>
+<figure class="gallery-item"><img src="cypher-grey-gallery-3.jpg" alt="Cypher Grey — red-carpet premiere arrival" loading="lazy"><figcaption>Premiere Night</figcaption></figure>
+<figure class="gallery-item"><img src="cypher-grey-gallery-4.jpg" alt="Cypher Grey — editorial portrait seated at a piano in an upscale lounge" loading="lazy"><figcaption>Editorial</figcaption></figure>
+</div>
+</div>
             <div class="cas-tabbar" role="tablist" aria-label="Character profile sections">
                 <button type="button" class="cas-tab active" data-tab="brief" role="tab">Studio Brief</button>
                 <button type="button" class="cas-tab" data-tab="voice" role="tab">Voice Dossier</button>
