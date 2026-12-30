@@ -58,6 +58,8 @@
         .browse-search:focus { border-color: #00e5ff; }
         .browse-search::placeholder { color: #6b7280; text-transform: uppercase; letter-spacing: 0.25em; font-size: 11px; font-weight: 700; }
         .chip { border: 1px solid rgba(255,255,255,0.25); color: #fff; background: transparent; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 12px 22px; border-radius: 100px; cursor: pointer; transition: 0.3s; }
+        .view-toggle { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.4rem; }
+        .view-toggle .chip { font-size: 11px; padding: 14px 28px; }
         .chip:hover { border-color: #00e5ff; color: #00e5ff; }
         .chip.active { background: #00e5ff; color: #000; border-color: #00e5ff; }
         .work-card .poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; object-position: top; display: block; border-radius: 1rem; margin-bottom: 1.2rem; background: #0a0a0a; }
@@ -237,6 +239,10 @@
     </section>
 
     <section class="max-w-7xl mx-auto px-6 pb-6">
+        <div class="view-toggle" id="workViewToggle" role="tablist" aria-label="Works view — video or audio">
+            <button type="button" class="chip active" data-view="video">Video — The Theater</button>
+            <button type="button" class="chip" data-view="audio">Audio — The Listening Room</button>
+        </div>
         <div class="flex flex-wrap gap-3 mb-5" id="workChips">
             <button type="button" class="chip active" data-filter="all">All</button>
             <button type="button" class="chip" data-filter="feature">Features</button>
@@ -280,11 +286,18 @@
     <script src="assets/cas-config.js"></script>
     <script src="assets/cas-auth.js"></script>
     <script>
-    /* The Works grid (migration 0013): every certified work on the
-       registry, read live via CAS.listPublicWorks. Filter chips split
-       by format — features, series, shorts, music films (music_video
-       + music_release). Works in the 'other' format appear under All
-       rather than being mis-shelved. No title is ever invented for
+    /* The Works grid (migrations 0013 + 0015): every certified work
+       on the registry, read live via CAS.listPublicWorks, presented
+       in two views of the same page — VIDEO (the Theater) and AUDIO
+       (the Listening Room) — split by the work's media kind
+       (CAS.workMediaKind: the row's media_kind once 0015 lands,
+       derived from format until then; music_release is audio,
+       everything else is video). The Video view keeps the format
+       chips — features, series, shorts, music films; the Audio view
+       shelves audio works on their own, with a listen affordance on
+       every card. Works in the 'other' format appear under All
+       rather than being mis-shelved. Each view carries its own
+       count and its own empty state. No title is ever invented for
        this page: an empty shelf says so, plainly. */
     (function(){
         var FILTER_FORMATS = {
@@ -297,11 +310,18 @@
         var FILTER_NOUN = { feature: 'features', series: 'series', short: 'shorts', music: 'music films' };
         var all = null; /* null = registry not read yet / unreachable */
         var filter = 'all';
+        var view = 'video';
         var grid = document.getElementById('worksGrid');
         var countLine = document.getElementById('worksCount');
         var search = document.getElementById('workSearch');
         var chips = document.getElementById('workChips');
+        var viewToggle = document.getElementById('workViewToggle');
         if (!grid) return;
+
+        function mediaKind(w){
+            if (window.CAS && CAS.workMediaKind) { try { return CAS.workMediaKind(w); } catch (e) { /* fall through */ } }
+            return w.format === 'music_release' ? 'audio' : 'video';
+        }
 
         function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
         function note(text){ grid.innerHTML = '<div class="grid-note">' + esc(text) + '</div>'; }
@@ -328,16 +348,18 @@
                 (w.logline ? '<p class="text-gray-400 text-xs leading-relaxed mb-6">' + esc(w.logline) + '</p>' : '') +
                 '<p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest mb-6">Parent of Record — ' + esc(parentName(w)) + '</p>' +
                 '<div class="flex gap-3">' +
-                    '<a href="work.html?w=' + encodeURIComponent(w.registry_no) + '" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Title Profile</a>' +
+                    '<a href="work.html?w=' + encodeURIComponent(w.registry_no) + '" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">' + (mediaKind(w) === 'audio' ? 'Listen — Title Profile' : 'Title Profile') + '</a>' +
                     '<a href="verify.html" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Verify</a>' +
                 '</div>';
             return el;
         }
         function render(){
+            if (chips) chips.style.display = (view === 'video') ? '' : 'none';
             if (!all) { note('The certified works registry opens here as titles are certified — premieres are coming.'); return; }
+            var inView = all.filter(function(w){ return mediaKind(w) === view; });
             var q = (search && search.value || '').trim().toLowerCase();
-            var formats = FILTER_FORMATS[filter];
-            var shown = all.filter(function(w){
+            var formats = (view === 'video') ? FILTER_FORMATS[filter] : null;
+            var shown = inView.filter(function(w){
                 if (formats && formats.indexOf(w.format) === -1) return false;
                 if (!q) return true;
                 return String(w.title || '').toLowerCase().indexOf(q) !== -1
@@ -346,16 +368,33 @@
             grid.innerHTML = '';
             if (!shown.length) {
                 if (q) note('No certified works match your search.');
+                else if (view === 'audio') note('No certified audio works yet — the listening room opens with its first releases.');
                 else if (filter !== 'all') note('No certified ' + FILTER_NOUN[filter] + ' yet — premieres are coming.');
-                else note('No certified works yet — premieres are coming.');
+                else note('No certified video works yet — premieres are coming.');
             } else {
                 shown.forEach(function(w){ grid.appendChild(card(w)); });
             }
             if (countLine) {
-                countLine.textContent = all.length === 1
-                    ? '1 certified work in the theater'
-                    : all.length + ' certified works in the theater';
+                if (view === 'audio') {
+                    countLine.textContent = inView.length === 1
+                        ? '1 certified audio work in the listening room'
+                        : inView.length + ' certified audio works in the listening room';
+                } else {
+                    countLine.textContent = inView.length === 1
+                        ? '1 certified work in the theater'
+                        : inView.length + ' certified works in the theater';
+                }
             }
+        }
+        if (viewToggle) {
+            viewToggle.addEventListener('click', function(e){
+                var btn = e.target && e.target.closest ? e.target.closest('[data-view]') : null;
+                if (!btn) return;
+                view = btn.getAttribute('data-view') || 'video';
+                var btns = viewToggle.querySelectorAll('[data-view]');
+                for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i] === btn);
+                render();
+            });
         }
         if (chips) {
             chips.addEventListener('click', function(e){

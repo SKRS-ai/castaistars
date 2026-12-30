@@ -364,6 +364,12 @@
                 <label class="member-label" for="workTitle">Work Title *</label>
                 <input type="text" id="workTitle" class="member-input" placeholder="THE TITLE OF THE WORK" required>
 
+                <label class="member-label" for="workMediaKind">Media Type *</label>
+                <select id="workMediaKind" class="member-input">
+                    <option value="video">Video — Film, Series, Music Video</option>
+                    <option value="audio">Audio — Music Release</option>
+                </select>
+
                 <label class="member-label" for="workFormat">Format *</label>
                 <select id="workFormat" class="member-input">
                     <option value="short">Short Film</option>
@@ -383,7 +389,7 @@
                 <label class="member-label" for="workSynopsis">Synopsis</label>
                 <textarea id="workSynopsis" class="member-input" placeholder="The work's story and credits, as they will read on its certified title profile."></textarea>
 
-                <label class="member-label" for="workTrailer">Trailer / Watch URL</label>
+                <label class="member-label" for="workTrailer" id="workTrailerLabel">Trailer / Watch URL</label>
                 <input type="text" id="workTrailer" class="member-input" placeholder="HTTPS:// — WHERE THE WORK OR ITS TRAILER SCREENS">
 
                 <label class="member-label" for="workPoster">Poster / Key Art</label>
@@ -609,7 +615,9 @@
                 var card = document.createElement('article');
                 card.className = 'star-card';
                 var fmt = CAS.workFormatLabel(w.format);
+                var kind = (CAS.workMediaKind ? CAS.workMediaKind(w) : (w.format === 'music_release' ? 'audio' : 'video'));
                 var runtime = w.runtime_minutes ? ' · ' + w.runtime_minutes + ' min' : '';
+                runtime += ' · ' + (kind === 'audio' ? 'Audio' : 'Video');
                 var viewLink = w.registry_no
                     ? '<a class="lnk-solid" href="work.html?w=' + encodeURIComponent(w.registry_no) + '">Title Profile</a>'
                     : '<a class="lnk-line" href="#addwork">Draft Record</a>';
@@ -843,6 +851,32 @@
             else { img.style.display = 'none'; img.removeAttribute('src'); }
         });
 
+        /* Media Type ↔ Format coherence (migration 0015): the work is
+           either a video or an audio. Choosing Audio makes it a Music
+           Release (the registry's audio format) and the URL field
+           becomes the Listen URL; choosing Video keeps the film
+           formats, stepping a Music Release back to Music Video. The
+           submit below sends both fields, and cas-auth stores
+           media_kind explicitly (deriving it from format if the
+           column is ever absent). */
+        function syncWorkMedia(){
+            var kind = $('workMediaKind').value;
+            var fmt = $('workFormat');
+            if (kind === 'audio') {
+                fmt.value = 'music_release';
+                $('workTrailerLabel').textContent = 'Listen URL';
+            } else {
+                if (fmt.value === 'music_release') fmt.value = 'music_video';
+                $('workTrailerLabel').textContent = 'Trailer / Watch URL';
+            }
+        }
+        $('workMediaKind').addEventListener('change', syncWorkMedia);
+        $('workFormat').addEventListener('change', function(){
+            if (this.value === 'music_release') { $('workMediaKind').value = 'audio'; }
+            else if ($('workMediaKind').value === 'audio') { $('workMediaKind').value = 'video'; }
+            syncWorkMedia();
+        });
+
         $('addWorkForm').addEventListener('submit', function(e){
             e.preventDefault();
             hide($('workAddError')); hide($('workAddOk')); hide($('workLimitBox'));
@@ -853,6 +887,7 @@
             CAS.addWork(ctx, {
                 title: title,
                 format: $('workFormat').value,
+                mediaKind: $('workMediaKind').value,
                 runtimeMinutes: $('workRuntime').value,
                 logline: $('workLogline').value.trim(),
                 synopsis: $('workSynopsis').value.trim(),
@@ -867,6 +902,7 @@
                 }
                 show($('workAddOk'), msg);
                 $('addWorkForm').reset();
+                syncWorkMedia();
                 $('posterPreview').style.display = 'none';
                 return CAS.getMemberContext().then(function(c){ if (c) { ctx = c; render(); } });
             }).catch(function(err){

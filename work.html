@@ -236,8 +236,8 @@
                 </div>
 
                 <div class="panel mt-8" style="padding:2.5rem; display:none;" id="wTrailerWrap">
-                    <h5>Watch — The Theater</h5>
-                    <p class="spec-lbl">The Work Screens Here, Framed By Its Certification</p>
+                    <h5 id="wMediaHead">Watch — The Theater</h5>
+                    <p class="spec-lbl" id="wMediaSub">The Work Screens Here, Framed By Its Certification</p>
                     <div class="media-frame theater-frame mt-4" id="wTrailerFrame"></div>
                 </div>
 
@@ -364,12 +364,21 @@
             return null;
         }
 
-        var query = client.from('works')
-            .select('id, title, format, runtime_minutes, logline, synopsis, poster_path, trailer_url, status, registry_no, created_at, parent_id, parents:parent_id ( display_name )');
         var isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(param);
-        query = isUuid ? query.eq('id', param) : query.eq('registry_no', param.toUpperCase());
+        /* media_kind (migration 0015) rides the select once applied;
+           pre-migration the unknown column is rejected, so the read
+           retries without it and the kind derives from format. */
+        function runQuery(withKind) {
+            var cols = 'id, title, format, runtime_minutes, logline, synopsis, poster_path, trailer_url, status, registry_no, created_at, parent_id, parents:parent_id ( display_name )' + (withKind ? ', media_kind' : '');
+            var q = client.from('works').select(cols);
+            q = isUuid ? q.eq('id', param) : q.eq('registry_no', param.toUpperCase());
+            return q.maybeSingle();
+        }
 
-        query.maybeSingle().then(function(res){
+        runQuery(true).then(function(res){
+            if (res.error) return runQuery(false);
+            return res;
+        }).then(function(res){
             if (res.error) throw res.error;
             var w = res.data;
             if (!w) {
@@ -404,8 +413,25 @@
 
             if (w.trailer_url) {
                 $('wTrailerWrap').style.display = 'block';
-                var embed = trailerEmbed(w.trailer_url);
-                $('wTrailerFrame').innerHTML = embed || ('<strong>Watch</strong><span>Screen this work at its home platform</span><p class="mt-4"><a class="btn-line" href="' + esc(w.trailer_url) + '" target="_blank" rel="noopener">Open the Work &#8594;</a></p>');
+                /* Presentation branches on the media kind (migration
+                   0015; derived from format when the column value is
+                   absent): video keeps the Theater, audio gets the
+                   Listening Room. Certification, fingerprint, and
+                   engagement sections are identical for both. */
+                var kind = (w.media_kind === 'audio' || w.media_kind === 'video') ? w.media_kind
+                    : (w.format === 'music_release' ? 'audio' : 'video');
+                if (kind === 'audio') {
+                    $('wMediaHead').textContent = 'Listen — The Listening Room';
+                    $('wMediaSub').textContent = 'The Work Plays Here, Framed By Its Certification';
+                    $('wTrailerFrame').classList.remove('theater-frame');
+                    $('wTrailerFrame').innerHTML =
+                        '<strong>Listen</strong><span>Play this work at its registry player</span>' +
+                        '<p class="mt-4" style="width:100%;"><audio controls preload="none" src="' + esc(w.trailer_url) + '" style="width:100%;" aria-label="Audio player — ' + esc(w.title) + '"></audio></p>' +
+                        '<p class="mt-4"><a class="btn-line" href="' + esc(w.trailer_url) + '" target="_blank" rel="noopener">Open the Work &#8594;</a></p>';
+                } else {
+                    var embed = trailerEmbed(w.trailer_url);
+                    $('wTrailerFrame').innerHTML = embed || ('<strong>Watch</strong><span>Screen this work at its home platform</span><p class="mt-4"><a class="btn-line" href="' + esc(w.trailer_url) + '" target="_blank" rel="noopener">Open the Work &#8594;</a></p>');
+                }
             }
 
             /* Registry fingerprint — same construction as the character
