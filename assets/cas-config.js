@@ -25,6 +25,35 @@ window.CAS_CONFIG = {
      (created by migration 0012_member_self_provisioning.sql). */
   STORAGE_BUCKET: "character-portraits",
 
+  /* Supabase Storage bucket for member work-poster uploads
+     (created by migration 0013_works_and_promotion.sql). */
+  POSTER_BUCKET: "work-posters",
+
+  /* Certified WORK allowances per tier — the second column of the
+     three-column tier model (Characters / Works / Promotion), from
+     the Dec 30, 2026 expansion plan §2, mirrored from
+     solomon-kin-platform lib/catalog.ts (CAS_TIER_WORK_LIMITS) and
+     enforced by migration 0013's works table. A work is one title at
+     any length. null = unlimited. Works have no per-title add-on:
+     at the limit, the path is the next tier. Keep all copies in step. */
+  WORK_LIMITS: {
+    free: 1,
+    cas_genesis: 3,
+    cas_titan: 10,
+    cas_empire: null
+  },
+
+  /* Work formats (public.works.format enum, migration 0013) with
+     their public labels. */
+  WORK_FORMATS: {
+    short: "Short Film",
+    feature: "Feature Film",
+    series: "Series",
+    music_video: "Music Video",
+    music_release: "Music Release",
+    other: "Work"
+  },
+
   /* Membership tiers — the public promise, mirrored from
      solomon-kin-platform/supabase/migrations/0007_character_limits.sql
      + 0008_character_overage.sql and lib/catalog.ts

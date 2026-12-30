@@ -176,6 +176,20 @@
       });
   }
 
+  /* Works (migration 0013): the member's certified bodies of work,
+     owned by the same Parent of Record as their characters. */
+  function listWorks(parentId) {
+    return client
+      .from("works")
+      .select("id, title, format, runtime_minutes, logline, synopsis, poster_path, trailer_url, status, registry_no, created_at")
+      .eq("parent_id", parentId)
+      .order("created_at", { ascending: true })
+      .then(function (res) {
+        if (res.error) throw res.error;
+        return res.data || [];
+      });
+  }
+
   function tierInfo(tierKey) {
     return cfg.TIERS[tierKey] || cfg.TIERS[cfg.DEFAULT_TIER];
   }
@@ -185,6 +199,20 @@
     var t = tierInfo(tierKey);
     if (t.limit === null) return null;
     return t.limit + Math.max(0, allowanceAddons || 0);
+  }
+
+  /* Work allowance for a tier (mirrors lib/catalog.ts
+     CAS_TIER_WORK_LIMITS / workLimitForTier). Works have no add-on
+     slots. null = unlimited. */
+  function effectiveWorkLimit(tierKey) {
+    var limits = cfg.WORK_LIMITS || {};
+    var v = limits[tierKey];
+    return v === undefined ? null : v;
+  }
+
+  function workFormatLabel(format) {
+    var labels = cfg.WORK_FORMATS || {};
+    return labels[format] || "Work";
   }
 
   /* Full context for the member console. A brand-new member gets a
@@ -197,16 +225,20 @@
         return ensureParent(user, profile.display_name || name).then(function (parent) {
           return resolveTier(user.id).then(function (t) {
             return listCharacters(parent.id).then(function (characters) {
-              return {
-                user: user,
-                profile: profile,
-                parent: parent,
-                tier: t.tier,
-                tierInfo: tierInfo(t.tier),
-                subscription: t.subscription,
-                characters: characters,
-                limit: effectiveLimit(t.tier, parent.allowance_addons)
-              };
+              return listWorks(parent.id).then(function (works) {
+                return {
+                  user: user,
+                  profile: profile,
+                  parent: parent,
+                  tier: t.tier,
+                  tierInfo: tierInfo(t.tier),
+                  subscription: t.subscription,
+                  characters: characters,
+                  limit: effectiveLimit(t.tier, parent.allowance_addons),
+                  works: works,
+                  workLimit: effectiveWorkLimit(t.tier)
+                };
+              });
             });
           });
         });
@@ -320,6 +352,78 @@
     });
   }
 
+  /* ---------- works ---------- */
+  function posterUrl(work) {
+    if (!work) return "castaistars.png";
+    var p = work.poster_path;
+    if (p) {
+      if (/^https?:\/\//.test(p)) return p;
+      if (p.indexOf("/") !== -1) {
+        /* Storage object path inside the work-posters bucket. */
+        var pub = client.storage.from(cfg.POSTER_BUCKET).getPublicUrl(p);
+        return pub.data.publicUrl;
+      }
+      return p; /* site-relative asset */
+    }
+    return "castaistars.png";
+  }
+
+  /* Poster upload → Supabase Storage (bucket from migration 0013).
+     Same honest-fallback contract as uploadPortrait: resolves
+     { path } on success, { path: null, error } when storage is
+     unavailable so the registration still completes and the poster
+     step is flagged. */
+  function uploadPoster(userId, titleSlug, file) {
+    var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    var path = userId + "/" + titleSlug + "-" + Date.now() + "." + ext;
+    return client.storage.from(cfg.POSTER_BUCKET).upload(path, file, {
+      cacheControl: "3600", upsert: false, contentType: file.type || undefined
+    }).then(function (res) {
+      if (res.error) return { path: null, error: res.error };
+      return { path: path, error: null };
+    }).catch(function (e) { return { path: null, error: e }; });
+  }
+
+  /* Add-a-work: mirrors addCharacter, kept deliberately simpler —
+     works carry no slug (the public page is work.html?w=<WSSN>) and
+     no per-title add-on exists, so at the tier's work allowance the
+     flow offers the upgrade path only. Enforces the allowance first,
+     reserves the next WSSN (migration 0013, from WSSN-YYYY-00001),
+     uploads the poster, and writes the work as a draft under the
+     member's own parent record; the reserved number publishes when
+     the desk certifies the work. */
+  function addWork(ctx, data) {
+    var count = (ctx.works || []).length;
+    if (ctx.workLimit !== null && ctx.workLimit !== undefined && count >= ctx.workLimit) {
+      return Promise.resolve({ ok: false, reason: "limit", limit: ctx.workLimit, count: count });
+    }
+    var uploadStep = data.posterFile
+      ? uploadPoster(ctx.user.id, slugify(data.title), data.posterFile)
+      : Promise.resolve({ path: null, error: null, skipped: true });
+    return uploadStep.then(function (up) {
+      return client.rpc("reserve_next_wssn").then(function (rpc) {
+        if (rpc.error) throw rpc.error;
+        var runtime = parseInt(data.runtimeMinutes, 10);
+        var row = {
+          parent_id: ctx.parent.id,
+          title: data.title,
+          format: data.format || "other",
+          runtime_minutes: isNaN(runtime) || runtime <= 0 ? null : runtime,
+          logline: data.logline || null,
+          synopsis: data.synopsis || null,
+          trailer_url: data.trailerUrl || null,
+          poster_path: up.path || null,
+          status: "draft",
+          registry_no: rpc.data
+        };
+        return client.from("works").insert(row).select().single().then(function (ins) {
+          if (ins.error) throw ins.error;
+          return { ok: true, work: ins.data, posterUploaded: !!up.path, posterError: up.error || null };
+        });
+      });
+    });
+  }
+
   window.CAS = {
     isConfigured: isConfigured,
     configProblem: configProblem,
@@ -336,6 +440,10 @@
     updateDisplayName: updateDisplayName,
     portraitUrl: portraitUrl,
     addCharacter: addCharacter,
+    posterUrl: posterUrl,
+    addWork: addWork,
+    workFormatLabel: workFormatLabel,
+    effectiveWorkLimit: effectiveWorkLimit,
     tierInfo: tierInfo,
     config: cfg
   };
