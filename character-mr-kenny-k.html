@@ -344,6 +344,10 @@
                                 <div><p class="spec-lbl">Registry</p><p class="spec-val">Cast AI Stars</p></div>
                             </div>
                         </div>
+                        <div class="panel" style="padding:2rem 2.5rem;">
+                            <p class="spec-lbl">STAR HEAT</p>
+                            <div data-heat-vssn="VSSN-2026-00427" style="margin-top:1rem;"></div>
+                        </div>
                         <div class="panel" style="padding:2.5rem;">
                             <h5>Certification</h5>
                             <div class="flex flex-wrap gap-2">
@@ -577,6 +581,17 @@
         var m = window.location.pathname.match(/character-([a-z0-9-]+)\.html/i);
         if (window.CAS && CAS.isConfigured() && m) {
             CAS.renderEngagement('character', m[1], document.getElementById('casEngage'));
+        }
+    })();
+    </script>
+
+    <script>
+    /* Star Heat (migration 0016): this character's marquee heat
+       gauge — fill and band only; the registry never prints a raw
+       hype count. */
+    (function(){
+        if (window.CAS && CAS.isConfigured && CAS.isConfigured() && CAS.listCharacterHeat) {
+            CAS.listCharacterHeat().then(function(rows){ CAS.renderHeatGauges(document, rows); });
         }
     })();
     </script>
