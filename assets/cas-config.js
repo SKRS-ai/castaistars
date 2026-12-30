@@ -43,6 +43,19 @@ window.CAS_CONFIG = {
     cas_empire: null
   },
 
+  /* Audience layer (migration 0014_audience_layer.sql, plan v3 §6).
+     The second seat beside the creator: free-forever audience
+     accounts that follow, comment, and hype. The numbers here mirror
+     the database enforcement — the hype cap is enforced inside the
+     cast_hype() RPC and the comment cap by a check constraint; these
+     constants drive display and pre-submit validation only.
+       HYPE_WEEKLY_CAP: hypes per member per week (plan §6C)
+       COMMENT_MAX:     comment body cap, characters (plan §6B)   */
+  AUDIENCE: {
+    HYPE_WEEKLY_CAP: 10,
+    COMMENT_MAX: 2000
+  },
+
   /* Work formats (public.works.format enum, migration 0013) with
      their public labels. */
   WORK_FORMATS: {
