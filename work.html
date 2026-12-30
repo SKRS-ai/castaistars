@@ -411,27 +411,38 @@
             if (w.synopsis) { $('wSynopsis').textContent = w.synopsis; }
             else { $('wSynopsis').textContent = 'Synopsis publishes with the work\u2019s media package.'; }
 
-            if (w.trailer_url) {
-                $('wTrailerWrap').style.display = 'block';
-                /* Presentation branches on the media kind (migration
-                   0015; derived from format when the column value is
-                   absent): video keeps the Theater, audio gets the
-                   Listening Room. Certification, fingerprint, and
-                   engagement sections are identical for both. */
-                var kind = (w.media_kind === 'audio' || w.media_kind === 'video') ? w.media_kind
-                    : (w.format === 'music_release' ? 'audio' : 'video');
-                if (kind === 'audio') {
-                    $('wMediaHead').textContent = 'Listen — The Listening Room';
-                    $('wMediaSub').textContent = 'The Work Plays Here, Framed By Its Certification';
-                    $('wTrailerFrame').classList.remove('theater-frame');
+            /* The presentation frame always renders, branching on the
+               media kind (migration 0015; derived from format when the
+               column value is absent): video keeps the Theater, audio
+               gets the Listening Room. The player itself appears when
+               the work carries a media URL; until then the frame holds
+               an honest pending line — the certification record stands
+               either way. Certification, fingerprint, and engagement
+               sections are identical for both kinds. */
+            $('wTrailerWrap').style.display = 'block';
+            var kind = (w.media_kind === 'audio' || w.media_kind === 'video') ? w.media_kind
+                : (w.format === 'music_release' ? 'audio' : 'video');
+            if (kind === 'audio') {
+                $('wMediaHead').textContent = 'Listen — The Listening Room';
+                $('wMediaSub').textContent = 'The Work Plays Here, Framed By Its Certification';
+                $('wTrailerFrame').classList.remove('theater-frame');
+                if (w.trailer_url) {
                     $('wTrailerFrame').innerHTML =
                         '<strong>Listen</strong><span>Play this work at its registry player</span>' +
                         '<p class="mt-4" style="width:100%;"><audio controls preload="none" src="' + esc(w.trailer_url) + '" style="width:100%;" aria-label="Audio player — ' + esc(w.title) + '"></audio></p>' +
                         '<p class="mt-4"><a class="btn-line" href="' + esc(w.trailer_url) + '" target="_blank" rel="noopener">Open the Work &#8594;</a></p>';
                 } else {
-                    var embed = trailerEmbed(w.trailer_url);
-                    $('wTrailerFrame').innerHTML = embed || ('<strong>Watch</strong><span>Screen this work at its home platform</span><p class="mt-4"><a class="btn-line" href="' + esc(w.trailer_url) + '" target="_blank" rel="noopener">Open the Work &#8594;</a></p>');
+                    $('wTrailerFrame').innerHTML =
+                        '<strong>Listen</strong><span>The Listening Room</span>' +
+                        '<p class="mt-4">The audio master publishes with the work\u2019s media package.</p>';
                 }
+            } else if (w.trailer_url) {
+                var embed = trailerEmbed(w.trailer_url);
+                $('wTrailerFrame').innerHTML = embed || ('<strong>Watch</strong><span>Screen this work at its home platform</span><p class="mt-4"><a class="btn-line" href="' + esc(w.trailer_url) + '" target="_blank" rel="noopener">Open the Work &#8594;</a></p>');
+            } else {
+                $('wTrailerFrame').innerHTML =
+                    '<strong>Watch</strong><span>The Theater</span>' +
+                    '<p class="mt-4">Screening publishes with the work\u2019s media package.</p>';
             }
 
             /* Registry fingerprint — same construction as the character
