@@ -263,6 +263,12 @@
                 <div class="panel"><div class="stat-num" style="font-size:1.15rem; letter-spacing:0.05em;">CAST AI STARS</div><div class="stat-lbl">Representation</div></div>
             </div>
 
+            <div class="panel" style="padding:2rem 2.5rem; margin-bottom:3.5rem;">
+                <p class="spec-lbl">Roster Heat</p>
+                <div id="rosterHeatMount" style="margin-top:1rem;"></div>
+                <p style="font-size:13px; margin-top:1rem;">The combined heat of the founding roster — the average glow of all thirty-five stars. One star in the red does not make a hot roster; a deep bench of warm stars out-glows a single flame.</p>
+            </div>
+
             <div class="panel" style="padding:2.5rem;">
                 <h5>The Parent</h5>
                 <p style="font-size:13px;">Nehemiah M. Brown is the creator of the Cast AI Stars founding roster and the founder of the registry itself. Every character on this profile was created by him and is registered under his name as Parent of Record — registration is the birth record, and the parent keeps ownership of the character. Cast AI Stars presents, submits, and licenses the roster on the parent's behalf: the license, the presentation, and the submission are what the agency sells — never the character itself.</p>
@@ -675,6 +681,18 @@
                 mine.forEach(function(w){ grid.appendChild(workCard(w)); });
             }).catch(function(){ /* static fallback entry stands */ });
         }
+    })();
+    </script>
+
+    <script>
+    /* Roster Heat (migration 0016): the founding roster's combined
+       gauge — the average fill of all 35 stars, banded by the same
+       cutoffs as a single star. Fill and band only, never a count. */
+    (function(){
+        var mount = document.getElementById('rosterHeatMount');
+        if (!mount || !window.CAS || !CAS.isConfigured || !CAS.isConfigured() || !CAS.listCharacterHeat) return;
+        var VSSNS = ['VSSN-2026-00419', 'VSSN-2026-00422', 'VSSN-2026-00423', 'VSSN-2026-00424', 'VSSN-2026-00425', 'VSSN-2026-00426', 'VSSN-2026-00427', 'VSSN-2026-00428', 'VSSN-2026-00429', 'VSSN-2026-00430', 'VSSN-2026-00431', 'VSSN-2026-00432', 'VSSN-2026-00433', 'VSSN-2026-00434', 'VSSN-2026-00435', 'VSSN-2026-00436', 'VSSN-2026-00437', 'VSSN-2026-00438', 'VSSN-2026-00439', 'VSSN-2026-00440', 'VSSN-2026-00441', 'VSSN-2026-00442', 'VSSN-2026-00443', 'VSSN-2026-00444', 'VSSN-2026-00445', 'VSSN-2026-00446', 'VSSN-2026-00447', 'VSSN-2026-00448', 'VSSN-2026-00449', 'VSSN-2026-00450', 'VSSN-2026-00451', 'VSSN-2026-00452', 'VSSN-2026-00453', 'VSSN-2026-00454', 'VSSN-2026-00455'];
+        CAS.listCharacterHeat().then(function(rows){ CAS.renderRosterHeat(mount, rows, VSSNS); });
     })();
     </script>
 
