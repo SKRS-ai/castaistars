@@ -61,6 +61,18 @@
         .shelf-head h3 { font-size: 1.35rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; }
         .shelf-head span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.35em; color: #00e5ff; white-space: nowrap; }
         .aud-band { border: 1px solid rgba(0,229,255,0.4); background: linear-gradient(160deg, rgba(0,229,255,0.07), rgba(0,0,0,0.4)); border-radius: 1.5rem; padding: 3rem 2rem; text-align: center; }
+        /* === Roster toolbar 2026-12-30: search (same .browse-search as parents.html / works.html) + numbered pagination === */
+        .browse-search { width: 100%; background: #050505; border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 1rem 1.2rem; font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: 0.04em; outline: none; }
+        .browse-search:focus { border-color: #00e5ff; }
+        .browse-search::placeholder { color: #6b7280; text-transform: uppercase; letter-spacing: 0.25em; font-size: 11px; font-weight: 700; }
+        .roster-count { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; color: #9ca3af; margin-top: 0.9rem; min-height: 1em; }
+        .roster-empty { text-align: center; color: #9ca3af; font-size: 11px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; padding: 3rem 1rem; border: 1px dashed rgba(255,255,255,0.15); border-radius: 1.5rem; margin-top: 2rem; }
+        .roster-empty[hidden] { display: none; }
+        .roster-pager { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 2.5rem; }
+        .pager-btn { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 0.7rem 1.1rem; border-radius: 0.75rem; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; cursor: pointer; transition: all 0.25s ease; }
+        .pager-btn:hover:not(:disabled) { border-color: #00e5ff; color: #00e5ff; }
+        .pager-btn.active { background: #00e5ff; border-color: #00e5ff; color: #000; }
+        .pager-btn:disabled { opacity: 0.3; cursor: default; }
     </style>
 
     <style id="skr-fix-2026-12-25">
@@ -460,13 +472,19 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 pb-6">
+    <section class="max-w-7xl mx-auto px-6 pb-6" id="rosterTop">
         <div class="shelf-head"><h3>The Certified Roster</h3><span>The Registry — Every Star On Record</span></div>
         <p class="text-gray-500 text-xs leading-loose max-w-2xl">The certified characters of Cast AI Stars — every profile below carries its vSSN, its birth record, and its Parent of Record. This is the roster the productions are cast from.</p>
     </section>
 
+    <!-- Roster toolbar: search + count. Pagination controls sit under the grid. -->
+    <section class="max-w-7xl mx-auto px-6 pb-8">
+        <input type="text" id="rosterSearch" class="browse-search" placeholder="Search the roster by star or parent" autocomplete="off">
+        <p class="roster-count" id="rosterCount"></p>
+    </section>
+
     <section class="max-w-7xl mx-auto px-6 pb-20">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rosterGrid">
 
             <div class="talent-card p-6 rounded-3xl">
                 <div class="relative aspect-square rounded-2xl overflow-hidden mb-6">
@@ -967,6 +985,8 @@
             </div>
 
         </div>
+        <div class="roster-empty" id="rosterEmpty" hidden>No certified stars match that search.</div>
+        <nav class="roster-pager" id="rosterPager" aria-label="Roster pages"></nav>
     </section>
 
     <footer class="py-20 border-t border-white/5 text-center">
@@ -975,6 +995,90 @@
     <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 </footer>
 
+    <script>
+    /* === Backlot roster: search + numbered pagination (2026-12-30).
+         The cards are static HTML already on the page; this script only
+         shows and hides them — nothing is re-rendered or fetched. Cards
+         are hidden by JS at init, so with JS disabled the full roster
+         stays visible. Page size: 12. Search matches each card's text
+         (star name, role, series) plus the roster's Parent of Record
+         name, which the static cards themselves do not print. === */
+    (function () {
+        var PAGE_SIZE = 12;
+        var PARENT_NAME = 'nehemiah m. brown';
+        var grid = document.getElementById('rosterGrid');
+        if (!grid) return;
+        var search = document.getElementById('rosterSearch');
+        var count = document.getElementById('rosterCount');
+        var pager = document.getElementById('rosterPager');
+        var empty = document.getElementById('rosterEmpty');
+        var anchor = document.getElementById('rosterTop');
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.talent-card'));
+        cards.forEach(function (card) {
+            card.__hay = (card.textContent + ' ' + PARENT_NAME + ' parent of record').toLowerCase().replace(/\s+/g, ' ');
+        });
+        var page = 1;
+
+        function filtered() {
+            var q = ((search && search.value) || '').trim().toLowerCase();
+            if (!q) return cards;
+            return cards.filter(function (c) { return c.__hay.indexOf(q) !== -1; });
+        }
+        function pageCount(total) { return Math.max(1, Math.ceil(total / PAGE_SIZE)); }
+
+        function render() {
+            var list = filtered();
+            var pages = pageCount(list.length);
+            if (page > pages) page = pages;
+            if (page < 1) page = 1;
+            var start = (page - 1) * PAGE_SIZE;
+            var onPage = {};
+            list.slice(start, start + PAGE_SIZE).forEach(function (c) { onPage[cards.indexOf(c)] = true; });
+            cards.forEach(function (c, i) { c.style.display = onPage[i] ? '' : 'none'; });
+            if (count) {
+                count.textContent = list.length + (list.length === 1 ? ' certified star' : ' certified stars') + ' \u2014 page ' + page + ' of ' + pages;
+            }
+            if (empty) empty.hidden = list.length !== 0;
+            buildPager(pages);
+        }
+
+        function buildPager(pages) {
+            if (!pager) return;
+            pager.innerHTML = '';
+            if (pages <= 1) return;
+            function btn(label, target, opts) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'pager-btn' + (opts && opts.active ? ' active' : '');
+                b.textContent = label;
+                if (opts && opts.disabled) b.disabled = true;
+                if (opts && opts.active) b.setAttribute('aria-current', 'page');
+                b.setAttribute('data-page', target);
+                pager.appendChild(b);
+            }
+            btn('Prev', page - 1, { disabled: page <= 1 });
+            for (var i = 1; i <= pages; i++) btn(String(i), i, { active: i === page });
+            btn('Next', page + 1, { disabled: page >= pages });
+        }
+
+        if (pager) {
+            pager.addEventListener('click', function (e) {
+                var b = e.target && e.target.closest ? e.target.closest('button[data-page]') : null;
+                if (!b || b.disabled) return;
+                var target = parseInt(b.getAttribute('data-page'), 10);
+                var pages = pageCount(filtered().length);
+                if (isNaN(target) || target < 1 || target > pages || target === page) return;
+                page = target;
+                render();
+                if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+        if (search) {
+            search.addEventListener('input', function () { page = 1; render(); });
+        }
+        render();
+    })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="assets/cas-config.js"></script>
     <script src="assets/cas-auth.js"></script>
