@@ -231,6 +231,21 @@
         </div>
     </section>
 
+    <section class="py-24 px-6 md:px-12 border-t border-white/5">
+        <div class="max-w-3xl mx-auto text-center">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-6 text-gray-500">Works Registry Verification</h4>
+            <h2 class="text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-8">Verify a <span class="italic" style="color:#00e5ff;">WSSN.</span></h2>
+            <p class="text-sm font-light leading-loose text-gray-400 mb-12">Characters carry a vSSN; whole bodies of work carry a WSSN. Enter a WSSN or a work&rsquo;s title to check the certified title record — the work, its Parent of Record, and its registry fingerprint — for a film, series, music video, or music release registered with Cast AI Stars.</p>
+            <form id="wssnLookup" class="frm" style="text-align:left;">
+                <label>WSSN or Work Title</label>
+                <input type="text" id="wssnInput" placeholder="e.g. WSSN-2026-00001, or the work&rsquo;s title" autocomplete="off">
+                <div class="text-center"><button type="submit" class="btn-solid">Check the Work Record</button></div>
+            </form>
+            <div id="wssnResult" class="mt-10" style="text-align:left;"></div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">The works registry opens with its first certified titles &middot; WSSN numbers are reserved in sequence from WSSN-2026-00001 &middot; Certified title profiles live at work.html</p>
+        </div>
+    </section>
+
     <section class="py-20 px-6 md:px-12 border-t border-white/5" style="background:#050505;">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-5xl font-black uppercase tracking-tighter mb-12">What A Verified Record <span class="italic" style="color:#00e5ff;">Proves.</span></h2>
@@ -379,6 +394,83 @@
                 out.innerHTML = html;
             } else {
                 out.innerHTML = '<div class="panel" style="padding:2.5rem; border-color:rgba(255,120,120,0.4);"><h5 style="color:#f87171;">No Record Found</h5><p>No registry record matches that search. You can search by vSSN, by character name, or by the Parent of Record&rsquo;s name. An unmatched identity is not registered with Cast AI Stars — treat any use of it as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
+            }
+        });
+    })();
+    </script>
+
+    <script>
+    (function(){
+        /* ===== Works registry (WSSN) — the works twin of the character
+           REGISTRY above. Entries land here as works are certified, in
+           the same shape: {title, parent, status, fingerprint, format,
+           profile}. The registry opens empty-but-structured: the first
+           certified titles (Neo's own works first) are added on
+           certification, and live records also resolve from the
+           platform database on work.html. ===== */
+        var WORKS_REGISTRY = {
+            /* "WSSN-2026-00001": {title:"—", parent:"Nehemiah M. Brown", status:"Certified — Verified Registry Record", fingerprint:"…", format:"Feature Film", profile:"work.html?w=WSSN-2026-00001"} */
+        };
+        var wform = document.getElementById('wssnLookup'), wout = document.getElementById('wssnResult');
+        if (!wform || !wout) return;
+
+        function wnorm(s){ return (s || '').toLowerCase().replace(/[.\u2019']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' '); }
+        function wcompact(s){ return (s || '').toUpperCase().replace(/[^A-Z0-9]+/g,''); }
+
+        var WORKS = [];
+        Object.keys(WORKS_REGISTRY).forEach(function(k){ WORKS.push({wssn:k, rec:WORKS_REGISTRY[k]}); });
+
+        function workRecordCard(key, r){
+            return '<div class="panel" style="padding:2.5rem;"><h5>&#10003; Work Record Found — ' + r.status + '</h5>' +
+            '<div class="grid grid-cols-2 gap-6">' +
+            '<div><p class="spec-lbl">Work</p><p class="spec-val">' + r.title + '</p></div>' +
+            '<div><p class="spec-lbl">WSSN</p><p class="spec-val">' + key + '</p></div>' +
+            '<div><p class="spec-lbl">Parent of Record</p><p class="spec-val">' + r.parent + '</p></div>' +
+            '<div><p class="spec-lbl">Format</p><p class="spec-val">' + (r.format || 'Work') + '</p></div>' +
+            '</div>' +
+            '<div style="margin-top:1.5rem;"><p class="spec-lbl">Registry Fingerprint (SHA-256)</p><p class="vssn-box" style="word-break:break-all; letter-spacing:1px;">' + r.fingerprint + '</p></div>' +
+            '<div style="margin-top:2rem;"><a class="btn-solid" href="' + r.profile + '">View Certified Title Profile</a></div>' +
+            '</div>';
+        }
+
+        wform.addEventListener('submit', function(e){
+            e.preventDefault();
+            var raw = (document.getElementById('wssnInput').value || '').trim();
+            var key = raw.toUpperCase();
+            var q = wnorm(raw);
+            var html = null;
+
+            // 1) Exact WSSN (incl. typed without dashes).
+            var r = WORKS_REGISTRY[key];
+            if (!r) {
+                var ck = wcompact(raw);
+                Object.keys(WORKS_REGISTRY).forEach(function(k){ if (wcompact(k) === ck) { key = k; r = WORKS_REGISTRY[k]; } });
+            }
+            if (r) html = workRecordCard(key, r);
+
+            // 2) Title search: exact or partial match on a work's title.
+            if (!html && q) {
+                var exact = [], partial = [];
+                WORKS.forEach(function(w){
+                    var n = wnorm(w.rec.title);
+                    if (n === q) exact.push(w);
+                    else if (n.indexOf(q) !== -1 || q.indexOf(n) !== -1) partial.push(w);
+                });
+                var matches = exact.length ? exact : partial;
+                if (matches.length === 1) {
+                    html = workRecordCard(matches[0].wssn, matches[0].rec);
+                } else if (matches.length > 1) {
+                    html = '<h3 class="text-2xl font-black uppercase tracking-tight">' + matches.length + ' Works Match That Title</h3>';
+                    matches.forEach(function(w){ html += workRecordCard(w.wssn, w.rec); });
+                }
+            }
+
+            if (html) {
+                wout.innerHTML = html;
+            } else if (!WORKS.length) {
+                wout.innerHTML = '<div class="panel" style="padding:2.5rem;"><h5>Works Registry — Opening</h5><p>The works registry is open and taking registrations; its first certified titles publish here as their certifications complete. A WSSN that does not resolve yet is either still in certification or not registered with Cast AI Stars — treat any unverified use of a title as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
+            } else {
+                wout.innerHTML = '<div class="panel" style="padding:2.5rem; border-color:rgba(255,120,120,0.4);"><h5 style="color:#f87171;">No Work Record Found</h5><p>No certified work matches that search. You can search by WSSN or by the work&rsquo;s exact title. An unmatched title is not registered with Cast AI Stars — treat any use of it as unauthorized and report it at <a href="trust-safety.html" style="color:#00e5ff;">Trust &amp; Safety</a>.</p></div>';
             }
         });
     })();

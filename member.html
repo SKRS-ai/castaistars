@@ -223,6 +223,9 @@
         <a href="#profile">My Profile</a>
         <a href="#roster">My Roster</a>
         <a href="#add">Add a Character</a>
+        <a href="#works">My Works</a>
+        <a href="#addwork">Add a Work</a>
+        <a href="promote.html">Cast Promote</a>
         <a href="pricing.html">Tiers &amp; Pricing</a>
         <a href="#" id="signOutTab">Sign Out</a>
     </nav>
@@ -240,6 +243,7 @@
     <section class="py-16 px-6" style="background:#000;">
         <div class="stat-grid">
             <div class="stat-card"><div class="num" id="statCount">0</div><div class="lbl">Registered Characters</div><p class="sub">Every character on your roster, drafts included — each one carries its own reserved vSSN.</p></div>
+            <div class="stat-card"><div class="num" id="statWorks">0</div><div class="lbl">Registered Works</div><p class="sub" id="statWorksSub">Whole bodies of work — one title at any length counts as one work, each carrying its own reserved WSSN.</p></div>
             <div class="stat-card"><div class="num" id="statLimit">—</div><div class="lbl">Tier Allowance</div><p class="sub" id="statLimitSub">Characters included at your tier.</p></div>
             <div class="stat-card"><div class="num" id="statTier" style="font-size:1.9rem; padding-top:0.55rem;">—</div><div class="lbl">Membership Tier</div><p class="sub" id="statTierSub">Your tier is displayed on your member profile.</p></div>
             <div class="stat-card"><div class="num" style="color:#00e5ff; font-size:1.9rem; padding-top:0.55rem;">Active</div><div class="lbl">Account Status</div><p class="sub" id="statAccountSub">Signed in and provisioned on the registry.</p></div>
@@ -260,6 +264,7 @@
             <div class="kv"><span class="k">Membership Tier</span><span class="v cy" id="kvTier">—</span></div>
             <div class="kv"><span class="k">Tier Price</span><span class="v" id="kvTierPrice">—</span></div>
             <div class="kv"><span class="k">Characters</span><span class="v" id="kvCount">—</span></div>
+            <div class="kv"><span class="k">Works</span><span class="v" id="kvWorks">—</span></div>
             <form id="nameForm" style="margin-top:2rem;" novalidate>
                 <label class="member-label" for="displayName">Display Name — Parent of Record</label>
                 <input type="text" id="displayName" class="member-input" autocomplete="name">
@@ -311,6 +316,66 @@
                 <p style="font-size:11px; font-weight:300; line-height:1.8; color:#9ca3af; margin-bottom:1.6rem;">The portrait becomes the face of the character's record. It uploads to the registry's portrait storage under your account.</p>
 
                 <button type="submit" class="btn-solid" id="addBtn">Register Character</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="works" class="py-20 px-6" style="background:#000; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>Your Bodies of Work</h4>
+            <h2>The <span class="italic" style="color:#00e5ff;">Works.</span></h2>
+            <p>Whole works, not just characters: films of any length, series, music videos, and music releases — one title counts as one work. Each registered work reserves its own WSSN and, once certified, takes its own public title profile on the registry.</p>
+        </div>
+        <div class="empty-state" id="worksEmpty" style="max-width:900px; margin:0 auto; display:none;">
+            <p class="big">No works registered yet.</p>
+            <p style="font-size:12.5px; font-weight:300; line-height:1.9; color:#9ca3af; max-width:560px; margin:0 auto 1.6rem;">Your characters have their roster; your finished work gets one of its own. Register a title below and it reserves the next WSSN in sequence, under your name as Parent of Record.</p>
+            <a href="#addwork" class="btn-solid">Add Your First Work</a>
+        </div>
+        <div class="roster-grid" id="worksGrid"></div>
+    </section>
+
+    <section id="addwork" class="py-20 px-6" style="background:#050505; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>New Title Registration</h4>
+            <h2>Add a <span class="italic" style="color:#00e5ff;">Work.</span></h2>
+            <p>Register a finished body of work under your account. The registration reserves the next WSSN in sequence and opens the work's title record as a draft — certification completes with the agency, and the public profile publishes at work.html under its WSSN.</p>
+        </div>
+        <div class="panel">
+            <div class="msg-error" id="workAddError" role="alert"></div>
+            <div class="msg-ok" id="workAddOk" role="status"></div>
+            <div class="msg-ok" id="workLimitBox" style="border-color:#ffd166; background:rgba(255,209,102,0.06); color:#ffe9b3;"></div>
+            <form id="addWorkForm" novalidate>
+                <label class="member-label" for="workTitle">Work Title *</label>
+                <input type="text" id="workTitle" class="member-input" placeholder="THE TITLE OF THE WORK" required>
+
+                <label class="member-label" for="workFormat">Format *</label>
+                <select id="workFormat" class="member-input">
+                    <option value="short">Short Film</option>
+                    <option value="feature">Feature Film</option>
+                    <option value="series">Series</option>
+                    <option value="music_video">Music Video</option>
+                    <option value="music_release">Music Release</option>
+                    <option value="other">Other Work</option>
+                </select>
+
+                <label class="member-label" for="workRuntime">Runtime (Minutes)</label>
+                <input type="number" id="workRuntime" class="member-input" min="1" step="1" placeholder="E.G. 12 — A SHORT AND A FEATURE EACH COUNT AS ONE WORK">
+
+                <label class="member-label" for="workLogline">Logline</label>
+                <input type="text" id="workLogline" class="member-input" placeholder="ONE LINE — WHAT THIS WORK IS">
+
+                <label class="member-label" for="workSynopsis">Synopsis</label>
+                <textarea id="workSynopsis" class="member-input" placeholder="The work's story and credits, as they will read on its certified title profile."></textarea>
+
+                <label class="member-label" for="workTrailer">Trailer / Watch URL</label>
+                <input type="text" id="workTrailer" class="member-input" placeholder="HTTPS:// — WHERE THE WORK OR ITS TRAILER SCREENS">
+
+                <label class="member-label" for="workPoster">Poster / Key Art</label>
+                <input type="file" id="workPoster" class="member-input" accept="image/*">
+                <img id="posterPreview" class="portrait-preview" alt="Poster preview">
+                <p style="font-size:11px; font-weight:300; line-height:1.8; color:#9ca3af; margin-bottom:1.6rem;">The poster becomes the face of the work's title profile. It uploads to the registry's poster storage under your account.</p>
+
+                <button type="submit" class="btn-solid" id="addWorkBtn">Register Work</button>
             </form>
         </div>
     </section>
@@ -406,7 +471,14 @@
             $('kvTier').textContent = t.label + ' (' + ctx.tier + ')';
             $('kvTierPrice').textContent = t.priceMonthly ? '$' + t.priceMonthly + ' / month' : 'Free';
             $('kvCount').textContent = ctx.limit === null ? count + ' — unlimited allowance' : count + ' of ' + ctx.limit;
+            var wcount = (ctx.works || []).length;
+            $('statWorks').textContent = wcount;
+            $('statWorksSub').textContent = ctx.workLimit === null
+                ? 'Empire carries unlimited works — one title at any length counts as one.'
+                : wcount + ' of ' + ctx.workLimit + ' included works used at your tier.';
+            $('kvWorks').textContent = ctx.workLimit === null ? wcount + ' — unlimited allowance' : wcount + ' of ' + ctx.workLimit;
             $('displayName').value = ctx.parent.display_name || '';
+            renderWorks();
 
             var grid = $('rosterGrid'); grid.innerHTML = '';
             if (!count) { show($('rosterEmpty')); } else {
@@ -427,10 +499,47 @@
                         '<p>Status — <span>' + esc(c.status) + '</span></p>' +
                         (c.origin_species ? '<p>Origin — <span>' + esc(c.origin_species) + '</span></p>' : '') +
                         '<p>Tier — <span>' + esc((CAS.tierInfo(c.tier) || {}).label || c.tier) + '</span></p>' +
-                        '</div><div class="links">' + profileLink + '</div></div>';
+                        '</div><div class="links">' + profileLink + '<a class="lnk-line" href="promote.html">Start Campaign</a></div></div>';
                     grid.appendChild(card);
                 });
             }
+        }
+
+        function renderWorks() {
+            var works = ctx.works || [], wcount = works.length;
+            var wgrid = $('worksGrid'); wgrid.innerHTML = '';
+            if (!wcount) { show($('worksEmpty')); return; }
+            hide($('worksEmpty'));
+            works.forEach(function(w){
+                var card = document.createElement('article');
+                card.className = 'star-card';
+                var fmt = CAS.workFormatLabel(w.format);
+                var runtime = w.runtime_minutes ? ' · ' + w.runtime_minutes + ' min' : '';
+                var viewLink = w.registry_no
+                    ? '<a class="lnk-solid" href="work.html?w=' + encodeURIComponent(w.registry_no) + '">Title Profile</a>'
+                    : '<a class="lnk-line" href="#addwork">Draft Record</a>';
+                card.innerHTML =
+                    '<img class="portrait" src="' + esc(CAS.posterUrl(w)) + '" alt="' + esc(w.title) + '" loading="lazy" onerror="this.src=\'castaistars.png\'">' +
+                    '<div class="body"><h3>' + esc(w.title) + '</h3>' +
+                    '<p class="role">' + esc(fmt + runtime) + '</p>' +
+                    (w.registry_no ? '<span class="vssn-chip">' + esc(w.registry_no) + '</span>' : '<span class="vssn-chip">WSSN PENDING</span>') +
+                    '<div class="status-rows">' +
+                    '<p>Status — <span>' + esc(w.status) + '</span></p>' +
+                    (w.logline ? '<p>Logline — <span>' + esc(w.logline) + '</span></p>' : '') +
+                    '</div><div class="links">' + viewLink + '<a class="lnk-line" href="promote.html">Start Campaign</a></div></div>';
+                wgrid.appendChild(card);
+            });
+        }
+
+        function workLimitMessage() {
+            var t = ctx.tierInfo, cfg = CAS.config, nextKey = cfg.NEXT_TIER[ctx.tier];
+            var next = nextKey ? cfg.TIERS[nextKey] : null;
+            var parts = [];
+            parts.push('Your ' + t.label + ' work allowance is full: ' + (ctx.works || []).length + ' of ' + ctx.workLimit + ' included works registered.');
+            parts.push('Works carry no per-title add-on — one title at any length counts as one work, and the allowance is the tier\u2019s.');
+            if (next) parts.push('Step up to ' + next.label + ' ($' + next.priceMonthly + '/mo' + (cfg.WORK_LIMITS[nextKey] === null ? ', unlimited works' : ', ' + cfg.WORK_LIMITS[nextKey] + ' works included') + ').');
+            parts.push('Your registration is held, never dropped: it completes the moment the upgrade lands. See pricing.html for the tiers.');
+            return parts.join(' ');
         }
 
         function load() {
@@ -476,6 +585,44 @@
             var f = this.files && this.files[0], img = $('portraitPreview');
             if (f) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
             else { img.style.display = 'none'; img.removeAttribute('src'); }
+        });
+
+        $('workPoster').addEventListener('change', function(){
+            var f = this.files && this.files[0], img = $('posterPreview');
+            if (f) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
+            else { img.style.display = 'none'; img.removeAttribute('src'); }
+        });
+
+        $('addWorkForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            hide($('workAddError')); hide($('workAddOk')); hide($('workLimitBox'));
+            var title = $('workTitle').value.trim();
+            if (!title) { show($('workAddError'), 'Enter the work\u2019s title — it is the name on the title record.'); $('workTitle').focus(); return; }
+            if (ctx.workLimit !== null && ctx.workLimit !== undefined && (ctx.works || []).length >= ctx.workLimit) { show($('workLimitBox'), workLimitMessage()); return; }
+            var btn = $('addWorkBtn'); btn.disabled = true; btn.textContent = 'Registering…';
+            CAS.addWork(ctx, {
+                title: title,
+                format: $('workFormat').value,
+                runtimeMinutes: $('workRuntime').value,
+                logline: $('workLogline').value.trim(),
+                synopsis: $('workSynopsis').value.trim(),
+                trailerUrl: $('workTrailer').value.trim(),
+                posterFile: ($('workPoster').files && $('workPoster').files[0]) || null
+            }).then(function(res){
+                btn.disabled = false; btn.textContent = 'Register Work';
+                if (!res.ok && res.reason === 'limit') { show($('workLimitBox'), workLimitMessage()); return; }
+                var msg = title + ' is registered under your account — WSSN ' + res.work.registry_no + ' reserved, title record opened as a draft. Its public profile publishes at work.html once certification completes.';
+                if ($('workPoster').files && $('workPoster').files[0] && !res.posterUploaded) {
+                    msg += ' Note: the poster upload did not complete (' + CAS.friendlyError(res.posterError) + ') — the registration stands; the poster can be added from the registry desk.';
+                }
+                show($('workAddOk'), msg);
+                $('addWorkForm').reset();
+                $('posterPreview').style.display = 'none';
+                return CAS.getMemberContext().then(function(c){ if (c) { ctx = c; render(); } });
+            }).catch(function(err){
+                btn.disabled = false; btn.textContent = 'Register Work';
+                show($('workAddError'), CAS.friendlyError(err));
+            });
         });
 
         function limitMessage() {
