@@ -208,6 +208,7 @@
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
     <nav class="skr-mnav" id="skrMnav">
         <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
         <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
@@ -259,7 +260,7 @@
             <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-5" style="color:#00e5ff;">Creator Council // Member Home</h4>
             <h1 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-6">Creator <span class="sparkle">Terminal.</span></h1>
             <p class="text-sm md:text-base font-light leading-loose text-gray-300 max-w-3xl mx-auto mb-8">
-                Parent of Record — <span class="text-white font-bold">Nehemiah M. Brown</span> &middot; Founding Roster &middot; 14 Certified Stars.
+                Parent of Record — <span class="text-white font-bold">Nehemiah M. Brown</span> &middot; Founding Roster &middot; <span class="cas-parent-chars">35</span> Certified Stars.
                 Your characters’ birth records, licensing inbox, earnings ledger, and protection status — live registry facts, in one room.
             </p>
             <span class="launch-chip">Roster &amp; Records Live // Full Terminal Access Activates With the Member Platform Launch</span>
@@ -276,8 +277,8 @@
 
     <section class="py-16 px-6" style="background:#000;">
         <div class="stat-grid">
-            <div class="stat-card"><div class="num">14</div><div class="lbl">Certified Stars</div><p class="sub">The founding roster — every character certified, sealed, and publicly verifiable.</p></div>
-            <div class="stat-card"><div class="num">14</div><div class="lbl">Genesis Records Sealed</div><p class="sub">Each birth record carries its character’s own cryptographic fingerprint.</p></div>
+            <div class="stat-card"><div class="num cas-parent-chars">35</div><div class="lbl">Certified Stars</div><p class="sub">The founding roster — every character certified, sealed, and publicly verifiable.</p></div>
+            <div class="stat-card"><div class="num cas-parent-chars">35</div><div class="lbl">Genesis Records Sealed</div><p class="sub">Each birth record carries its character’s own cryptographic fingerprint.</p></div>
             <div class="stat-card"><div class="num">0</div><div class="lbl">Licensing Requests</div><p class="sub">The inbox opens to studio briefs with the member platform launch.</p></div>
             <div class="stat-card"><div class="num" style="color:#00e5ff;">Active</div><div class="lbl">Licensing Shield</div><p class="sub">Face, design, and voice paired and protected on every record in this roster.</p></div>
         </div>
@@ -602,7 +603,7 @@
             <h2>The Shield <span class="italic" style="color:#00e5ff;">Stands.</span></h2>
         </div>
         <div class="panel">
-            <h5>Protection Status // All 14 Records</h5>
+            <h5>Protection Status // All <span class="cas-parent-chars">35</span> Records</h5>
             <div class="status-rows" style="border-top:none; padding-top:0; margin-top:0;">
                 <p>vSSN Identity // <span>Verified On Every Record</span></p>
                 <p>Birth Records // <span>Certified &amp; Sealed</span></p>
@@ -657,6 +658,7 @@
             </div>
             <div class="footer-col">
                 <h5>Agency</h5>
+                <a href="about.html">About the Agency</a>
                 <a href="accounts.html">Member Login</a>
                 <a href="contact.html">General Contact</a>
                 <a href="support.html">Agency Support</a>
@@ -670,6 +672,28 @@
     <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 <p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
 </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
+    <script>
+    /* Live registry count (Dec 30, 2026): this terminal belongs to
+       one Parent of Record — its counts fill from the
+       public_parents view via CAS.listPublicParents, matched by
+       slug, the same source parents.html reads. The static values
+       in the markup are the current registry truth (35) and stand
+       whenever the live read is unavailable. */
+    (function(){
+        if (!window.CAS || !CAS.isConfigured || !CAS.isConfigured() || !CAS.listPublicParents) return;
+        CAS.listPublicParents().then(function(rows){
+            var me = null;
+            (rows || []).forEach(function(r){ if (r.slug === 'nehemiah-brown') me = r; });
+            if (!me) return;
+            var els = document.querySelectorAll('.cas-parent-chars');
+            for (var i = 0; i < els.length; i++) els[i].textContent = String(Number(me.character_count || 0));
+        }).catch(function(){ /* static values stand */ });
+    })();
+    </script>
 
 </body>
 </html>

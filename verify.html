@@ -227,7 +227,7 @@
                 <div class="text-center"><button type="submit" class="btn-solid">Check the Record</button></div>
             </form>
             <div id="vssnResult" class="mt-10" style="text-align:left;"></div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">Search by vSSN (founding registry: VSSN-2026-00419 through VSSN-2026-00434) &middot; By character name (e.g. Dante Vex) &middot; By parent name (Nehemiah M. Brown) &middot; Enter SAMPLE-MEMBER for the labeled sample member record</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 mt-10">Search by vSSN (founding registry: VSSN-2026-00419 through VSSN-2026-00455) &middot; By character name (e.g. Dante Vex) &middot; By parent name (Nehemiah M. Brown) &middot; Enter SAMPLE-MEMBER for the labeled sample member record</p>
         </div>
     </section>
 
@@ -296,7 +296,8 @@
             "VSSN-2026-00452": {name:"Betty Jean", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"ea1ceeeb3a12b8748e8bbafdeef5ca1541d1e93bf3125447d757f202931a94b5", profile:"character-betty-jean.html"},
             "VSSN-2026-00453": {name:"Kay", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"8691038fa89ace9be6b612e50961e299cc7c16ee74a66e553cae3993985795ac", profile:"character-kay.html"},
             "VSSN-2026-00454": {name:"Omi", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"a2217f754bea6bde4ad79112389e26177e95b6fb523e3ed27b9326a0c396b7e9", profile:"character-omi.html"},
-            "PARENT-OF-RECORD": {name:"Nehemiah M. Brown — Creator & Parent of Record", parent:"Parent of Record for the founding registry: 14 certified characters (VSSN-2026-00419, VSSN-2026-00422 – VSSN-2026-00434)", status:"Verified — Parent of Record", fingerprint:"See each character record for its individual registry fingerprint.", profile:"parent-nehemiah-brown.html", profileLabel:"View Parent Profile"},
+            "VSSN-2026-00455": {name:"G the Black Cat", parent:PARENT, status:"Certified — Verified Registry Record", fingerprint:"7e38362c4fc0e2b9453f8b0356a39b7650bf8d79d7291b60827790e142ce989a", profile:"character-g-the-black-cat.html"},
+            "PARENT-OF-RECORD": {name:"Nehemiah M. Brown — Creator & Parent of Record", parent:"Parent of Record for the founding registry — counts computed from the registries below", status:"Verified — Parent of Record", fingerprint:"See each character record for its individual registry fingerprint.", profile:"parent-nehemiah-brown.html", profileLabel:"View Parent Profile"},
             "SAMPLE-MEMBER": {name:"Jordan Avery — SAMPLE MEMBER RECORD (Demonstration Only)", parent:"Sample — not a Parent of Record for any registered character", status:"Sample Record — Not a Registry Certification", fingerprint:"None — sample records carry no registry fingerprint.", profile:"profile.html", profileLabel:"View Sample Member Profile"}
         };
         var form = document.getElementById('vssnLookup'), out = document.getElementById('vssnResult');
@@ -336,8 +337,36 @@
             '</div>';
         }
 
+        /* The Parent of Record card: character and work counts are
+           SEPARATE values, computed at render time from the two
+           registries on this page — never hand-typed — so they cannot
+           drift from the records they describe. The works registry
+           (second script block) publishes itself as
+           window.CAS_WORKS_REGISTRY for exactly this count. */
+        function parentCard(){
+            var r = REGISTRY['PARENT-OF-RECORD'];
+            var chars = 0, works = 0;
+            CHARACTERS.forEach(function(c){ if (c.rec.parent === PARENT) chars++; });
+            if (window.CAS_WORKS_REGISTRY) {
+                Object.keys(window.CAS_WORKS_REGISTRY).forEach(function(k){
+                    if (window.CAS_WORKS_REGISTRY[k].parent === PARENT) works++;
+                });
+            }
+            return '<div class="panel" style="padding:2.5rem;"><h5>&#10003; Record Found — ' + r.status + '</h5>' +
+            '<div class="grid grid-cols-2 gap-6">' +
+            '<div><p class="spec-lbl">Parent of Record</p><p class="spec-val">' + r.name + '</p></div>' +
+            '<div><p class="spec-lbl">Record</p><p class="spec-val">PARENT-OF-RECORD</p></div>' +
+            '<div><p class="spec-lbl">Certified Characters</p><p class="spec-val">' + chars + '</p></div>' +
+            '<div><p class="spec-lbl">Certified Works</p><p class="spec-val">' + works + '</p></div>' +
+            '<div><p class="spec-lbl">Certification Status</p><p class="spec-val">' + r.status + '</p></div>' +
+            '</div>' +
+            '<div style="margin-top:1.5rem;"><p class="spec-lbl">Registry Fingerprint (SHA-256)</p><p class="vssn-box" style="word-break:break-all; letter-spacing:1px;">' + r.fingerprint + '</p></div>' +
+            '<div style="margin-top:2rem;"><a class="btn-solid" href="' + r.profile + '">' + (r.profileLabel || 'View Parent Profile') + '</a></div>' +
+            '</div>';
+        }
+
         function parentResults(){
-            var html = recordCard('PARENT-OF-RECORD', REGISTRY['PARENT-OF-RECORD']);
+            var html = parentCard();
             html += '<h3 class="text-2xl font-black uppercase tracking-tight" style="margin-top:2.5rem;">Characters Registered to This Parent (' + CHARACTERS.length + ')</h3>';
             CHARACTERS.forEach(function(c){ html += compactCard(c); });
             return html;
@@ -404,13 +433,16 @@
         /* ===== Works registry (WSSN) — the works twin of the character
            REGISTRY above. Entries land here as works are certified, in
            the same shape: {title, parent, status, fingerprint, format,
-           profile}. The registry opens empty-but-structured: the first
-           certified titles (Neo's own works first) are added on
-           certification, and live records also resolve from the
-           platform database on work.html. ===== */
+           profile}. The first certified title is Hackathon
+           (WSSN-2026-00001, an audio work by M3, registered Dec 30,
+           2026); live records also resolve from the platform database
+           on work.html. The registry is published on window so the
+           character block above can count this parent's certified
+           works from the array itself. ===== */
         var WORKS_REGISTRY = {
-            /* "WSSN-2026-00001": {title:"—", parent:"Nehemiah M. Brown", status:"Certified — Verified Registry Record", fingerprint:"…", format:"Feature Film", profile:"work.html?w=WSSN-2026-00001"} */
+            "WSSN-2026-00001": {title:"Hackathon", parent:"Nehemiah M. Brown", status:"Certified — Verified Registry Record", fingerprint:"7e54d388ae8a28c16bdec8a811c4674813b5d276a5d3da6b520aa2adc71e99a6", format:"Music Release", profile:"work.html?w=WSSN-2026-00001"}
         };
+        window.CAS_WORKS_REGISTRY = WORKS_REGISTRY;
         var wform = document.getElementById('wssnLookup'), wout = document.getElementById('wssnResult');
         if (!wform || !wout) return;
 

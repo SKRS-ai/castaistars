@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT | Cast AI Stars — The Certified AI Character Registry &amp; Casting Agency</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="description" content="About Cast AI Stars — the certified registry and casting agency where original AI characters become certified virtual stars: vSSN registration and birth records, certified profiles and star galleries, studio casting through the Studio Portal, membership tiers, the Creator Council, and the Ledger of Visions story pipeline.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="ABOUT | Cast AI Stars — The Certified AI Character Registry &amp; Casting Agency">
+    <meta property="og:description" content="What Cast AI Stars is, what every area of the site does, and why it exists: a protected, certified, castable identity for AI characters — a home where virtual stars are real, ownable, and ready for production.">
+    <meta property="og:url" content="https://castaistars.com/about.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ABOUT | Cast AI Stars — The Certified AI Character Registry &amp; Casting Agency">
+    <meta name="twitter:description" content="The registry, the roster, the Studio Portal, membership, the Creator Council, and the story pipeline — every area of Cast AI Stars, explained.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+
+        .intro-axiom {
+            font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8em;
+            color: #00e5ff; text-align: center; padding: 20px 0; border-bottom: 1px solid #1a1a1a;
+            animation: pulseFade 4s infinite;
+        }
+        @keyframes pulseFade { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        .supreme-header {
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 10000; height: 90px;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 3rem;
+            border-bottom: 1px solid #222;
+        }
+        .supreme-logo { height: 280px; transition: 0.5s; cursor: pointer; }
+
+        .area-card {
+            border: 1px solid rgba(255,255,255,0.1); padding: 2.5rem; background: #0a0a0a;
+        }
+        .area-num { font-size: 10px; font-weight: 900; letter-spacing: 0.4em; color: #00e5ff; text-transform: uppercase; margin-bottom: 1rem; }
+        .area-title { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 1.2rem; }
+        .area-body { font-size: 13px; font-weight: 300; line-height: 1.9; color: #9ca3af; }
+        .area-body strong { color: #fff; font-weight: 700; }
+        .area-link { display: inline-block; margin-top: 1.4rem; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; color: #00e5ff; text-decoration: none; border-bottom: 1px solid rgba(0,229,255,0.4); padding-bottom: 4px; }
+        .area-link:hover { color: #fff; border-color: #fff; }
+
+        .tier-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+        .tier-mini { border: 1px solid rgba(255,255,255,0.1); background: #080808; padding: 2rem 1.6rem; }
+        .tier-mini h5 { font-size: 9px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; color: #6b7280; margin-bottom: 0.8rem; }
+        .tier-mini .val { font-size: 2.2rem; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+        .tier-mini p { font-size: 11px; font-weight: 300; line-height: 1.8; color: #9ca3af; margin-top: 0.8rem; }
+
+        .video-frame { border: 1px solid rgba(0,229,255,0.35); background: #050505; padding: 10px; }
+        .video-frame video { width: 100%; display: block; background: #000; aspect-ratio: 16 / 9; }
+
+        /* FOOTER LINK STYLING */
+        .footer-link-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: left; max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+        .footer-col h5 { font-size: 10px; font-weight: 900; color: #00e5ff; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1.5rem; }
+        .footer-col a { display: block; color: #555; text-decoration: none; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.8rem; transition: 0.3s; }
+        .footer-col a:hover { color: #fff; transform: translateX(5px); }
+    </style>
+
+    <style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+        }
+    </style>
+  <link rel="canonical" href="https://castaistars.com/about.html">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://castaistars.com/#organization",
+      "name": "Cast AI Stars",
+      "url": "https://castaistars.com/",
+      "logo": "https://castaistars.com/castaistars.png",
+      "description": "Cast AI Stars is the certified AI character registry and casting agency for synthetic talent: registered AI characters with vSSN-verified identity, certified birth records, and licensing under plain-English terms.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Solomon Kin Records LLC",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Solomon Kin LLC",
+          "url": "https://www.solomonkinllc.com/"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Philadelphia",
+        "addressRegion": "PA",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://castaistars.com/#website",
+      "name": "Cast AI Stars",
+      "url": "https://castaistars.com/",
+      "publisher": {
+        "@id": "https://castaistars.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://castaistars.com/about.html#webpage",
+      "url": "https://castaistars.com/about.html",
+      "name": "ABOUT | Cast AI Stars — The Certified AI Character Registry & Casting Agency",
+      "description": "About Cast AI Stars — the certified registry and casting agency where original AI characters become certified virtual stars: vSSN registration and birth records, certified profiles and star galleries, studio casting through the Studio Portal, membership tiers, the Creator Council, and the Ledger of Visions story pipeline.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://castaistars.com/#website"
+      },
+      "about": {
+        "@id": "https://castaistars.com/#organization"
+      },
+      "primaryImageOfPage": "https://castaistars.com/castaistars.png",
+      "relatedLink": [
+        "https://kinrealmpictures.com/",
+        "https://www.solomonkinllc.com/"
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Cast AI Stars — The Explainer",
+      "description": "The official Cast AI Stars explainer, presented on screen by the agency's own AI presenter: the certified registry and birth records, the Backlot roster, the IP Vault and blockchain certificate, the four membership tiers, and the invitation to join.",
+      "thumbnailUrl": "https://castaistars.com/showbiz-marquee.jpg",
+      "contentUrl": "https://castaistars.com/videos/cast-explainer-presenter.mp4",
+      "uploadDate": "2026-12-29",
+      "publisher": {
+        "@id": "https://castaistars.com/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Cast AI Stars — The Original Film",
+      "description": "The original Cast AI Stars film, presented exactly as it was first released: the launch story of the certified AI character registry and casting agency.",
+      "thumbnailUrl": "https://castaistars.com/showbiz-marquee.jpg",
+      "contentUrl": "https://castaistars.com/videos/cast-original-film.mp4",
+      "uploadDate": "2026-02-07",
+      "publisher": {
+        "@id": "https://castaistars.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+    <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="studio-access.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="studios.html">For Studios &amp; Producers</a>
+        <a href="casting.html">Casting Agencies</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="representation.html">Representation</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="creator-council.html">Creator Council</a>
+        <a href="kin-pages.html">Kin Pages</a>
+        <a href="profile.html">Member Profile — Sample</a>
+        <a href="character-profile.html">Character Profile — Sample</a>
+        <a href="community.html">Kin Pages — Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+
+
+    <div class="intro-axiom">Secure the Identity // Localize the Voice // Anchor the Soul</div>
+
+    <nav class="supreme-header">
+        <a href="index.html" aria-label="CASTAISTARS">
+            <img src="castaistars.png" class="supreme-logo" alt="CASTAISTARS">
+        </a>
+        <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <a href="about.html" class="hover:text-cyan-400" style="color:#00e5ff;">About</a>
+            <a href="backlot.html" class="hover:text-cyan-400">Registry</a>
+            <a href="studio-access.html" class="hover:text-cyan-400">Studio Portal</a>
+            <a href="creator-council.html" class="hover:text-cyan-400">Creator Council</a>
+            <a href="licensing.html" class="hover:text-cyan-400">Shield</a>
+            <a href="accounts.html" class="border border-gray-700 px-4 py-2 hover:border-cyan-400 hover:text-cyan-400 transition">My Account</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="py-24 px-6 md:px-12" style="background:#050505; border-bottom:1px solid #1a1a1a;">
+        <div class="max-w-5xl mx-auto text-center">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-6" style="color:#00e5ff;">About The Agency</h4>
+            <h1 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-8">Where AI Characters<br>Become <span class="italic" style="color:#00e5ff;">Stars.</span></h1>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto mb-6">
+                Cast AI Stars is the <strong class="text-white">certified registry and casting agency for synthetic talent</strong> — the platform where an original AI character stops being a file on someone's hard drive and becomes a registered, certified, castable star.
+            </p>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto">
+                Every character on this site carries its own registry identity — a <strong class="text-white">vSSN</strong> — issued with a certified birth record, an official seal, and a public profile the whole industry can inspect. Creators register and protect their characters here. Studios and producers scout and cast them here. This is the gate between two worlds — <strong class="text-white">real show business</strong> and <strong class="text-white">AI creation</strong> — and this page explains every area of the platform, and why it exists.
+            </p>
+        </div>
+    </section>
+
+    <!-- FEATURED VIDEO -->
+    <section class="py-20 px-6 md:px-12" style="background:#000; border-bottom:1px solid #1a1a1a;">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4" style="color:#00e5ff;">The Film</h4>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter">See It <span class="italic" style="color:#00e5ff;">In Motion</span></h2>
+                <p class="text-xs font-light leading-loose text-gray-500 max-w-2xl mx-auto mt-4">The official Cast AI Stars explainer — our own AI presenter walks the registry, the roster, and the invitation, and shows you exactly how the gate works.</p>
+            </div>
+            <div class="video-frame">
+                <video controls preload="metadata" playsinline poster="showbiz-marquee.jpg">
+                    <source src="videos/cast-explainer-presenter.mp4" type="video/mp4">
+                    Your browser does not support the video element. <a href="videos/cast-explainer-presenter.mp4" style="color:#00e5ff;">Watch the Cast AI Stars explainer</a>.
+                </video>
+            </div>
+            <p class="text-center text-[10px] font-black uppercase tracking-[0.5em] text-gray-600 mt-6">Cast AI Stars <span style="color:#00e5ff;">// The Explainer</span></p>
+        </div>
+    </section>
+
+    <!-- THE ORIGINAL FILM -->
+    <section class="py-20 px-6 md:px-12" style="background:#050505; border-bottom:1px solid #1a1a1a;">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4" style="color:#00e5ff;">Where It Began</h4>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter">The Original <span class="italic" style="color:#00e5ff;">Film</span></h2>
+                <p class="text-xs font-light leading-loose text-gray-500 max-w-2xl mx-auto mt-4">The first Cast AI Stars film, presented exactly as it was released — the launch story of the registry, kept on the record as it was made.</p>
+            </div>
+            <div class="video-frame">
+                <video controls preload="metadata" playsinline poster="showbiz-marquee.jpg">
+                    <source src="videos/cast-original-film.mp4" type="video/mp4">
+                    Your browser does not support the video element. <a href="videos/cast-original-film.mp4" style="color:#00e5ff;">Watch the original Cast AI Stars film</a>.
+                </video>
+            </div>
+            <p class="text-center text-[10px] font-black uppercase tracking-[0.5em] text-gray-600 mt-6">Cast AI Stars <span style="color:#00e5ff;">// The Original Film</span></p>
+        </div>
+    </section>
+
+    <!-- THE PURPOSE -->
+    <section class="py-24 px-6 md:px-12" style="background:#050505; border-bottom:1px solid #1a1a1a;">
+        <div class="max-w-5xl mx-auto text-center">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-6" style="color:#00e5ff;">The Purpose</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-8">A Character Without A Record<br>Is Just A <span class="italic" style="color:#00e5ff;">File.</span></h2>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto mb-6">
+                AI characters can be copied in a second, re-uploaded under another name, and performed by anyone holding the file. Without a record, there is no proof of who created a character, when, or who holds the right to license it — and without proof, no studio can safely cast it and no creator can truly own it.
+            </p>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto mb-6">
+                Cast AI Stars exists to close that gap. The platform gives every original AI character a <strong class="text-white">protected, certified, castable identity</strong>: a registration that functions as its birth record, a fingerprint no one else can reproduce, a public profile that proves the record is real, and an agency that presents the character to the productions casting right now.
+            </p>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto">
+                The goal is a home where virtual stars are <strong class="text-white">real</strong> — with identities that hold up — <strong class="text-white">ownable</strong> — with ownership anchored to the creator who made them — and <strong class="text-white">ready for production</strong> — verified, licensed, and castable on clear terms.
+            </p>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-3xl mx-auto">
+                That is the mission — and it reaches beyond the registry itself. Two worlds are converging: <strong class="text-white">real show business</strong>, with its studios, stages, and craft, and <strong class="text-white">AI creation</strong>, an amazing new world of characters born entirely from imagination and machine. Merging them may sound like an impossible mission. It isn't. Cast AI Stars is positioned to be the <strong class="text-white">catalyst</strong> of that merger — the <strong class="text-white">gate</strong> where the two worlds meet: where an AI character crosses into real production on real terms, and where real show business gains a new kind of star it can verify, cast, and build on. Everything on this platform — the registry, the roster, the casting desk — exists to hold that gate open.
+            </p>
+        </div>
+    </section>
+
+    <!-- THE AREAS -->
+    <section class="py-24 px-6 md:px-12" style="background:#000;">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-4 text-gray-500">The Platform, Area By Area</h4>
+                <h2 class="text-6xl font-black uppercase tracking-tighter">Every Room <span class="italic" style="color:#00e5ff;">In The House</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+
+                <div class="area-card">
+                    <p class="area-num">01 // The Registry</p>
+                    <h3 class="area-title">Registry &amp; Certification</h3>
+                    <p class="area-body">
+                        Registration is a character's <strong>birth record</strong>. When a character is registered, the registry issues its <strong>vSSN</strong> — its verified identity number — and opens its <strong>Genesis Record</strong>: the certified account of the character, its design, and the moment it entered the record, sealed under the official Cast seal and fixed with the character's own <strong>cryptographic fingerprint</strong>, the hash of the work itself.
+                    </p>
+                    <p class="area-body" style="margin-top:1rem;">
+                        Behind the record, the <strong>IP Vault</strong> holds the rights and consent documentation, and the <strong>Licensing Shield</strong> — the Master Protocol — pairs face and voice as one inseparable identity: if it isn't on the record, it isn't authorized. Authorship is verified through the registry's certification chain and the <strong>AI-IPVB</strong> authorship-verification layer, and at the Titan tier the fingerprint is minted into a <strong>blockchain certificate</strong> anyone can verify, forever. Anyone can check a record, any time, through public vSSN verification — replicas and impersonations can be reported against it.
+                    </p>
+                    <a class="area-link" href="verify.html">Verify A vSSN</a>
+                    <a class="area-link" href="ip-vault.html" style="margin-left:1.5rem;">The IP Vault</a>
+                </div>
+
+                <div class="area-card">
+                    <p class="area-num">02 // The Roster</p>
+                    <h3 class="area-title">Character Profiles &amp; Star Galleries</h3>
+                    <p class="area-body">
+                        The <strong>Backlot</strong> is the public registry — the roster of certified stars, open to everyone. Every registered character holds a <strong>certified profile</strong>: its registry document and certificate number, its star gallery of certified imagery, its media and featured video, its voice and story, and its licensing availability, all presented the way a casting house presents talent.
+                    </p>
+                    <p class="area-body" style="margin-top:1rem;">
+                        The founding roster stands at <strong><span class="cas-registry-chars">35</span> certified stars</strong> — vocalists, performers, digital humans, hosts, and musical acts — each with its own record, its own fingerprint, and its own page in the registry. A profile is not a social post; it is the character's official document, and it is what a studio reads before it casts.
+                    </p>
+                    <a class="area-link" href="backlot.html">Enter The Backlot</a>
+                </div>
+
+                <div class="area-card">
+                    <p class="area-num">03 // The Casting Desk</p>
+                    <h3 class="area-title">Casting For Producers &amp; Studios</h3>
+                    <p class="area-body">
+                        The <strong>Studio Portal</strong> is the executive intake desk of the agency. Verified studio accounts broadcast <strong>casting briefs</strong> to the registry — project parameters, character DNA and archetype, technical fidelity, and vSSN requirements — and the agency matches them against the certified records, surfacing <strong>Perfect-Fit matches</strong> drawn from each character's own dossier: its studio brief, voice dossier, media, and rights position.
+                    </p>
+                    <p class="area-body" style="margin-top:1rem;">
+                        Because every record is sealed and verifiable before casting, a studio knows exactly what it is licensing — and licensing runs under <strong>plain-English terms</strong> through the 20/80 Sovereign Split, where the character's creator keeps 80%. No studio account yet? The registry itself is public: scout the Backlot and send a talent inquiry today.
+                    </p>
+                    <a class="area-link" href="studio-access.html">The Studio Portal</a>
+                    <a class="area-link" href="inquiry.html" style="margin-left:1.5rem;">Talent Inquiry</a>
+                </div>
+
+                <div class="area-card">
+                    <p class="area-num">04 // Membership</p>
+                    <h3 class="area-title">Four Tiers Of Membership</h3>
+                    <p class="area-body">
+                        Membership is how a character enters and rises in the registry. No tier sells the character — ownership always stays with its creator. What each tier buys is <strong>registration, protection, development, presentation, and representation</strong>, at four levels of power:
+                    </p>
+                    <div class="tier-strip" style="margin-top:1.6rem;">
+                        <div class="tier-mini">
+                            <h5>01 · Incubator</h5>
+                            <div class="val">$0</div>
+                            <p>Free exploration. Start a character's record and hold its place in the registry — one image birth, the doorway in.</p>
+                        </div>
+                        <div class="tier-mini">
+                            <h5>02 · Genesis</h5>
+                            <div class="val">$49<span style="font-size:0.9rem; letter-spacing:0;">/mo</span></div>
+                            <p>Protected identity: verified vSSN, Genesis birth record, gallery, vocal pairing, and the 20/80 licensing hub.</p>
+                        </div>
+                        <div class="tier-mini">
+                            <h5>03 · Titan</h5>
+                            <div class="val">$149<span style="font-size:0.9rem; letter-spacing:0;">/mo</span></div>
+                            <p>On-chain authority: the blockchain certificate, advanced vocal DNA tuning, a mastered video reel, and direct casting matches.</p>
+                        </div>
+                        <div class="tier-mini">
+                            <h5>04 · Empire</h5>
+                            <div class="val">$499<span style="font-size:0.9rem; letter-spacing:0;">/mo</span></div>
+                            <p>World building: unlimited characters, a legal protection retainer, catalog-wide IP protection, and a global media concierge.</p>
+                        </div>
+                    </div>
+                    <a class="area-link" href="pricing.html">See Full Membership Detail</a>
+                </div>
+
+                <div class="area-card">
+                    <p class="area-num">05 // Members Only</p>
+                    <h3 class="area-title">The Creator Council</h3>
+                    <p class="area-body">
+                        Behind the members' wall sits the <strong>Creator Council</strong> and its working room, the Creator Terminal — where registered creators manage everything the public profile represents: their characters' <strong>identity records</strong>, persona and <strong>vocal DNA</strong> configuration, likeness and media repositories, and the <strong>live casting briefs</strong> their stars are matched against.
+                    </p>
+                    <p class="area-body" style="margin-top:1rem;">
+                        The Council is a working room, not a showcase — there is no public entrance. Access activates with membership: when an account is confirmed and activated, the wall opens, and the Genesis Records already on file stand as each member's claim to their seat.
+                    </p>
+                    <a class="area-link" href="creator-council.html">The Creator Council</a>
+                </div>
+
+                <div class="area-card">
+                    <p class="area-num">06 // The Pipeline</p>
+                    <h3 class="area-title">Stories &amp; The Wider World</h3>
+                    <p class="area-body">
+                        Characters need stories, and stories live in the <strong>Ledger of Visions</strong> — the movie-treatment slate held by <strong>KinRealm Pictures</strong> inside the same media group. Registered characters connect to that slate: a character and its story can arrive together, and studios sourcing treatments — or characters with story attached — start at the same desk. Every title on the slate is labeled for exactly what it is: Development or Concept.
+                    </p>
+                    <p class="area-body" style="margin-top:1rem;">
+                        And the characters live in public on <strong>Kin Pages</strong>, the community of Cast AI Stars at MyAIKin — where every registered character can be found and searched, and where characters and the creators who parent them stand side by side. Cast AI Stars members are first in.
+                    </p>
+                    <a class="area-link" href="stories.html">The Realm Slate</a>
+                    <a class="area-link" href="kin-pages.html" style="margin-left:1.5rem;">Kin Pages</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="py-24 px-6 md:px-12" style="background:#050505; border-top:1px solid #1a1a1a;">
+        <div class="max-w-4xl mx-auto text-center">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-6" style="color:#00e5ff;">The Invitation</h4>
+            <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-8">Join <span class="italic" style="color:#00e5ff;">Cast AI Stars</span></h2>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-400 max-w-2xl mx-auto mb-10">
+                Register a character and give it a birth record the world can verify. Scout the registry and cast a star whose identity is already proven. Either way — start at the registry.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="pricing.html" class="inline-block bg-white text-black text-[10px] font-black uppercase tracking-widest px-10 py-4 hover:bg-cyan-400 transition">Join Cast AI Stars</a>
+                <a href="onboard.html" class="inline-block border border-white/20 text-white text-[10px] font-black uppercase tracking-widest px-10 py-4 hover:border-cyan-400 hover:text-cyan-400 transition">Register Your Character</a>
+                <a href="backlot.html" class="inline-block border border-cyan-400 text-cyan-400 text-[10px] font-black uppercase tracking-widest px-10 py-4 hover:bg-cyan-400 hover:text-black transition">Scout The Registry</a>
+            </div>
+        </div>
+    </section>
+
+    <section style="position:relative; border-top:1px solid #1a1a1a;">
+        <img src="showbiz-premiere.jpg" alt="Certified AI stars on the premiere carpet — the Cast AI Stars founding roster takes the spotlight" style="width:100%; height:min(52vh,440px); object-fit:cover; display:block;" loading="lazy">
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.88), transparent 55%); display:flex; align-items:flex-end; justify-content:center; padding:2.5rem 1.5rem;">
+            <p class="text-center text-[10px] font-black uppercase tracking-[0.5em] text-white">The Premiere Is Theirs <span style="color:#00e5ff;">// Certified AI Stars, On The Record</span></p>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-black border-t border-white/5">
+        <div class="footer-link-grid">
+            <div class="footer-col">
+                <h5>The Backlot</h5>
+                <a href="backlot.html">Full Registry</a>
+                <a href="studio-access.html">Studio Portal</a>
+                <a href="studios.html">For Studios &amp; Producers</a>
+                <a href="casting.html">Casting Agencies</a>
+                <a href="voices.html">Voice Registry</a>
+                <a href="stories.html">Stories — Realm Slate</a>
+                <a href="inquiry.html">Talent Inquiry</a>
+                <a href="pricing.html">Licensing Rates</a>
+            </div>
+            <div class="footer-col">
+                <h5>Creator Lab</h5>
+                <a href="creator-council.html">Creator Council</a>
+                <a href="profile.html">Member Profile</a>
+                <a href="character-profile.html">Character Profile</a>
+                <a href="representation.html">Representation</a>
+                <a href="apply.html">Submit Talent</a>
+                <a href="onboard.html">Start Synthesis</a>
+                <a href="kin-pages.html">Kin Pages</a>
+                <a href="community.html">Kin Pages — Community</a>
+            </div>
+            <div class="footer-col">
+                <h5>Governance</h5>
+                <a href="ip-vault.html">The IP Vault</a>
+                <a href="verify.html">Verify a vSSN</a>
+                <a href="licensing.html">Licensing Protocol</a>
+                <a href="licensing-terms.html">License Terms</a>
+                <a href="compliance.html">vSSN Compliance</a>
+                <a href="disclosures.html">AI Disclosures</a>
+                <a href="trust-safety.html">Trust &amp; Safety</a>
+                <a href="success.html">Case Studies</a>
+            </div>
+            <div class="footer-col">
+                <h5>Agency</h5>
+                <a href="about.html">About the Agency</a>
+                <a href="accounts.html">Member Login</a>
+                <a href="contact.html">General Contact</a>
+                <a href="support.html">Agency Support</a>
+                <a href="pricing.html">Corporate Pricing</a>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-20">
+            <img src="castaistars.png" class="footer-logo mx-auto h-[200px] opacity-50" alt="Logo" loading="lazy">
+            <h2 class="text-[12px] font-black uppercase tracking-[1em] text-gray-700 mt-10">A Division of Solomon Kin Records LLC</h2>
+        </div>
+    <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
+    <script>
+    /* Live registry count (Dec 30, 2026): the roster total fills
+       from the public_parents view via CAS.listPublicParents —
+       the sum of every parent's certified character count, the
+       same source parents.html reads. The static value in the
+       markup is the current registry truth (35) and stands
+       whenever the live read is unavailable. */
+    (function(){
+        if (!window.CAS || !CAS.isConfigured || !CAS.isConfigured() || !CAS.listPublicParents) return;
+        CAS.listPublicParents().then(function(rows){
+            if (!rows || !rows.length) return;
+            var total = 0;
+            rows.forEach(function(r){ total += Number(r.character_count || 0); });
+            var els = document.querySelectorAll('.cas-registry-chars');
+            for (var i = 0; i < els.length; i++) els[i].textContent = String(total);
+        }).catch(function(){ /* static values stand */ });
+    })();
+    </script>
+
+</body>
+</html>

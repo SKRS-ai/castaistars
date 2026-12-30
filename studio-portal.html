@@ -208,6 +208,7 @@
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
     <nav class="skr-mnav" id="skrMnav">
         <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
         <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
@@ -275,7 +276,7 @@
 
     <section class="py-16 px-6" style="background:#000;">
         <div class="stat-grid">
-            <div class="stat-card"><div class="num">14</div><div class="lbl">Certified Stars On The Roster</div><p class="sub">Every record sealed and verifiable before you cast — no exceptions.</p></div>
+            <div class="stat-card"><div class="num cas-registry-chars">35</div><div class="lbl">Certified Stars On The Roster</div><p class="sub">Every record sealed and verifiable before you cast — no exceptions.</p></div>
             <div class="stat-card"><div class="num">8</div><div class="lbl">Perfect-Fit Match Lines</div><p class="sub">Published from the characters’ own certified records — the briefs they were built for.</p></div>
             <div class="stat-card"><div class="num">0</div><div class="lbl">Active Licenses</div><p class="sub">Executed licenses post here with term, territory, and scope.</p></div>
             <div class="stat-card"><div class="num" style="color:#00e5ff;">Open</div><div class="lbl">Studio Briefs</div><p class="sub">Post a brief below — it reaches the agency and the Backlot today.</p></div>
@@ -802,6 +803,7 @@
             </div>
             <div class="footer-col">
                 <h5>Agency</h5>
+                <a href="about.html">About the Agency</a>
                 <a href="accounts.html">Member Login</a>
                 <a href="contact.html">General Contact</a>
                 <a href="support.html">Agency Support</a>
@@ -815,6 +817,28 @@
     <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 <p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
 </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
+    <script>
+    /* Live registry count (Dec 30, 2026): the roster total fills
+       from the public_parents view via CAS.listPublicParents —
+       the sum of every parent's certified character count, the
+       same source parents.html reads. The static value in the
+       markup is the current registry truth (35) and stands
+       whenever the live read is unavailable. */
+    (function(){
+        if (!window.CAS || !CAS.isConfigured || !CAS.isConfigured() || !CAS.listPublicParents) return;
+        CAS.listPublicParents().then(function(rows){
+            if (!rows || !rows.length) return;
+            var total = 0;
+            rows.forEach(function(r){ total += Number(r.character_count || 0); });
+            var els = document.querySelectorAll('.cas-registry-chars');
+            for (var i = 0; i < els.length; i++) els[i].textContent = String(total);
+        }).catch(function(){ /* static values stand */ });
+    })();
+    </script>
 
 </body>
 </html>
