@@ -83,7 +83,7 @@
       password: password,
       options: {
         data: { display_name: displayName, tier_intent: tierIntent || cfg.DEFAULT_TIER, account_kind: kind },
-        emailRedirectTo: memberUrl()
+        emailRedirectTo: "https://castaistars.com/email-confirmed.html"
       }
     });
   }
@@ -257,18 +257,45 @@
       });
   }
 
+  /* Media kind (migration 0015): a work is 'video' or 'audio'. The
+     works row carries media_kind once 0015 is applied; until then —
+     and for any row whose value is absent — the kind derives from
+     the format: music_release is audio, everything else is video.
+     Every works read below normalizes its rows through this helper,
+     so callers can always trust work.media_kind. */
+  function workMediaKind(w) {
+    if (!w) return "video";
+    if (w.media_kind === "audio" || w.media_kind === "video") return w.media_kind;
+    return w.format === "music_release" ? "audio" : "video";
+  }
+  function normalizeWork(w) {
+    if (w) w.media_kind = workMediaKind(w);
+    return w;
+  }
+  /* Works selects run with media_kind first (post-0015) and fall
+     back to the base column list when the database rejects the
+     unknown column (pre-migration) — the rows are normalized
+     either way. */
+  function worksQuery(cols, withKind) {
+    return client.from("works").select(withKind ? cols + ", media_kind" : cols);
+  }
+
   /* Works (migration 0013): the member's certified bodies of work,
      owned by the same Parent of Record as their characters. */
   function listWorks(parentId) {
-    return client
-      .from("works")
-      .select("id, title, format, runtime_minutes, logline, synopsis, poster_path, trailer_url, status, registry_no, created_at")
-      .eq("parent_id", parentId)
-      .order("created_at", { ascending: true })
-      .then(function (res) {
-        if (res.error) throw res.error;
-        return res.data || [];
-      });
+    var cols = "id, title, format, runtime_minutes, logline, synopsis, poster_path, trailer_url, status, registry_no, created_at";
+    function run(withKind) {
+      return worksQuery(cols, withKind)
+        .eq("parent_id", parentId)
+        .order("created_at", { ascending: true });
+    }
+    return run(true).then(function (res) {
+      if (res.error) return run(false);
+      return res;
+    }).then(function (res) {
+      if (res.error) throw res.error;
+      return (res.data || []).map(normalizeWork);
+    });
   }
 
   function tierInfo(tierKey) {
@@ -505,10 +532,15 @@
       return client.rpc("reserve_next_wssn").then(function (rpc) {
         if (rpc.error) throw rpc.error;
         var runtime = parseInt(data.runtimeMinutes, 10);
+        var format = data.format || "other";
         var row = {
           parent_id: ctx.parent.id,
           title: data.title,
-          format: data.format || "other",
+          format: format,
+          /* Media kind (migration 0015): the form's Audio/Video
+             choice when given, else derived from the format —
+             music_release is audio, everything else is video. */
+          media_kind: data.mediaKind || (format === "music_release" ? "audio" : "video"),
           runtime_minutes: isNaN(runtime) || runtime <= 0 ? null : runtime,
           logline: data.logline || null,
           synopsis: data.synopsis || null,
@@ -518,8 +550,18 @@
           registry_no: rpc.data
         };
         return client.from("works").insert(row).select().single().then(function (ins) {
+          if (ins.error && /media_kind/.test((ins.error.message || "") + " " + (ins.error.details || ""))) {
+            /* Pre-0015 database: the column does not exist yet. The
+               format carries the kind (music_release = audio), so
+               the registration completes without the column. */
+            var retry = {};
+            Object.keys(row).forEach(function (k) { if (k !== "media_kind") retry[k] = row[k]; });
+            return client.from("works").insert(retry).select().single();
+          }
+          return ins;
+        }).then(function (ins) {
           if (ins.error) throw ins.error;
-          return { ok: true, work: ins.data, posterUploaded: !!up.path, posterError: up.error || null };
+          return { ok: true, work: normalizeWork(ins.data), posterUploaded: !!up.path, posterError: up.error || null };
         });
       });
     });
@@ -872,16 +914,21 @@
      Works browse page (works.html) reads the same table work.html
      reads — certified records only, newest first. */
   function listPublicWorks(limit) {
-    return client.from("works")
-      .select("id, title, format, runtime_minutes, logline, poster_path, trailer_url, status, registry_no, created_at, parent_id, parents:parent_id ( display_name )")
-      .eq("status", "certified")
-      .not("registry_no", "is", null)
-      .order("created_at", { ascending: false })
-      .limit(limit || 60)
-      .then(function (res) {
-        if (res.error) throw res.error;
-        return res.data || [];
-      });
+    var cols = "id, title, format, runtime_minutes, logline, poster_path, trailer_url, status, registry_no, created_at, parent_id, parents:parent_id ( display_name )";
+    function run(withKind) {
+      return worksQuery(cols, withKind)
+        .eq("status", "certified")
+        .not("registry_no", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(limit || 60);
+    }
+    return run(true).then(function (res) {
+      if (res.error) return run(false);
+      return res;
+    }).then(function (res) {
+      if (res.error) throw res.error;
+      return (res.data || []).map(normalizeWork);
+    });
   }
 
   /* ---------- public parents (the Parents directory) ---------- */
@@ -1198,6 +1245,7 @@
     listPublicParents: listPublicParents,
     renderEngagement: renderEngagement,
     workFormatLabel: workFormatLabel,
+    workMediaKind: workMediaKind,
     effectiveWorkLimit: effectiveWorkLimit,
     tierInfo: tierInfo,
     config: cfg
