@@ -474,6 +474,16 @@
         </div>
     </section>
 
+    <!-- Audience layer (migration 0014): follow / hype / comments for
+         this character, mounted by assets/cas-auth.js below. Activates
+         when migration 0014 is applied; until then the block shows its
+         opening note. -->
+    <section class="py-16 px-6 md:px-12">
+        <div class="max-w-6xl mx-auto">
+            <div id="casEngage"></div>
+        </div>
+    </section>
+
     <footer class="py-20 bg-black border-t border-white/5">
         <div class="footer-link-grid">
             <div class="footer-col">
@@ -537,6 +547,20 @@
         tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.getAttribute('data-tab')); if (history.replaceState) history.replaceState(null, '', '#' + t.getAttribute('data-tab')); }); });
         var h = (location.hash || '').replace('#', '');
         if (['brief','voice','media','rights'].indexOf(h) >= 0) show(h);
+    })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
+    <script>
+    /* Audience layer (migration 0014): this character's slug is the
+       page's filename stem; cas-auth resolves it to the registry row. */
+    (function(){
+        var m = window.location.pathname.match(/character-([a-z0-9-]+)\.html/i);
+        if (window.CAS && CAS.isConfigured() && m) {
+            CAS.renderEngagement('character', m[1], document.getElementById('casEngage'));
+        }
     })();
     </script>
 
