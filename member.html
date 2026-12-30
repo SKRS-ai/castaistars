@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEMBER CONSOLE | Your Profile, Tier &amp; Roster — CASTAISTARS</title>
+<meta name="robots" content="noindex, follow">
+    <meta name="description" content="The Cast AI Stars member console: your profile as Parent of Record, your displayed membership tier, your character roster, and character registration. Members only.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="MEMBER CONSOLE | CASTAISTARS">
+    <meta property="og:description" content="Your profile, your tier, your roster — the working member console of Cast AI Stars.">
+    <meta property="og:url" content="https://castaistars.com/member.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; overflow-x: hidden; }
+        .intro-axiom { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8em; color: #00e5ff; text-align: center; padding: 20px 0; border-bottom: 1px solid #1a1a1a; animation: pulseFade 4s infinite; }
+        @keyframes pulseFade { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+        .supreme-header { background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10000; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; border-bottom: 1px solid #222; }
+        .supreme-logo { height: 280px; transition: 0.5s; cursor: pointer; }
+        .btn-solid { display: inline-block; background: #fff; color: #000; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-solid:hover { background: #00e5ff; }
+        .btn-line { display: inline-block; border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.25em; padding: 16px 36px; text-decoration: none; transition: 0.3s; }
+        .btn-line:hover { border-color: #00e5ff; color: #00e5ff; }
+        .footer-link-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: left; max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+        .footer-col h5 { font-size: 10px; font-weight: 900; color: #00e5ff; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1.5rem; }
+        .footer-col a { display: block; color: #555; text-decoration: none; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.8rem; transition: 0.3s; }
+        .footer-col a:hover { color: #fff; transform: translateX(5px); }
+        /* === Member dashboard pass 2026-12-26: show-business glamour, theme preserved === */
+        .dash-hero { position: relative; border-bottom: 1px solid #1a1a1a; overflow: hidden; }
+        .dash-hero img.banner { width: 100%; height: 420px; object-fit: cover; display: block; opacity: 0.85; }
+        .dash-hero .veil { position: absolute; inset: 0; background: linear-gradient(to top, #000 4%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.15)); }
+        .dash-hero .hero-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 0 1.5rem 3rem; }
+        .sparkle { background: linear-gradient(100deg, #fff 20%, #00e5ff 40%, #fff 60%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 7s linear infinite; }
+        @keyframes shimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+        .launch-chip { display: inline-block; border: 1px solid #00e5ff; color: #00e5ff; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; padding: 9px 18px; background: rgba(0,0,0,0.72); }
+        .tab-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; padding: 1.4rem 1rem; border-bottom: 1px solid #161616; background: #050505; position: sticky; top: 90px; z-index: 9000; }
+        .tab-bar a { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.28em; color: #9ca3af; text-decoration: none; border: 1px solid #262626; padding: 10px 18px; transition: 0.3s; background: #000; }
+        .tab-bar a:hover { color: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 18px rgba(0,229,255,0.25); }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; max-width: 1200px; margin: 0 auto; }
+        .stat-card { border: 1px solid rgba(0,229,255,0.28); background: linear-gradient(160deg, #0a0f11, #050505); padding: 1.8rem 1.6rem; text-align: left; }
+        .stat-card .num { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+        .stat-card .lbl { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.32em; color: #00e5ff; margin-top: 0.7rem; }
+        .stat-card .sub { font-size: 11px; font-weight: 300; color: #9ca3af; line-height: 1.7; margin-top: 0.5rem; }
+        .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 1.4rem; max-width: 1280px; margin: 0 auto; }
+        .star-card { background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; transition: 0.35s; }
+        .star-card:hover { border-color: #00e5ff; transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,229,255,0.14); }
+        .star-card .portrait { width: 100%; height: 300px; object-fit: cover; object-position: top; display: block; }
+        .star-card .body { padding: 1.3rem 1.3rem 1.5rem; }
+        .star-card h3 { font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
+        .star-card .role { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: #9ca3af; margin: 0.45rem 0 0.9rem; }
+        .vssn-chip { display: inline-block; font-family: monospace; background: #000; color: #00e5ff; border: 1px solid rgba(0,229,255,0.45); padding: 6px 10px; font-size: 11px; letter-spacing: 2px; }
+        .status-rows { margin-top: 1rem; border-top: 1px solid #1c1c1c; padding-top: 0.9rem; }
+        .status-rows p { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: #d1d5db; margin-bottom: 0.5rem; }
+        .status-rows p span { color: #00e5ff; }
+        .star-card .links { display: flex; gap: 0.6rem; margin-top: 1.1rem; }
+        .star-card .links a { flex: 1; text-align: center; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; padding: 11px 6px; text-decoration: none; transition: 0.3s; }
+        .lnk-solid { background: #fff; color: #000; } .lnk-solid:hover { background: #00e5ff; }
+        .lnk-line { border: 1px solid rgba(255,255,255,0.25); color: #fff; } .lnk-line:hover { border-color: #00e5ff; color: #00e5ff; }
+        .panel { border: 1px solid rgba(255,255,255,0.1); background: #0a0a0a; padding: 2.4rem; max-width: 1200px; margin: 0 auto; }
+        .panel h5 { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4em; color: #00e5ff; margin-bottom: 1rem; }
+        .panel p { font-size: 12.5px; font-weight: 300; line-height: 1.9; color: #9ca3af; }
+        .empty-state { border: 1.5px dashed rgba(0,229,255,0.4); background: rgba(0,229,255,0.03); padding: 2.6rem 2rem; text-align: center; }
+        .empty-state .big { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.14em; color: #fff; margin-bottom: 0.8rem; }
+        .ledger { width: 100%; border-collapse: collapse; margin-top: 1.4rem; }
+        .ledger th, .ledger td { text-align: left; padding: 13px 10px; border-bottom: 1px solid #1c1c1c; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; }
+        .ledger th { color: #00e5ff; font-weight: 900; font-size: 9px; letter-spacing: 0.3em; }
+        .ledger td { color: #d1d5db; font-weight: 700; }
+        .ledger td.val { text-align: right; font-family: monospace; color: #fff; }
+        .news-item { border-left: 2px solid #00e5ff; padding: 0.4rem 0 0.4rem 1.4rem; margin-bottom: 1.8rem; }
+        .news-item h6 { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; margin-bottom: 0.4rem; }
+        .news-item p { font-size: 12px; }
+        .news-item .when { font-size: 9px; font-weight: 900; letter-spacing: 0.3em; color: #00e5ff; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .match-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.4rem; max-width: 1280px; margin: 0 auto; }
+        .match-card { display: flex; gap: 1.2rem; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); padding: 1.3rem; transition: 0.35s; }
+        .match-card:hover { border-color: #00e5ff; box-shadow: 0 18px 40px rgba(0,229,255,0.12); }
+        .match-card img { width: 104px; height: 132px; object-fit: cover; object-position: top; flex: none; border: 1px solid rgba(0,229,255,0.35); }
+        .match-card h3 { font-size: 14px; font-weight: 900; text-transform: uppercase; }
+        .match-card .fit-for { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.26em; color: #00e5ff; margin-bottom: 0.5rem; }
+        .match-card p { font-size: 11.5px; font-weight: 300; line-height: 1.75; color: #9ca3af; margin-top: 0.6rem; }
+        .sec-head { text-align: center; max-width: 820px; margin: 0 auto 3rem; padding: 0 1.5rem; }
+        .sec-head h4 { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 1em; color: #00e5ff; margin-bottom: 1.1rem; }
+        .sec-head h2 { font-size: clamp(2rem, 5.5vw, 3.4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.95; }
+        .sec-head p { font-size: 13px; font-weight: 300; line-height: 1.9; color: #9ca3af; margin-top: 1.2rem; }
+        @media (max-width: 860px) {
+            .dash-hero img.banner { height: 300px; }
+            .tab-bar { top: 72px; }
+            .panel { padding: 1.6rem 1.2rem; }
+            .match-card { flex-direction: column; } .match-card img { width: 100%; height: 220px; }
+        }
+    </style>
+<style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+            .backlot-preview { padding: 60px 1.1rem !important; }
+            .talent-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)) !important; }
+        }
+    </style>
+    <style id="cas-member-2026-12-30">
+        /* === Member console wiring 2026-12-30: forms on the dark theme, site palette preserved === */
+        .member-label { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #00e5ff; margin-bottom: 0.5rem; display: block; }
+        .member-input { width: 100%; background: #050505; border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 1rem 1.1rem; font-weight: 700; font-size: 12px; text-transform: uppercase; margin-bottom: 1.4rem; outline: none; transition: 0.3s; font-family: 'Inter', sans-serif; }
+        .member-input:focus { border-color: #00e5ff; box-shadow: 0 0 15px rgba(0,229,255,0.18); }
+        textarea.member-input { text-transform: none; font-weight: 300; font-size: 13px; line-height: 1.8; min-height: 120px; resize: vertical; }
+        input[type="file"].member-input { text-transform: none; font-weight: 400; padding: 0.85rem 1.1rem; }
+        .msg-error { display: none; border: 1.5px solid #ff5470; background: rgba(255,84,112,0.07); color: #ffb3c0; padding: 1rem 1.2rem; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 1.5rem; }
+        .msg-ok { display: none; border: 1.5px solid #00e5ff; background: rgba(0,229,255,0.06); color: #d9fbff; padding: 1rem 1.2rem; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 1.5rem; }
+        .portrait-preview { display: none; width: 180px; height: 230px; object-fit: cover; object-position: top; border: 1px solid rgba(0,229,255,0.45); margin-bottom: 1.4rem; }
+        .kv { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #1c1c1c; padding: 0.85rem 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; }
+        .kv .k { color: #9ca3af; font-weight: 700; } .kv .v { color: #fff; font-weight: 900; text-align: right; }
+        .kv .v.cy { color: #00e5ff; }
+    </style>
+
+</head>
+<body>
+<button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="studio-access.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="studios.html">For Studios &amp; Producers</a>
+        <a href="casting.html">Casting Agencies</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="representation.html">Representation</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="creator-council.html">Creator Council</a>
+        <a href="kin-pages.html">Kin Pages</a>
+        <a href="member.html">Member Console</a>
+        <a href="profile.html">Member Profile — Sample</a>
+        <a href="character-profile.html">Character Profile — Sample</a>
+        <a href="community.html">Kin Pages — Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+    <div class="intro-axiom">Member Console // Your Profile // Your Roster // Your Tier</div>
+
+    <nav class="supreme-header">
+        <a href="index.html" aria-label="CASTAISTARS">
+            <img src="castaistars.png" class="supreme-logo" alt="CASTAISTARS">
+        </a>
+        <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <a href="backlot.html" class="hover:text-cyan-400">Registry</a>
+            <a href="studio-access.html" class="hover:text-cyan-400">Studio Portal</a>
+            <a href="creator-council.html" class="hover:text-cyan-400">Creator Council</a>
+            <a href="licensing.html" class="hover:text-cyan-400">Shield</a>
+            <a href="accounts.html" class="border border-gray-700 px-4 py-2 hover:border-cyan-400 hover:text-cyan-400 transition">My Account</a>
+        </div>
+    </nav>
+
+    <section class="dash-hero">
+        <img src="showbiz-creator-terminal.jpg" alt="The Member Console — your certified character roster, birth records, and tier" class="banner" loading="lazy">
+        <div class="veil"></div>
+        <div class="hero-inner">
+            <h4 class="text-[10px] font-black uppercase tracking-[1em] mb-5" style="color:#00e5ff;">Cast AI Stars // Member Home</h4>
+            <h1 class="text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-6">Member <span class="sparkle">Console.</span></h1>
+            <p class="text-sm md:text-base font-light leading-loose text-gray-300 max-w-3xl mx-auto mb-8" id="heroLine">
+                Parent of Record — <span class="text-white font-bold" id="heroName">…</span> &middot; Membership Tier — <span class="text-white font-bold" id="heroTier">…</span>
+            </p>
+            <span class="launch-chip" id="heroChip">Loading your account…</span>
+        </div>
+    </section>
+
+    <nav class="tab-bar">
+        <a href="#profile">My Profile</a>
+        <a href="#roster">My Roster</a>
+        <a href="#add">Add a Character</a>
+        <a href="pricing.html">Tiers &amp; Pricing</a>
+        <a href="#" id="signOutTab">Sign Out</a>
+    </nav>
+
+    <!-- Gate / status state -->
+    <section class="py-16 px-6" style="background:#000;" id="gateSection">
+        <div class="panel">
+            <h5>Account</h5>
+            <p id="gateText">Checking your session…</p>
+            <p style="margin-top:1.4rem;"><a href="accounts.html" class="btn-solid" id="gateBtn" style="display:none;">Go to Sign In</a></p>
+        </div>
+    </section>
+
+    <div id="console" style="display:none;">
+    <section class="py-16 px-6" style="background:#000;">
+        <div class="stat-grid">
+            <div class="stat-card"><div class="num" id="statCount">0</div><div class="lbl">Registered Characters</div><p class="sub">Every character on your roster, drafts included — each one carries its own reserved vSSN.</p></div>
+            <div class="stat-card"><div class="num" id="statLimit">—</div><div class="lbl">Tier Allowance</div><p class="sub" id="statLimitSub">Characters included at your tier.</p></div>
+            <div class="stat-card"><div class="num" id="statTier" style="font-size:1.9rem; padding-top:0.55rem;">—</div><div class="lbl">Membership Tier</div><p class="sub" id="statTierSub">Your tier is displayed on your member profile.</p></div>
+            <div class="stat-card"><div class="num" style="color:#00e5ff; font-size:1.9rem; padding-top:0.55rem;">Active</div><div class="lbl">Account Status</div><p class="sub" id="statAccountSub">Signed in and provisioned on the registry.</p></div>
+        </div>
+    </section>
+
+    <section id="profile" class="py-20 px-6" style="background:#050505; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>Parent of Record</h4>
+            <h2>My <span class="italic" style="color:#00e5ff;">Profile.</span></h2>
+            <p>This is the record your characters are registered under. Your membership tier is shown here — and on your public profile — exactly as the registry holds it.</p>
+        </div>
+        <div class="panel">
+            <div class="msg-error" id="profileError" role="alert"></div>
+            <div class="msg-ok" id="profileOk" role="status"></div>
+            <div class="kv"><span class="k">Parent of Record</span><span class="v" id="kvParent">—</span></div>
+            <div class="kv"><span class="k">Account Email</span><span class="v" id="kvEmail">—</span></div>
+            <div class="kv"><span class="k">Membership Tier</span><span class="v cy" id="kvTier">—</span></div>
+            <div class="kv"><span class="k">Tier Price</span><span class="v" id="kvTierPrice">—</span></div>
+            <div class="kv"><span class="k">Characters</span><span class="v" id="kvCount">—</span></div>
+            <form id="nameForm" style="margin-top:2rem;" novalidate>
+                <label class="member-label" for="displayName">Display Name — Parent of Record</label>
+                <input type="text" id="displayName" class="member-input" autocomplete="name">
+                <button type="submit" class="btn-solid" id="nameSaveBtn">Save Name</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="roster" class="py-20 px-6" style="background:#000; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>Your Stars</h4>
+            <h2>The <span class="italic" style="color:#00e5ff;">Roster.</span></h2>
+            <p>Your characters, in registration order. A new account starts blank — this fills as you register characters below.</p>
+        </div>
+        <div class="empty-state" id="rosterEmpty" style="max-width:900px; margin:0 auto; display:none;">
+            <p class="big">Your roster is blank.</p>
+            <p style="font-size:12.5px; font-weight:300; line-height:1.9; color:#9ca3af; max-width:560px; margin:0 auto 1.6rem;">Every member starts here — an empty roster and a clean registry page. Register your first character and it takes the next vSSN in sequence, under your name as Parent of Record.</p>
+            <a href="#add" class="btn-solid">Add Your First Character</a>
+        </div>
+        <div class="roster-grid" id="rosterGrid"></div>
+    </section>
+
+    <section id="add" class="py-20 px-6" style="background:#050505; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>New Registration</h4>
+            <h2>Add a <span class="italic" style="color:#00e5ff;">Character.</span></h2>
+            <p>Register a character under your account. The registration reserves the next vSSN in sequence and opens the character's birth record as a draft — certification completes with the agency.</p>
+        </div>
+        <div class="panel">
+            <div class="msg-error" id="addError" role="alert"></div>
+            <div class="msg-ok" id="addOk" role="status"></div>
+            <div class="msg-ok" id="limitBox" style="border-color:#ffd166; background:rgba(255,209,102,0.06); color:#ffe9b3;"></div>
+            <form id="addForm" novalidate>
+                <label class="member-label" for="charName">Character Name *</label>
+                <input type="text" id="charName" class="member-input" placeholder="CHARACTER NAME" required>
+
+                <label class="member-label" for="charOrigin">Origin / Species</label>
+                <input type="text" id="charOrigin" class="member-input" placeholder="E.G. CAFFENITE OF RUBICON — HUMAN — SYNTHETIC">
+
+                <label class="member-label" for="charSeries">Series / Project</label>
+                <input type="text" id="charSeries" class="member-input" placeholder="THE SERIES OR PROJECT THIS CHARACTER BELONGS TO">
+
+                <label class="member-label" for="charDesc">Character Description</label>
+                <textarea id="charDesc" class="member-input" placeholder="Who is this character? Their story, their look, their voice — the substance of the birth record."></textarea>
+
+                <label class="member-label" for="charPortrait">Portrait</label>
+                <input type="file" id="charPortrait" class="member-input" accept="image/*">
+                <img id="portraitPreview" class="portrait-preview" alt="Portrait preview">
+                <p style="font-size:11px; font-weight:300; line-height:1.8; color:#9ca3af; margin-bottom:1.6rem;">The portrait becomes the face of the character's record. It uploads to the registry's portrait storage under your account.</p>
+
+                <button type="submit" class="btn-solid" id="addBtn">Register Character</button>
+            </form>
+        </div>
+    </section>
+    </div>
+
+    <footer class="py-20 bg-black border-t border-white/5">
+        <div class="footer-link-grid">
+            <div class="footer-col">
+                <h5>The Backlot</h5>
+                <a href="backlot.html">Full Registry</a>
+                <a href="studio-access.html">Studio Portal</a>
+                <a href="studios.html">For Studios &amp; Producers</a>
+                <a href="casting.html">Casting Agencies</a>
+                <a href="voices.html">Voice Registry</a>
+                <a href="stories.html">Stories — Realm Slate</a>
+                <a href="inquiry.html">Talent Inquiry</a>
+                <a href="pricing.html">Licensing Rates</a>
+            </div>
+            <div class="footer-col">
+                <h5>Creator Lab</h5>
+                <a href="creator-council.html">Creator Council</a>
+                <a href="profile.html">Member Profile</a>
+                <a href="character-profile.html">Character Profile</a>
+                <a href="representation.html">Representation</a>
+                <a href="apply.html">Submit Talent</a>
+                <a href="onboard.html">Start Synthesis</a>
+                <a href="kin-pages.html">Kin Pages</a>
+                <a href="community.html">Kin Pages — Community</a>
+            </div>
+            <div class="footer-col">
+                <h5>Governance</h5>
+                <a href="ip-vault.html">The IP Vault</a>
+                <a href="verify.html">Verify a vSSN</a>
+                <a href="licensing.html">Licensing Protocol</a>
+                <a href="licensing-terms.html">License Terms</a>
+                <a href="compliance.html">vSSN Compliance</a>
+                <a href="disclosures.html">AI Disclosures</a>
+                <a href="trust-safety.html">Trust &amp; Safety</a>
+                <a href="success.html">Case Studies</a>
+            </div>
+            <div class="footer-col">
+                <h5>Agency</h5>
+                <a href="about.html">About the Agency</a>
+                <a href="accounts.html">Member Login</a>
+                <a href="contact.html">General Contact</a>
+                <a href="support.html">Agency Support</a>
+                <a href="pricing.html">Corporate Pricing</a>
+            </div>
+        </div>
+        <div class="text-center mt-20">
+            <img src="castaistars.png" class="footer-logo mx-auto h-[200px] opacity-50" alt="Logo" loading="lazy">
+            <h2 class="text-[12px] font-black uppercase tracking-[1em] text-gray-700 mt-10">A Division of Solomon Kin Records LLC</h2>
+        </div>
+    <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
+<p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
+    <script>
+    (function(){
+        var $ = function(id){ return document.getElementById(id); };
+        var gateText = $('gateText'), gateBtn = $('gateBtn'), gateSection = $('gateSection');
+        function show(el, msg){ if (msg) el.textContent = msg; el.style.display = 'block'; }
+        function hide(el){ el.style.display = 'none'; }
+        function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+        if (!window.CAS || !CAS.isConfigured()) {
+            gateText.textContent = (window.CAS && CAS.configProblem()) || 'The sign-in library could not be loaded. Check your connection and reload this page.';
+            return;
+        }
+
+        var ctx = null;
+
+        function money(cents){ return cents == null ? null : '$' + (cents / 100).toFixed(0); }
+
+        function render() {
+            var t = ctx.tierInfo, count = ctx.characters.length;
+            $('heroName').textContent = ctx.parent.display_name || ctx.profile.display_name || ctx.user.email;
+            $('heroTier').textContent = t.label;
+            $('heroChip').textContent = 'Signed In // ' + ctx.user.email;
+            $('statCount').textContent = count;
+            $('statLimit').textContent = ctx.limit === null ? '∞' : ctx.limit;
+            $('statLimitSub').textContent = ctx.limit === null
+                ? 'Empire carries unlimited characters — no cap, no per-character fees.'
+                : count + ' of ' + ctx.limit + ' included characters used' + (ctx.parent.allowance_addons ? ' (incl. ' + ctx.parent.allowance_addons + ' purchased add-on slot' + (ctx.parent.allowance_addons > 1 ? 's' : '') + ')' : '') + '.';
+            $('statTier').textContent = t.label;
+            $('statTierSub').textContent = (t.priceMonthly ? '$' + t.priceMonthly + '/mo' : 'Free') + ' · displayed on your member profile, per registry rule.';
+            $('statAccountSub').textContent = 'Signed in as ' + ctx.user.email + '.';
+            $('kvParent').textContent = ctx.parent.display_name || '—';
+            $('kvEmail').textContent = ctx.user.email;
+            $('kvTier').textContent = t.label + ' (' + ctx.tier + ')';
+            $('kvTierPrice').textContent = t.priceMonthly ? '$' + t.priceMonthly + ' / month' : 'Free';
+            $('kvCount').textContent = ctx.limit === null ? count + ' — unlimited allowance' : count + ' of ' + ctx.limit;
+            $('displayName').value = ctx.parent.display_name || '';
+
+            var grid = $('rosterGrid'); grid.innerHTML = '';
+            if (!count) { show($('rosterEmpty')); } else {
+                hide($('rosterEmpty'));
+                ctx.characters.forEach(function(c){
+                    var card = document.createElement('article');
+                    card.className = 'star-card';
+                    var role = c.series_project || c.origin_species || 'Registered Character';
+                    var profileLink = c.public_profile
+                        ? '<a class="lnk-solid" href="character-' + esc(c.slug) + '.html">Public Profile</a>'
+                        : '<a class="lnk-line" href="#add" title="Publishes when certification completes">Draft Record</a>';
+                    card.innerHTML =
+                        '<img class="portrait" src="' + esc(CAS.portraitUrl(c)) + '" alt="' + esc(c.name) + '" loading="lazy" onerror="this.src=\'castaistars.png\'">' +
+                        '<div class="body"><h3>' + esc(c.name) + '</h3>' +
+                        '<p class="role">' + esc(role) + '</p>' +
+                        (c.vssn ? '<span class="vssn-chip">' + esc(c.vssn) + '</span>' : '<span class="vssn-chip">vSSN PENDING</span>') +
+                        '<div class="status-rows">' +
+                        '<p>Status — <span>' + esc(c.status) + '</span></p>' +
+                        (c.origin_species ? '<p>Origin — <span>' + esc(c.origin_species) + '</span></p>' : '') +
+                        '<p>Tier — <span>' + esc((CAS.tierInfo(c.tier) || {}).label || c.tier) + '</span></p>' +
+                        '</div><div class="links">' + profileLink + '</div></div>';
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        function load() {
+            CAS.getMemberContext().then(function(c){
+                if (!c) {
+                    gateText.textContent = 'You are not signed in. The member console opens for account holders only.';
+                    gateBtn.style.display = 'inline-block';
+                    return;
+                }
+                ctx = c;
+                gateSection.style.display = 'none';
+                $('console').style.display = 'block';
+                render();
+            }).catch(function(err){
+                gateText.textContent = CAS.friendlyError(err);
+                gateBtn.style.display = 'inline-block';
+            });
+        }
+        load();
+
+        $('signOutTab').addEventListener('click', function(e){
+            e.preventDefault();
+            CAS.signOut().then(function(){ window.location.href = 'accounts.html'; });
+        });
+
+        $('nameForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            hide($('profileError')); hide($('profileOk'));
+            var name = $('displayName').value.trim();
+            if (!name) { show($('profileError'), 'Enter a display name.'); return; }
+            var btn = $('nameSaveBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+            CAS.updateDisplayName(ctx, name).then(function(){
+                btn.disabled = false; btn.textContent = 'Save Name';
+                render();
+                show($('profileOk'), 'Name saved. Your Parent of Record record now reads ' + name + '.');
+            }).catch(function(err){
+                btn.disabled = false; btn.textContent = 'Save Name';
+                show($('profileError'), CAS.friendlyError(err));
+            });
+        });
+
+        $('charPortrait').addEventListener('change', function(){
+            var f = this.files && this.files[0], img = $('portraitPreview');
+            if (f) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
+            else { img.style.display = 'none'; img.removeAttribute('src'); }
+        });
+
+        function limitMessage() {
+            var t = ctx.tierInfo, cfg = CAS.config, nextKey = cfg.NEXT_TIER[ctx.tier];
+            var next = nextKey ? cfg.TIERS[nextKey] : null;
+            var parts = [];
+            parts.push('Your ' + t.label + ' roster is full: ' + ctx.characters.length + ' of ' + ctx.limit + ' included characters registered.');
+            if (t.extraCents) parts.push('At ' + t.label + ' you can add this character for a one-time ' + money(t.extraCents) + ' per-character registration — checkout for add-ons opens from the pricing page.');
+            if (next) parts.push('Or step up to ' + next.label + ' ($' + next.priceMonthly + '/mo' + (next.limit === null ? ', unlimited characters' : ', ' + next.limit + ' characters included') + ').');
+            if (ctx.tier === 'free' && next) parts.push('Incubator sells no add-ons — the step up to ' + next.label + ' is the path.');
+            parts.push('Your registration is held, never dropped: it completes the moment the add-on or upgrade lands. See pricing.html for both paths.');
+            return parts.join(' ');
+        }
+
+        $('addForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            hide($('addError')); hide($('addOk')); hide($('limitBox'));
+            var name = $('charName').value.trim();
+            if (!name) { show($('addError'), 'Enter the character name — it is the name on the birth record.'); $('charName').focus(); return; }
+            if (ctx.limit !== null && ctx.characters.length >= ctx.limit) { show($('limitBox'), limitMessage()); return; }
+            var btn = $('addBtn'); btn.disabled = true; btn.textContent = 'Registering…';
+            CAS.addCharacter(ctx, {
+                name: name,
+                originSpecies: $('charOrigin').value.trim(),
+                seriesProject: $('charSeries').value.trim(),
+                description: $('charDesc').value.trim(),
+                portraitFile: ($('charPortrait').files && $('charPortrait').files[0]) || null
+            }).then(function(res){
+                btn.disabled = false; btn.textContent = 'Register Character';
+                if (!res.ok && res.reason === 'limit') { show($('limitBox'), limitMessage()); return; }
+                var msg = name + ' is registered under your account — vSSN ' + res.character.vssn + ' reserved, birth record opened as a draft.';
+                if ($('charPortrait').files && $('charPortrait').files[0] && !res.portraitUploaded) {
+                    msg += ' Note: the portrait upload did not complete (' + CAS.friendlyError(res.portraitError) + ') — the registration stands; the portrait can be added from the registry desk.';
+                }
+                show($('addOk'), msg);
+                $('addForm').reset();
+                $('portraitPreview').style.display = 'none';
+                return CAS.getMemberContext().then(function(c){ if (c) { ctx = c; render(); } });
+            }).catch(function(err){
+                btn.disabled = false; btn.textContent = 'Register Character';
+                show($('addError'), CAS.friendlyError(err));
+            });
+        });
+    })();
+    </script>
+
+</body>
+</html>

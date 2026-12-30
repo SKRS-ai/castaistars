@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ACCESS PROTOCOL | CASTAISTARS</title>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="description" content="Member access for CASTAISTARS creators — request access by application, or verify with your issued vSSN access key.">
+    <meta name="description" content="Member access for CASTAISTARS creators — sign in to your real account, or register: every account starts blank on the free Incubator tier and you load your own characters.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
     <meta property="og:title" content="ACCESS PROTOCOL | CASTAISTARS">
-    <meta property="og:description" content="Member access for CASTAISTARS creators — request access by application, or verify with your issued vSSN access key.">
+    <meta property="og:description" content="Member access for CASTAISTARS creators — sign in to your real account, or register: every account starts blank on the free Incubator tier and you load your own characters.">
     <meta property="og:url" content="https://castaistars.com/accounts.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ACCESS PROTOCOL | CASTAISTARS">
-    <meta name="twitter:description" content="Member access for CASTAISTARS creators — request access by application, or verify with your issued vSSN access key.">
+    <meta name="twitter:description" content="Member access for CASTAISTARS creators — sign in to your real account, or register: every account starts blank on the free Incubator tier and you load your own characters.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
@@ -34,19 +34,19 @@
 
         /* SPLIT VIEW: CINEMATIC LEFT / LINEN RIGHT */
         .auth-wrapper { display: flex; height: calc(100vh - 55px); }
-        
-        .auth-visual { 
-            flex: 1.2; 
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('castaistars.png'); 
-            background-size: cover; 
-            background-position: center; 
-            border-right: 1px solid #1a1a1a; 
-            display: none; 
+
+        .auth-visual {
+            flex: 1.2;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('castaistars.png');
+            background-size: cover;
+            background-position: center;
+            border-right: 1px solid #1a1a1a;
+            display: none;
             align-items: center; justify-content: center;
             position: relative;
         }
 
-        .auth-portal { 
+        .auth-portal {
             flex: 1; background-color: #F5F5DC; color: #000; padding: 4rem 2rem;
             display: flex; flex-direction: column; justify-content: center;
             min-width: 0; width: 100%;
@@ -54,9 +54,9 @@
 
         /* FORM ELEMENTS */
         .protocol-label { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #888; margin-bottom: 0.5rem; display: block; }
-        
+
         .auth-input {
-            width: 100%; background: #fff; border: 2px solid #000; 
+            width: 100%; background: #fff; border: 2px solid #000;
             padding: 1.2rem; font-weight: 700; text-transform: uppercase; font-size: 12px;
             margin-bottom: 1.5rem; outline: none; transition: 0.3s ease;
         }
@@ -66,27 +66,35 @@
         .btn-primary {
             width: 100%; background: #000; color: #fff; padding: 1.5rem;
             font-weight: 900; text-transform: uppercase; letter-spacing: 3px;
-            font-size: 11px; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-size: 11px; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             border: 2px solid #000; cursor: pointer;
         }
         .btn-primary:hover { background: #00e5ff; color: #000; border-color: #00e5ff; transform: translateY(-2px); }
+        .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+        .btn-secondary {
+            width: 100%; background: transparent; color: #000; padding: 1.5rem;
+            font-weight: 900; text-transform: uppercase; letter-spacing: 3px;
+            font-size: 11px; transition: 0.3s; border: 2px solid #000; cursor: pointer; margin-top: 1rem;
+        }
+        .btn-secondary:hover { background: #000; color: #fff; }
 
         .social-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 2rem; }
         @media (max-width: 640px) { .social-grid { grid-template-columns: 1fr; } }
         .social-note { display: none; border: 2px solid #000; background: #fff; padding: 1rem 1.2rem; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 2rem; }
         .reg-error { display: none; border: 2px solid #b00020; background: #fff; color: #b00020; padding: 1rem 1.2rem; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 1.5rem; }
+        .reg-ok { display: none; border: 2px solid #0a7a42; background: #fff; color: #0a7a42; padding: 1rem 1.2rem; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.9; margin-bottom: 1.5rem; }
         select.auth-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
-        
+
         .btn-social {
             background: #fff; border: 2px solid #000; padding: 1rem;
             font-weight: 900; text-transform: uppercase; font-size: 10px;
-            display: flex; align-items: center; justify-content: center; gap: 10px; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
             transition: 0.3s; cursor: pointer;
         }
         .btn-social:hover { background: #f0f0f0; border-color: #555; }
 
         .divider { border-bottom: 1px solid #dcdcdc; margin: 2.5rem 0; position: relative; }
-        .divider span { 
+        .divider span {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: #F5F5DC; padding: 0 20px; font-size: 10px; font-weight: 900; color: #999;
         }
@@ -183,7 +191,7 @@
       "@id": "https://castaistars.com/accounts.html#webpage",
       "url": "https://castaistars.com/accounts.html",
       "name": "ACCESS PROTOCOL | CASTAISTARS",
-      "description": "Member access for CASTAISTARS creators — request access by application, or verify with your issued vSSN access key.",
+      "description": "Member access for CASTAISTARS creators — sign in to your real account, or register: every account starts blank on the free Incubator tier and you load your own characters.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://castaistars.com/#website"
@@ -202,6 +210,7 @@
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
     <nav class="skr-mnav" id="skrMnav">
         <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
         <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
@@ -214,6 +223,7 @@
         <a href="apply.html">Submit Talent</a>
         <a href="creator-council.html">Creator Council</a>
         <a href="kin-pages.html">Kin Pages</a>
+        <a href="member.html">Member Console</a>
         <a href="profile.html">Member Profile — Sample</a>
         <a href="character-profile.html">Character Profile — Sample</a>
         <a href="community.html">Kin Pages — Community</a>
@@ -250,47 +260,58 @@
                     <h2 class="text-6xl font-black uppercase tracking-tighter leading-[0.85]">Authorize.</h2>
                 </header>
 
-                <div class="social-grid">
-                    <button type="button" class="btn-social" data-provider="Google">
-                        <img src="https://www.google.com/favicon.ico" class="w-4 h-4" alt="Google" loading="lazy"> Google
-                    </button>
-                    <button type="button" class="btn-social" data-provider="Apple">
-                        <img src="https://www.apple.com/favicon.ico" class="w-4 h-4" alt="Apple" loading="lazy"> Apple
-                    </button>
-                    <button type="button" class="btn-social" data-provider="X">
-                        <img src="https://x.com/favicon.ico" class="w-4 h-4" alt="X" loading="lazy"> X
-                    </button>
+                <div class="reg-error" id="configError" role="alert"></div>
+
+                <!-- Signed-in state (shown when a session exists) -->
+                <div id="signedInPanel" style="display:none;">
+                    <div class="reg-ok" id="signedInNote" role="status" style="display:block;"></div>
+                    <a href="member.html" class="btn-primary" style="display:block; text-align:center; text-decoration:none;">Open Member Console</a>
+                    <button type="button" class="btn-secondary" id="signOutBtn">Sign Out</button>
                 </div>
-                <div class="social-note" id="socialNote" role="status"></div>
 
-                <div class="divider"><span>OR DIRECT ACCESS</span></div>
-
-                <form action="https://formsubmit.co/infobus@solomonkinllc.com" method="POST">
-                    <input type="hidden" name="_subject" value="CASTAISTARS — Access Request (Accounts)">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_captcha" value="true">
-                    <input type="hidden" name="_next" value="https://castaistars.com/success.html">
-                    <input type="text" name="_honey" style="display:none">
-                    <div class="mb-2">
-                        <label class="protocol-label">V-SSN / Email Address</label>
-                        <input type="email" class="auth-input" placeholder="ID@CASTAISTARS.COM" name="email" required>
+                <!-- Sign-in (hidden while signed in) -->
+                <div id="signInBlock">
+                    <div class="social-grid">
+                        <button type="button" class="btn-social" data-provider="google">
+                            <img src="https://www.google.com/favicon.ico" class="w-4 h-4" alt="Google" loading="lazy"> Google
+                        </button>
+                        <button type="button" class="btn-social" data-provider="apple">
+                            <img src="https://www.apple.com/favicon.ico" class="w-4 h-4" alt="Apple" loading="lazy"> Apple
+                        </button>
+                        <button type="button" class="btn-social" data-provider="twitter">
+                            <img src="https://x.com/favicon.ico" class="w-4 h-4" alt="X" loading="lazy"> X
+                        </button>
                     </div>
+                    <div class="social-note" id="socialNote" role="status"></div>
 
-                    <div class="mb-6">
-                        <label class="protocol-label">Issued Access Key (Members)</label>
-                        <input type="password" class="auth-input" placeholder="••••••••••••" name="access_key">
-                    </div>
+                    <div class="divider"><span>OR DIRECT ACCESS</span></div>
 
-                    <button type="submit" class="btn-primary">Request Access / Verify Key</button>
-                </form>
+                    <div class="reg-error" id="signInError" role="alert"></div>
+                    <div class="reg-ok" id="signInOk" role="status"></div>
 
-                <p class="mt-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Access is by application — new creators start with <a href="invitation.html" class="underline text-black">Request Invitation</a>. Members: submit your email and issued key — the agency verifies your session and responds by email.</p>
+                    <form id="signInForm" novalidate>
+                        <div class="mb-2">
+                            <label class="protocol-label" for="siEmail">Email Address</label>
+                            <input type="email" id="siEmail" class="auth-input" placeholder="YOU@STUDIO.COM" autocomplete="email" required>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="protocol-label" for="siPassword">Password</label>
+                            <input type="password" id="siPassword" class="auth-input" placeholder="••••••••••••" autocomplete="current-password" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="signInBtn">Sign In</button>
+                    </form>
+
+                    <p class="mt-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Members sign in with the email and password of their account. Forgot your password? Enter your email above, then use the <button type="button" id="resetBtn" class="underline text-black" style="font: inherit; background: none; border: none; cursor: pointer; padding: 0;">Recovery Protocol</button> — a reset link goes to your inbox.</p>
+                </div>
+
                 <footer class="mt-16 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
                     <div>
                         <p class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-400 mb-2">New Creator?</p>
                         <a href="#register" class="text-[12px] font-black uppercase border-b-2 border-black hover:text-cyan-500 hover:border-cyan-500 transition-all duration-300">Initialize Account</a>
                     </div>
-                    <a href="support.html" class="text-[10px] font-black uppercase text-gray-400 hover:text-black tracking-widest transition">Recovery Protocol</a>
+                    <a href="support.html" class="text-[10px] font-black uppercase text-gray-400 hover:text-black tracking-widest transition">Agency Support</a>
                 <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 <p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
 </footer>
@@ -302,30 +323,24 @@
                     <h2 class="text-5xl font-black uppercase tracking-tighter leading-[0.85]">Register.</h2>
                 </header>
 
-                <form id="regForm" action="https://formsubmit.co/infobus@solomonkinllc.com" method="POST" novalidate>
-                    <input type="hidden" name="_subject" value="CASTAISTARS — Account Registration (My Account)">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_captcha" value="true">
-                    <input type="hidden" name="_next" value="https://castaistars.com/success.html">
-                    <input type="text" name="_honey" style="display:none">
-
+                <form id="regForm" novalidate>
                     <div class="mb-2">
                         <label class="protocol-label" for="regName">Full Name — Parent of Record</label>
-                        <input type="text" id="regName" class="auth-input" placeholder="YOUR FULL NAME" name="creator_name" required>
+                        <input type="text" id="regName" class="auth-input" placeholder="YOUR FULL NAME" autocomplete="name" required>
                     </div>
 
                     <div class="mb-2">
                         <label class="protocol-label" for="regEmail">Email Address</label>
-                        <input type="email" id="regEmail" class="auth-input" placeholder="YOU@STUDIO.COM" name="email" required>
+                        <input type="email" id="regEmail" class="auth-input" placeholder="YOU@STUDIO.COM" autocomplete="email" required>
                     </div>
 
                     <div class="mb-2">
-                        <label class="protocol-label" for="regTier">Membership Tier</label>
-                        <select id="regTier" class="auth-input" name="membership_tier" required>
-                            <option value="Incubator — Free">Incubator — Free · 1 Character Included</option>
-                            <option value="Genesis — $49/mo">Genesis — $49/mo · 5 Characters Included</option>
-                            <option value="Titan — $149/mo">Titan — $149/mo · 20 Characters Included</option>
-                            <option value="Empire — $499/mo">Empire — $499/mo · Unlimited Characters</option>
+                        <label class="protocol-label" for="regTier">Membership Tier — Your Intent</label>
+                        <select id="regTier" class="auth-input" required>
+                            <option value="free">Incubator — Free · 1 Character Included</option>
+                            <option value="cas_genesis">Genesis — $49/mo · 5 Characters Included</option>
+                            <option value="cas_titan">Titan — $149/mo · 20 Characters Included</option>
+                            <option value="cas_empire">Empire — $499/mo · Unlimited Characters</option>
                         </select>
                     </div>
 
@@ -340,48 +355,125 @@
                     </div>
 
                     <div class="reg-error" id="regError" role="alert"></div>
+                    <div class="reg-ok" id="regOk" role="status"></div>
 
-                    <p class="mb-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Read before you register: submitting this form registers your application with the agency today — it does not create an active account. Your confirmation email and your account activation complete when the member platform launches, and no account is active until that confirmation arrives. Paid tiers: no payment is taken today — checkout opens at the payment launch, and your tier selection records your intent. Your password is checked here in your browser and is never sent to us or stored by this page; you set it for real at activation.</p>
+                    <p class="mb-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Read before you register: this creates your real account. Every account starts blank on Incubator (free) — your profile opens empty and you add your own characters from your member console. Choosing a paid tier records your intent; the tier itself activates at checkout, and no payment is taken on this page. Your password is set with the platform's secure sign-in service and is never emailed to us or stored on this page.</p>
 
-                    <button type="submit" class="btn-primary">Submit Registration</button>
+                    <button type="submit" class="btn-primary" id="regBtn">Create My Account</button>
                 </form>
             </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
     <script>
     (function(){
-        var note = document.getElementById('socialNote');
+        var $ = function(id){ return document.getElementById(id); };
+        var configError = $('configError'), signInBlock = $('signInBlock'),
+            signedInPanel = $('signedInPanel'), signedInNote = $('signedInNote'),
+            signInError = $('signInError'), signInOk = $('signInOk'),
+            regError = $('regError'), regOk = $('regOk'),
+            socialNote = $('socialNote');
+
+        function show(el, msg){ if (msg) el.textContent = msg; el.style.display = 'block'; }
+        function hide(el){ el.style.display = 'none'; }
+        function busy(btn, on, label){
+            if (!btn) return;
+            if (on) { btn.dataset.label = btn.textContent; btn.disabled = true; btn.textContent = label || 'Working…'; }
+            else { btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+        }
+
+        if (!window.CAS || !CAS.isConfigured()) {
+            show(configError, (window.CAS && CAS.configProblem()) || 'The sign-in library could not be loaded. Check your connection and reload this page.');
+            ['signInBtn','regBtn'].forEach(function(id){ var b = $(id); if (b) b.disabled = true; });
+            return;
+        }
+
+        /* Reflect an existing session (persistence across visits). */
+        function reflect(session) {
+            if (session && session.user) {
+                hide(signInBlock); hide(regError); hide(regOk);
+                signedInNote.textContent = 'Signed in as ' + session.user.email + '. Your member console holds your profile, your tier, and your character roster.';
+                signedInPanel.style.display = 'block';
+            } else {
+                signedInPanel.style.display = 'none';
+                signInBlock.style.display = 'block';
+            }
+        }
+        CAS.getSession().then(reflect);
+        CAS.onAuthChange(reflect);
+
+        $('signOutBtn').addEventListener('click', function(){
+            CAS.signOut().then(function(){ reflect(null); show(signInOk, 'You have signed out.'); });
+        });
+
+        /* Social sign-in (OAuth) — surfaces the platform's own answer. */
         document.querySelectorAll('.btn-social').forEach(function(btn){
             btn.addEventListener('click', function(){
-                var provider = btn.getAttribute('data-provider');
-                note.textContent = provider + ' sign-in activates with the member platform launch. Register with your email below — your confirmation email and account activation complete at launch.';
-                note.style.display = 'block';
+                hide(socialNote);
+                CAS.signInWithProvider(btn.getAttribute('data-provider')).then(function(res){
+                    if (res.error) show(socialNote, CAS.friendlyError(res.error));
+                });
             });
         });
-        var form = document.getElementById('regForm');
-        var pw = document.getElementById('regPassword');
-        var pw2 = document.getElementById('regPasswordConfirm');
-        var err = document.getElementById('regError');
-        function showError(msg){ err.textContent = msg; err.style.display = 'block'; }
-        form.addEventListener('submit', function(e){
-            err.style.display = 'none';
-            if (pw.value.length < 8) {
-                e.preventDefault();
-                showError('Password must be at least 8 characters. Re-enter it, then confirm it below.');
-                pw.focus();
-                return;
-            }
-            if (pw.value !== pw2.value) {
-                e.preventDefault();
-                showError('Passwords do not match. The Confirm Password field must repeat the Password field exactly before this registration can be submitted.');
-                pw2.focus();
-                return;
-            }
+
+        /* Email + password sign-in. */
+        $('signInForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            hide(signInError); hide(signInOk);
+            var email = $('siEmail').value.trim(), pw = $('siPassword').value;
+            if (!email || !pw) { show(signInError, 'Enter your email and your password.'); return; }
+            var btn = $('signInBtn'); busy(btn, true, 'Authorizing…');
+            CAS.signIn(email, pw).then(function(res){
+                busy(btn, false);
+                if (res.error) { show(signInError, CAS.friendlyError(res.error)); return; }
+                window.location.href = 'member.html';
+            });
+        });
+
+        /* Password recovery. */
+        $('resetBtn').addEventListener('click', function(){
+            hide(signInError); hide(signInOk);
+            var email = $('siEmail').value.trim();
+            if (!email) { show(signInError, 'Enter your account email above first — the reset link goes to that inbox.'); $('siEmail').focus(); return; }
+            CAS.resetPassword(email).then(function(res){
+                if (res.error) { show(signInError, CAS.friendlyError(res.error)); return; }
+                show(signInOk, 'Recovery email sent to ' + email + '. Follow its link to set a new password.');
+            });
+        });
+
+        /* Registration — creates the real account (Supabase Auth).
+           The unified customer record is provisioned by the platform
+           trigger; profile + Parent of Record rows are provisioned on
+           first sign-in by the member console. Accounts start blank
+           on Incubator; a paid tier chosen here is intent only. */
+        $('regForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            hide(regError); hide(regOk);
+            var name = $('regName').value.trim(),
+                email = $('regEmail').value.trim(),
+                tier = $('regTier').value,
+                pw = $('regPassword').value, pw2 = $('regPasswordConfirm').value;
+            if (!name) { show(regError, 'Enter your full name — it becomes your Parent of Record name.'); $('regName').focus(); return; }
+            if (!email) { show(regError, 'Enter your email address.'); $('regEmail').focus(); return; }
+            if (pw.length < 8) { show(regError, 'Password must be at least 8 characters. Re-enter it, then confirm it below.'); $('regPassword').focus(); return; }
+            if (pw !== pw2) { show(regError, 'Passwords do not match. The Confirm Password field must repeat the Password field exactly.'); $('regPasswordConfirm').focus(); return; }
+            var btn = $('regBtn'); busy(btn, true, 'Creating Account…');
+            CAS.signUp(name, email, pw, tier).then(function(res){
+                busy(btn, false);
+                if (res.error) { show(regError, CAS.friendlyError(res.error)); return; }
+                if (res.data && res.data.session) {
+                    window.location.href = 'member.html';
+                } else {
+                    show(regOk, 'Account created for ' + email + '. Confirm it from the email in your inbox, then sign in above — your console opens on a blank Incubator profile, ready for your first character.');
+                    $('regForm').reset();
+                }
+            });
         });
     })();
     </script>
 
 </body>
 </html>
-
