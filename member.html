@@ -163,6 +163,9 @@
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
+        <a href="backlot.html">Stars — The Backlot</a>
+        <a href="works.html">Works — The Theater</a>
+        <a href="parents.html">Parents of Record</a>
         <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
         <a href="studios.html">For Studios &amp; Producers</a>
@@ -199,6 +202,9 @@
         </a>
         <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
             <a href="backlot.html" class="hover:text-cyan-400">Registry</a>
+            <a href="backlot.html" class="hover:text-cyan-400">Stars</a>
+            <a href="works.html" class="hover:text-cyan-400">Works</a>
+            <a href="parents.html" class="hover:text-cyan-400">Parents</a>
             <a href="studio-access.html" class="hover:text-cyan-400">Studio Portal</a>
             <a href="creator-council.html" class="hover:text-cyan-400">Creator Council</a>
             <a href="licensing.html" class="hover:text-cyan-400">Shield</a>
@@ -219,15 +225,24 @@
         </div>
     </section>
 
-    <nav class="tab-bar">
+    <nav class="tab-bar" id="creatorTabs">
         <a href="#profile">My Profile</a>
         <a href="#roster">My Roster</a>
         <a href="#add">Add a Character</a>
         <a href="#works">My Works</a>
         <a href="#addwork">Add a Work</a>
+        <a href="#moderation">Comments</a>
         <a href="promote.html">Cast Promote</a>
         <a href="pricing.html">Tiers &amp; Pricing</a>
         <a href="#" id="signOutTab">Sign Out</a>
+    </nav>
+
+    <nav class="tab-bar" id="audienceTabs" style="display:none;">
+        <a href="#watchlist">My Follows &amp; Watchlist</a>
+        <a href="#mycomments">My Comments</a>
+        <a href="#myhype">My Hype</a>
+        <a href="backlot.html">The Backlot</a>
+        <a href="#" id="signOutTabAud">Sign Out</a>
     </nav>
 
     <!-- Gate / status state -->
@@ -260,6 +275,7 @@
             <div class="msg-error" id="profileError" role="alert"></div>
             <div class="msg-ok" id="profileOk" role="status"></div>
             <div class="kv"><span class="k">Parent of Record</span><span class="v" id="kvParent">—</span></div>
+            <div class="kv"><span class="k">Account Type</span><span class="v" id="kvKind">Creator / Studio</span></div>
             <div class="kv"><span class="k">Account Email</span><span class="v" id="kvEmail">—</span></div>
             <div class="kv"><span class="k">Membership Tier</span><span class="v cy" id="kvTier">—</span></div>
             <div class="kv"><span class="k">Tier Price</span><span class="v" id="kvTierPrice">—</span></div>
@@ -379,6 +395,83 @@
             </form>
         </div>
     </section>
+
+    <section id="moderation" class="py-20 px-6" style="background:#000; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>The Audience Floor</h4>
+            <h2>Comments &amp; <span class="italic" style="color:#00e5ff;">Moderation.</span></h2>
+            <p>What the audience is saying on your characters and works — newest first. A flagged comment leaves public view at once and waits here for your ruling: restore it, or remove it for good. Removal and restoration are recorded against the comment; the floor sees only what stands.</p>
+        </div>
+        <div class="panel">
+            <div class="msg-error" id="modError" role="alert"></div>
+            <div class="msg-ok" id="modOk" role="status"></div>
+            <div class="empty-state" id="modEmpty" style="display:none;">
+                <p class="big">The floor is quiet.</p>
+                <p style="font-size:12.5px; font-weight:300; line-height:1.9; color:#9ca3af; max-width:560px; margin:0 auto;">No comments on your characters or works yet. When the audience speaks on one of your profiles, it lands here — and anything flagged comes to you first.</p>
+            </div>
+            <div id="modFeed"></div>
+        </div>
+    </section>
+    </div>
+
+    <!-- Audience console (migration 0014): shown instead of the creator
+         console when the signed-in account's kind is 'audience'. The
+         audience seat is free forever — no parent row, no roster, no
+         tier: follows, comments, and hype are the whole console. -->
+    <div id="audienceConsole" style="display:none;">
+    <section class="py-16 px-6" style="background:#000;">
+        <div class="stat-grid">
+            <div class="stat-card"><div class="num" id="audStatFollows">0</div><div class="lbl">Following</div><p class="sub">Characters, works, and studios on your watchlist — your front row, kept for you.</p></div>
+            <div class="stat-card"><div class="num" id="audStatHype">—</div><div class="lbl">Hype This Week</div><p class="sub" id="audStatHypeSub">Your weekly hype, counted by the registry.</p></div>
+            <div class="stat-card"><div class="num" id="audStatComments">0</div><div class="lbl">My Comments</div><p class="sub">Comments standing under your name across the registry's profiles.</p></div>
+            <div class="stat-card"><div class="num" style="color:#00e5ff; font-size:1.9rem; padding-top:0.55rem;">Free</div><div class="lbl">Audience — Forever</div><p class="sub">The audience seat never carries a tier, a fee, or a roster. It carries a voice.</p></div>
+        </div>
+    </section>
+
+    <section id="watchlist" class="py-20 px-6" style="background:#050505; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>Front Row</h4>
+            <h2>My Follows &amp; <span class="italic" style="color:#00e5ff;">Watchlist.</span></h2>
+            <p>Everyone and everything you follow, newest first. Follow from any character or work profile — the Backlot is where the premieres gather.</p>
+        </div>
+        <div class="empty-state" id="watchEmpty" style="max-width:900px; margin:0 auto; display:none;">
+            <p class="big">Your watchlist is empty.</p>
+            <p style="font-size:12.5px; font-weight:300; line-height:1.9; color:#9ca3af; max-width:560px; margin:0 auto 1.6rem;">Find a character or a work you love and press Follow on its profile — it takes its seat here, and its premieres find you first.</p>
+            <a href="backlot.html" class="btn-solid">Browse The Backlot</a>
+        </div>
+        <div class="roster-grid" id="watchGrid"></div>
+    </section>
+
+    <section id="mycomments" class="py-20 px-6" style="background:#000; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>Your Voice</h4>
+            <h2>My <span class="italic" style="color:#00e5ff;">Comments.</span></h2>
+            <p>Every comment under your name, newest first — where it stands, and how the registry holds it.</p>
+        </div>
+        <div class="panel">
+            <div class="msg-error" id="audError" role="alert"></div>
+            <div class="msg-ok" id="audOk" role="status"></div>
+            <div class="empty-state" id="myCommentsEmpty" style="display:none;">
+                <p class="big">Nothing from the floor yet.</p>
+                <p style="font-size:12.5px; font-weight:300; line-height:1.9; color:#9ca3af; max-width:560px; margin:0 auto;">You have not commented yet. The floor at the foot of every character and work profile is open — say the first word.</p>
+            </div>
+            <div id="myCommentsFeed"></div>
+        </div>
+    </section>
+
+    <section id="myhype" class="py-20 px-6" style="background:#050505; border-top:1px solid #161616;">
+        <div class="sec-head">
+            <h4>Free Support, Counted</h4>
+            <h2>My <span class="italic" style="color:#00e5ff;">Hype.</span></h2>
+            <p>Hype costs nothing and moves the charts: ten hypes a week, one per character or work, refreshed every Monday. Spend them where the work deserves it.</p>
+        </div>
+        <div class="panel">
+            <div class="kv"><span class="k">Hypes Used This Week</span><span class="v" id="kvHypeUsed">—</span></div>
+            <div class="kv"><span class="k">Hypes Remaining</span><span class="v cy" id="kvHypeLeft">—</span></div>
+            <div class="kv"><span class="k">Weekly Allowance</span><span class="v" id="kvHypeCap">—</span></div>
+            <div class="kv"><span class="k">Refreshes</span><span class="v">Every Monday</span></div>
+        </div>
+    </section>
     </div>
 
     <footer class="py-20 bg-black border-t border-white/5">
@@ -467,6 +560,7 @@
             $('statTierSub').textContent = (t.priceMonthly ? '$' + t.priceMonthly + '/mo' : 'Free') + ' · displayed on your member profile, per registry rule.';
             $('statAccountSub').textContent = 'Signed in as ' + ctx.user.email + '.';
             $('kvParent').textContent = ctx.parent.display_name || '—';
+            $('kvKind').textContent = 'Creator / Studio';
             $('kvEmail').textContent = ctx.user.email;
             $('kvTier').textContent = t.label + ' (' + ctx.tier + ')';
             $('kvTierPrice').textContent = t.priceMonthly ? '$' + t.priceMonthly + ' / month' : 'Free';
@@ -479,6 +573,7 @@
             $('kvWorks').textContent = ctx.workLimit === null ? wcount + ' — unlimited allowance' : wcount + ' of ' + ctx.workLimit;
             $('displayName').value = ctx.parent.display_name || '';
             renderWorks();
+            loadModeration();
 
             var grid = $('rosterGrid'); grid.innerHTML = '';
             if (!count) { show($('rosterEmpty')); } else {
@@ -551,8 +646,17 @@
                 }
                 ctx = c;
                 gateSection.style.display = 'none';
-                $('console').style.display = 'block';
-                render();
+                if (ctx.accountKind === 'audience') {
+                    /* The audience seat (migration 0014): its own
+                       console, its own tabs — no roster, no tier. */
+                    $('creatorTabs').style.display = 'none';
+                    $('audienceTabs').style.display = 'flex';
+                    $('audienceConsole').style.display = 'block';
+                    renderAudience();
+                } else {
+                    $('console').style.display = 'block';
+                    render();
+                }
             }).catch(function(err){
                 gateText.textContent = CAS.friendlyError(err);
                 gateBtn.style.display = 'inline-block';
@@ -564,6 +668,152 @@
             e.preventDefault();
             CAS.signOut().then(function(){ window.location.href = 'accounts.html'; });
         });
+
+        $('signOutTabAud').addEventListener('click', function(e){
+            e.preventDefault();
+            CAS.signOut().then(function(){ window.location.href = 'accounts.html'; });
+        });
+
+        /* ---------- Audience console (migration 0014) ---------- */
+        function renderAudience() {
+            $('heroName').textContent = ctx.profile.display_name || ctx.user.email;
+            $('heroTier').textContent = 'Audience — Free Forever';
+            $('heroChip').textContent = 'Signed In // ' + ctx.user.email;
+            loadWatchlist();
+            loadMyComments();
+            loadMyHype();
+        }
+
+        function loadWatchlist() {
+            CAS.listMyFollows().then(function(items){
+                $('audStatFollows').textContent = items.length;
+                var grid = $('watchGrid'); grid.innerHTML = '';
+                if (!items.length) { show($('watchEmpty')); return; }
+                hide($('watchEmpty'));
+                items.forEach(function(it){
+                    var card = document.createElement('article');
+                    card.className = 'star-card';
+                    var kindLabel = it.target_type === 'character' ? 'Certified Character' : it.target_type === 'work' ? 'Certified Work' : 'Studio — Parent of Record';
+                    var viewBtn = it.href
+                        ? '<a class="lnk-solid" href="' + esc(it.href) + '">View</a>'
+                        : '<a class="lnk-line" href="backlot.html">The Backlot</a>';
+                    card.innerHTML =
+                        '<div class="body"><h3>' + esc(it.label) + '</h3>' +
+                        '<p class="role">' + esc(kindLabel) + '</p>' +
+                        '<div class="status-rows"><p>Following Since — <span>' + esc((it.created_at || '').slice(0, 10)) + '</span></p></div>' +
+                        '<div class="links">' + viewBtn + '<a class="lnk-line" href="#" data-unfollow="' + esc(it.target_type) + ':' + esc(it.target_id) + '">Unfollow</a></div></div>';
+                    grid.appendChild(card);
+                });
+                grid.querySelectorAll('[data-unfollow]').forEach(function(a){
+                    a.addEventListener('click', function(e){
+                        e.preventDefault();
+                        var parts = a.getAttribute('data-unfollow').split(':');
+                        a.textContent = 'Unfollowing…';
+                        CAS.toggleFollow(parts[0], parts[1]).then(function(){ loadWatchlist(); })
+                            .catch(function(err){ show($('audError'), CAS.friendlyError(err)); });
+                    });
+                });
+            }).catch(function(err){
+                /* Pre-0014 database: say so plainly, never fake a list. */
+                $('watchEmpty').querySelector('.big').textContent = 'The audience floor opens with the next registry update.';
+                show($('watchEmpty'));
+            });
+        }
+
+        function loadMyComments() {
+            CAS.listMyComments().then(function(items){
+                var standing = items.filter(function(c){ return c.status === 'visible'; }).length;
+                $('audStatComments').textContent = standing;
+                var feed = $('myCommentsFeed'); feed.innerHTML = '';
+                if (!items.length) { show($('myCommentsEmpty')); return; }
+                hide($('myCommentsEmpty'));
+                items.forEach(function(c){
+                    var row = document.createElement('div');
+                    row.className = 'news-item';
+                    var statusLine = c.status === 'visible' ? 'Standing on the profile'
+                        : c.status === 'flagged' ? 'Flagged — held from public view, awaiting its creator\u2019s ruling'
+                        : 'Removed by its creator';
+                    var target = c.targetHref
+                        ? '<a href="' + esc(c.targetHref) + '" style="color:#00e5ff; text-decoration:none;">' + esc(c.targetLabel) + '</a>'
+                        : esc(c.targetLabel);
+                    row.innerHTML =
+                        '<p class="when">' + esc((c.created_at || '').slice(0, 10)) + ' · On ' + target + '</p>' +
+                        '<p style="color:#d1d5db;">' + esc(c.body) + '</p>' +
+                        '<p style="font-size:10px; text-transform:uppercase; letter-spacing:0.2em; color:#9ca3af; margin-top:0.4rem;">' + esc(statusLine) + '</p>';
+                    feed.appendChild(row);
+                });
+            }).catch(function(err){
+                $('myCommentsEmpty').querySelector('.big').textContent = 'The audience floor opens with the next registry update.';
+                show($('myCommentsEmpty'));
+            });
+        }
+
+        function loadMyHype() {
+            CAS.myHypesThisWeek().then(function(h){
+                $('audStatHype').textContent = h.used + ' / ' + h.cap;
+                $('audStatHypeSub').textContent = h.remaining + ' of your ' + h.cap + ' weekly hypes remain — they refresh on Monday.';
+                $('kvHypeUsed').textContent = h.used;
+                $('kvHypeLeft').textContent = h.remaining;
+                $('kvHypeCap').textContent = h.cap + ' per week';
+            }).catch(function(err){
+                $('audStatHype').textContent = '—';
+                $('audStatHypeSub').textContent = 'Hype opens with the next registry update.';
+                $('kvHypeUsed').textContent = '—';
+                $('kvHypeLeft').textContent = '—';
+                $('kvHypeCap').textContent = '—';
+            });
+        }
+
+        /* ---------- Creator moderation feed (migration 0014) ---------- */
+        function loadModeration() {
+            CAS.listCommentsOnMyContent().then(function(items){
+                var feed = $('modFeed'); feed.innerHTML = '';
+                if (!items.length) { show($('modEmpty')); return; }
+                hide($('modEmpty'));
+                items.forEach(function(c){
+                    var row = document.createElement('div');
+                    row.className = 'news-item';
+                    var chip = c.status === 'visible'
+                        ? '<span style="color:#00e5ff;">Standing</span>'
+                        : c.status === 'flagged'
+                            ? '<span style="color:#ffd166;">Flagged — Held From Public View</span>'
+                            : '<span style="color:#ff8fa3;">Removed</span>';
+                    var target = c.targetHref
+                        ? '<a href="' + esc(c.targetHref) + '" style="color:#00e5ff; text-decoration:none;">' + esc(c.targetLabel) + '</a>'
+                        : esc(c.targetLabel);
+                    var action = c.status === 'removed'
+                        ? '<a href="#" data-mod="visible" data-id="' + c.id + '" style="color:#00e5ff; text-decoration:none; font-weight:900;">Restore</a>'
+                        : '<a href="#" data-mod="removed" data-id="' + c.id + '" style="color:#ff8fa3; text-decoration:none; font-weight:900;">Remove</a>';
+                    row.innerHTML =
+                        '<p class="when">' + esc((c.created_at || '').slice(0, 10)) + ' · ' + chip + '</p>' +
+                        '<h6>' + esc(c.authorName) + ' — on ' + target + '</h6>' +
+                        '<p style="color:#d1d5db;">' + esc(c.body) + '</p>' +
+                        '<p style="font-size:10px; text-transform:uppercase; letter-spacing:0.2em; margin-top:0.5rem;">' + action + '</p>';
+                    feed.appendChild(row);
+                });
+                feed.querySelectorAll('[data-mod]').forEach(function(a){
+                    a.addEventListener('click', function(e){
+                        e.preventDefault();
+                        hide($('modError')); hide($('modOk'));
+                        var id = a.getAttribute('data-id'), to = a.getAttribute('data-mod');
+                        a.textContent = 'Working…';
+                        CAS.moderateComment(id, to).then(function(){
+                            show($('modOk'), to === 'removed'
+                                ? 'Comment removed. It no longer stands on the profile; the record of the act stays here.'
+                                : 'Comment restored — it stands on the profile again.');
+                            loadModeration();
+                        }).catch(function(err){
+                            show($('modError'), CAS.friendlyError(err));
+                            loadModeration();
+                        });
+                    });
+                });
+            }).catch(function(err){
+                /* Pre-0014 database: the panel says so, plainly. */
+                $('modEmpty').querySelector('.big').textContent = 'Comments open with the next registry update.';
+                show($('modEmpty'));
+            });
+        }
 
         $('nameForm').addEventListener('submit', function(e){
             e.preventDefault();

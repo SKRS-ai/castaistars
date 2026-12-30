@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE BACKLOT | CASTAISTARS Registry</title>
+    <title>The Backlot — The Certified Stars of Cast AI Stars</title>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="description" content="The Backlot Registry — verified synthetic talent and digital assets available for licensing: vocalists, personas, and AI characters with vSSN-verified identity.">
+    <meta name="description" content="The Backlot of Cast AI Stars — the certified character roster: every AI star on record with its vSSN, its certified birth record, and its Parent of Record.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
-    <meta property="og:title" content="THE BACKLOT | CASTAISTARS Registry">
-    <meta property="og:description" content="The Backlot Registry — verified synthetic talent and digital assets available for licensing: vocalists, personas, and AI characters with vSSN-verified identity.">
+    <meta property="og:title" content="The Backlot — The Certified Stars of Cast AI Stars">
+    <meta property="og:description" content="The Backlot of Cast AI Stars — the certified character roster: every AI star on record with its vSSN, its certified birth record, and its Parent of Record.">
     <meta property="og:url" content="https://castaistars.com/backlot.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="THE BACKLOT | CASTAISTARS Registry">
-    <meta name="twitter:description" content="The Backlot Registry — verified synthetic talent and digital assets available for licensing: vocalists, personas, and AI characters with vSSN-verified identity.">
+    <meta name="twitter:title" content="The Backlot — The Certified Stars of Cast AI Stars">
+    <meta name="twitter:description" content="The Backlot of Cast AI Stars — the certified character roster: every AI star on record with its vSSN, its certified birth record, and its Parent of Record.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
@@ -51,6 +51,16 @@
             letter-spacing: 0.2em;
             text-transform: uppercase;
         }
+    </style>
+    <style id="cas-backlot-2026-12-30">
+        /* === Backlot 2026-12-30: roster section head + audience band, theme preserved.
+             (The works shelves that briefly lived here moved to works.html with the
+             three-way browse architecture — Stars here, Works there, Parents on
+             parents.html.) === */
+        .shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.9rem; margin-bottom: 1.8rem; }
+        .shelf-head h3 { font-size: 1.35rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; }
+        .shelf-head span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.35em; color: #00e5ff; white-space: nowrap; }
+        .aud-band { border: 1px solid rgba(0,229,255,0.4); background: linear-gradient(160deg, rgba(0,229,255,0.07), rgba(0,0,0,0.4)); border-radius: 1.5rem; padding: 3rem 2rem; text-align: center; }
     </style>
 
     <style id="skr-fix-2026-12-25">
@@ -140,8 +150,8 @@
       "@type": "WebPage",
       "@id": "https://castaistars.com/backlot.html#webpage",
       "url": "https://castaistars.com/backlot.html",
-      "name": "THE BACKLOT | CASTAISTARS Registry",
-      "description": "The Backlot Registry — verified synthetic talent and digital assets available for licensing: vocalists, personas, and AI characters with vSSN-verified identity.",
+      "name": "The Backlot — The Certified Stars of Cast AI Stars",
+      "description": "The Backlot of Cast AI Stars — the certified character roster: every AI star on record with its vSSN, its certified birth record, and its Parent of Record.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://castaistars.com/#website"
@@ -373,6 +383,9 @@
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
+        <a href="backlot.html">Stars — The Backlot</a>
+        <a href="works.html">Works — The Theater</a>
+        <a href="parents.html">Parents of Record</a>
         <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
         <a href="studios.html">For Studios &amp; Producers</a>
@@ -408,6 +421,9 @@
             <div class="hidden lg:flex gap-8 text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
                 <a href="index.html" class="hover:text-white transition">Home</a>
                 <a href="backlot.html" class="text-white transition">Registry</a>
+                <a href="backlot.html" class="text-white transition">Stars</a>
+                <a href="works.html" class="hover:text-white transition">Works</a>
+                <a href="parents.html" class="hover:text-white transition">Parents</a>
                 <a href="directors.html" class="hover:text-white transition">Directors</a>
                 <a href="contact.html" class="hover:text-white transition">Contact</a>
             </div>
@@ -415,14 +431,38 @@
         </div>
     </nav>
 
+    <!-- BACKLOT — the certified character showcase of Cast AI Stars.
+         The Backlot presents the stars: every certified character on
+         record, with its vSSN, its birth record, and its Parent of
+         Record. Browsing stays separated three ways (Dec 30, 2026
+         architecture): the stars live here, the works live on
+         works.html, and the parents live on parents.html. -->
     <section class="pt-40 pb-20 px-6 text-center">
-        <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">The <span class="text-cyan-400">Backlot</span> Registry</h1>
-        <p class="text-gray-500 tracking-[0.5em] uppercase text-[10px]">Verified Synthetic Talent & Digital Assets</p>
+        <p class="text-cyan-400 tracking-[0.5em] uppercase text-[10px] mb-6">Cast AI Stars Presents</p>
+        <h1 class="font-black uppercase tracking-tighter leading-[0.85]" style="font-size:clamp(3.4rem, 11vw, 8.5rem);">The Backlot</h1>
+        <p class="text-xl md:text-2xl font-light text-gray-300 mt-8 max-w-2xl mx-auto leading-relaxed">The certified stars of Cast AI Stars — every character on record.</p>
+        <p class="text-gray-500 tracking-[0.3em] uppercase text-[10px] mt-6 max-w-xl mx-auto leading-loose">Each star below carries its vSSN, its certified birth record, and its Parent of Record. This is the roster the productions are cast from.</p>
     </section>
 
     <section class="max-w-7xl mx-auto px-6 pb-4">
         <img src="showbiz-studio-suite.jpg" alt="Inside the studio casting suite \u2014 certified AI stars under review for production" style="width:100%; height:min(44vh,380px); object-fit:cover; display:block; border:1px solid rgba(0,229,255,0.30); border-radius:18px;" loading="lazy">
         <p class="text-center text-[9px] font-black uppercase tracking-[0.5em] text-gray-500 mt-5">The Casting Suite <span style="color:#00e5ff;">// Where Studios Meet The Roster</span></p>
+    </section>
+
+    <!-- Audience early access (migration 0014): the audience seat is
+         free forever — this band is its front door. -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="aud-band">
+            <p class="text-cyan-400 tracking-[0.5em] uppercase text-[10px] mb-5">Audience — Free Forever</p>
+            <h3 class="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-4">Be First <span class="text-cyan-400">In The Theater.</span></h3>
+            <p class="text-gray-400 text-sm leading-loose max-w-xl mx-auto mb-8">Join free as Audience — follow studios, get premiere alerts, comment under the seal, and hype the work you love. The audience never pays to watch the registry come alive.</p>
+            <a href="accounts.html" class="inline-block bg-white text-black px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Join Free As Audience</a>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-6">
+        <div class="shelf-head"><h3>The Certified Roster</h3><span>The Registry — Every Star On Record</span></div>
+        <p class="text-gray-500 text-xs leading-loose max-w-2xl">The certified characters of Cast AI Stars — every profile below carries its vSSN, its birth record, and its Parent of Record. This is the roster the productions are cast from.</p>
     </section>
 
     <section class="max-w-7xl mx-auto px-6 pb-20">
@@ -934,6 +974,10 @@
         <p class="text-[9px] font-black uppercase tracking-[1em] text-gray-700">CASTAISTARS &bull; Solomon Kin Records LLC</p>
     <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
 
 </body>
 </html>

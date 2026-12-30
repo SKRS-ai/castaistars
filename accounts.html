@@ -308,7 +308,7 @@
 
                 <footer class="mt-16 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
                     <div>
-                        <p class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-400 mb-2">New Creator?</p>
+                        <p class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-400 mb-2">New Here?</p>
                         <a href="#register" class="text-[12px] font-black uppercase border-b-2 border-black hover:text-cyan-500 hover:border-cyan-500 transition-all duration-300">Initialize Account</a>
                     </div>
                     <a href="support.html" class="text-[10px] font-black uppercase text-gray-400 hover:text-black tracking-widest transition">Agency Support</a>
@@ -316,7 +316,7 @@
 <p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
 </footer>
 
-                <div class="divider" id="register"><span>NEW CREATOR — REGISTER</span></div>
+                <div class="divider" id="register"><span>NEW ACCOUNT — REGISTER</span></div>
 
                 <header class="mb-10">
                     <h4 class="text-[10px] font-black uppercase tracking-[0.8em] text-gray-400 mb-3">Create Your Account</h4>
@@ -325,7 +325,15 @@
 
                 <form id="regForm" novalidate>
                     <div class="mb-2">
-                        <label class="protocol-label" for="regName">Full Name — Parent of Record</label>
+                        <label class="protocol-label" for="regKind">Account Type — Choose Your Seat</label>
+                        <select id="regKind" class="auth-input" required>
+                            <option value="creator">Creator / Studio — Register Characters &amp; Works</option>
+                            <option value="audience">Audience — Free Forever · Follow, Comment &amp; Hype</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="protocol-label" for="regName" id="regNameLabel">Full Name — Parent of Record</label>
                         <input type="text" id="regName" class="auth-input" placeholder="YOUR FULL NAME" autocomplete="name" required>
                     </div>
 
@@ -334,7 +342,7 @@
                         <input type="email" id="regEmail" class="auth-input" placeholder="YOU@STUDIO.COM" autocomplete="email" required>
                     </div>
 
-                    <div class="mb-2">
+                    <div class="mb-2" id="regTierWrap">
                         <label class="protocol-label" for="regTier">Membership Tier — Your Intent</label>
                         <select id="regTier" class="auth-input" required>
                             <option value="free">Incubator — Free · 1 Character Included</option>
@@ -357,7 +365,7 @@
                     <div class="reg-error" id="regError" role="alert"></div>
                     <div class="reg-ok" id="regOk" role="status"></div>
 
-                    <p class="mb-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Read before you register: this creates your real account. Every account starts blank on Incubator (free) — your profile opens empty and you add your own characters from your member console. Choosing a paid tier records your intent; the tier itself activates at checkout, and no payment is taken on this page. Your password is set with the platform's secure sign-in service and is never emailed to us or stored on this page.</p>
+                    <p class="mb-6 text-[9px] font-black uppercase tracking-[0.25em] text-gray-500 leading-relaxed">Read before you register: this creates your real account. Creator accounts start blank on Incubator (free) — your profile opens empty and you add your own characters from your member console. Choosing a paid tier records your intent; the tier itself activates at checkout, and no payment is taken on this page. Audience accounts are free forever: no tier, no roster — you follow the characters and works you love, comment on their profiles, and hype them from your console. Your password is set with the platform's secure sign-in service and is never emailed to us or stored on this page.</p>
 
                     <button type="submit" class="btn-primary" id="regBtn">Create My Account</button>
                 </form>
@@ -395,7 +403,7 @@
         function reflect(session) {
             if (session && session.user) {
                 hide(signInBlock); hide(regError); hide(regOk);
-                signedInNote.textContent = 'Signed in as ' + session.user.email + '. Your member console holds your profile, your tier, and your character roster.';
+                signedInNote.textContent = 'Signed in as ' + session.user.email + '. Your member console is ready — creators find their profile, tier, and roster there; audience members find their watchlist, comments, and hype.';
                 signedInPanel.style.display = 'block';
             } else {
                 signedInPanel.style.display = 'none';
@@ -444,31 +452,49 @@
             });
         });
 
+        /* Account type — the audience seat hides the tier intent
+           (audience accounts carry no tier and no roster) and renames
+           the name field: a viewer is not a Parent of Record. */
+        function reflectKind() {
+            var audience = $('regKind').value === 'audience';
+            $('regTierWrap').style.display = audience ? 'none' : 'block';
+            $('regNameLabel').textContent = audience ? 'Display Name — How The Floor Knows You' : 'Full Name — Parent of Record';
+        }
+        $('regKind').addEventListener('change', reflectKind);
+        reflectKind();
+
         /* Registration — creates the real account (Supabase Auth).
            The unified customer record is provisioned by the platform
-           trigger; profile + Parent of Record rows are provisioned on
-           first sign-in by the member console. Accounts start blank
-           on Incubator; a paid tier chosen here is intent only. */
+           trigger; the profile row (carrying the account kind chosen
+           here, migration 0014) is provisioned on first sign-in by
+           the member console — creators also get their Parent of
+           Record row; audience accounts never do. Creator accounts
+           start blank on Incubator; a paid tier chosen here is
+           intent only. */
         $('regForm').addEventListener('submit', function(e){
             e.preventDefault();
             hide(regError); hide(regOk);
-            var name = $('regName').value.trim(),
+            var kind = $('regKind').value === 'audience' ? 'audience' : 'creator',
+                name = $('regName').value.trim(),
                 email = $('regEmail').value.trim(),
                 tier = $('regTier').value,
                 pw = $('regPassword').value, pw2 = $('regPasswordConfirm').value;
-            if (!name) { show(regError, 'Enter your full name — it becomes your Parent of Record name.'); $('regName').focus(); return; }
+            if (!name) { show(regError, kind === 'audience' ? 'Enter your display name — it rides with your comments and your follows.' : 'Enter your full name — it becomes your Parent of Record name.'); $('regName').focus(); return; }
             if (!email) { show(regError, 'Enter your email address.'); $('regEmail').focus(); return; }
             if (pw.length < 8) { show(regError, 'Password must be at least 8 characters. Re-enter it, then confirm it below.'); $('regPassword').focus(); return; }
             if (pw !== pw2) { show(regError, 'Passwords do not match. The Confirm Password field must repeat the Password field exactly.'); $('regPasswordConfirm').focus(); return; }
             var btn = $('regBtn'); busy(btn, true, 'Creating Account…');
-            CAS.signUp(name, email, pw, tier).then(function(res){
+            CAS.signUp(name, email, pw, tier, kind).then(function(res){
                 busy(btn, false);
                 if (res.error) { show(regError, CAS.friendlyError(res.error)); return; }
                 if (res.data && res.data.session) {
                     window.location.href = 'member.html';
                 } else {
-                    show(regOk, 'Account created for ' + email + '. Confirm it from the email in your inbox, then sign in above — your console opens on a blank Incubator profile, ready for your first character.');
+                    show(regOk, kind === 'audience'
+                        ? 'Audience account created for ' + email + '. Confirm it from the email in your inbox, then sign in above — your console opens on your watchlist, ready for your first follow.'
+                        : 'Account created for ' + email + '. Confirm it from the email in your inbox, then sign in above — your console opens on a blank Incubator profile, ready for your first character.');
                     $('regForm').reset();
+                    reflectKind();
                 }
             });
         });

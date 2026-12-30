@@ -51,6 +51,10 @@
         .media-frame span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: #6b7280; }
         .media-frame strong { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; color: #e5e7eb; margin-bottom: 0.6rem; }
         .media-frame iframe { width: 100%; height: 100%; border: 0; }
+        /* The Theater frame: the work screens inside the seal's
+           own border, not a bare embed. Applied over .media-frame. */
+        .theater-frame { border: 1px solid rgba(0,229,255,0.45); outline: 1px solid rgba(0,229,255,0.18); outline-offset: 6px; background: #000; }
+        .theater-frame iframe { width: 100%; height: 100%; border: 0; }
         @media (max-width: 860px) { .portrait-wrap, .portrait-slot { min-height: 380px; } .seal-overlay { width: 128px; height: 128px; } .cert-frame { padding: 1.4rem; } }
     </style>
     <style id="skr-fix-2026-12-25">
@@ -232,9 +236,17 @@
                 </div>
 
                 <div class="panel mt-8" style="padding:2.5rem; display:none;" id="wTrailerWrap">
-                    <h5>Watch</h5>
-                    <p class="spec-lbl">Trailer / The Work Itself</p>
-                    <div class="media-frame mt-4" id="wTrailerFrame"></div>
+                    <h5>Watch — The Theater</h5>
+                    <p class="spec-lbl">The Work Screens Here, Framed By Its Certification</p>
+                    <div class="media-frame theater-frame mt-4" id="wTrailerFrame"></div>
+                </div>
+
+                <!-- Audience layer (migration 0014): follow / hype /
+                     comments for this work, mounted by cas-auth.js.
+                     Activates when migration 0014 is applied; until
+                     then the block shows its opening note. -->
+                <div class="mt-8" style="display:none;" id="wEngageWrap">
+                    <div id="wEngage"></div>
                 </div>
 
                 <div class="panel mt-8" style="padding:2.5rem; display:none;" id="wCharactersWrap">
@@ -308,6 +320,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="assets/cas-config.js"></script>
+    <script src="assets/cas-auth.js"></script>
     <script>
     (function(){
         var $ = function(id){ return document.getElementById(id); };
@@ -431,6 +444,13 @@
 
             $('workState').style.display = 'none';
             $('workContent').style.display = 'block';
+
+            /* Audience layer (migration 0014): mount the follow /
+               hype / comments block under the theater. */
+            if (window.CAS && CAS.isConfigured()) {
+                $('wEngageWrap').style.display = 'block';
+                CAS.renderEngagement('work', w.id, $('wEngage'));
+            }
         }).catch(function(err){
             state('The registry could not be reached. ' + ((err && err.message) || 'Please reload this page.'));
         });
