@@ -946,6 +946,205 @@
       });
   }
 
+  /* ---------- star heat (migration 0016) ----------
+     The popularity gauge: a show-business marquee meter, not a
+     number. Heat comes from the character_heat view — a baseline
+     seed (sample roster only) plus the character's hype from the
+     last 30 days — and this layer turns points into a FILL and a
+     BAND with a saturating curve (early hype moves the needle
+     visibly; the red takes a crowd). The band is the meaning:
+     Cold, Warming Up, Heating Up, Hot, Red Hot. No raw count is
+     ever rendered anywhere — heatGaugeHTML and the strips show
+     bulbs, a fill, and the band label only. */
+  var HEAT_CSS_ID = "cas-heat-css";
+  var HEAT_BULB_COLORS = [
+    "#38bdf8", "#7dd3fc", "#bae6fd", "#fef08a", "#fde047", "#facc15",
+    "#fbbf24", "#fb923c", "#f97316", "#ef4444", "#dc2626", "#ff2d2d"
+  ];
+
+  function injectHeatCss() {
+    if (document.getElementById(HEAT_CSS_ID)) return;
+    var css = [
+      ".cas-heat{font-family:'Inter',sans-serif;color:#fff;max-width:540px;}",
+      ".cas-heat-bulbs{display:flex;gap:5px;margin-bottom:9px;}",
+      ".cas-heat-bulb{flex:1 1 0;height:9px;border-radius:9999px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08);}",
+      ".cas-heat-bulb.lit{background:var(--cas-heat-bulb-c);border-color:transparent;box-shadow:0 0 7px var(--cas-heat-bulb-c);}",
+      ".cas-heat-track{position:relative;height:12px;border-radius:9999px;overflow:hidden;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);}",
+      ".cas-heat-grad{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#38bdf8 0%,#7dd3fc 18%,#fde047 42%,#fb923c 68%,#ef4444 88%,#ff2d2d 100%);opacity:0.22;}",
+      ".cas-heat-fillwrap{position:absolute;top:0;bottom:0;left:0;width:0;overflow:hidden;transition:width 1.2s cubic-bezier(.22,.8,.3,1);}",
+      ".cas-heat-fill{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,#38bdf8 0%,#7dd3fc 18%,#fde047 42%,#fb923c 68%,#ef4444 88%,#ff2d2d 100%);}",
+      ".cas-heat-shimmer{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,0.35) 50%,transparent 70%);background-size:220% 100%;animation:cas-heat-shimmer 5.5s ease-in-out infinite;}",
+      "@keyframes cas-heat-shimmer{0%{background-position:120% 0;}55%{background-position:-40% 0;}100%{background-position:-40% 0;}}",
+      ".cas-heat-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;}",
+      ".cas-heat-word{font-size:10px;font-weight:900;letter-spacing:0.45em;text-transform:uppercase;color:#9ca3af;}",
+      ".cas-heat-band{font-size:13px;font-weight:900;letter-spacing:0.22em;text-transform:uppercase;}",
+      ".cas-heat--cold .cas-heat-band{color:#7dd3fc;}",
+      ".cas-heat--warming .cas-heat-band{color:#fde047;}",
+      ".cas-heat--heating .cas-heat-band{color:#fb923c;}",
+      ".cas-heat--hot .cas-heat-band{color:#f87171;}",
+      ".cas-heat--redhot .cas-heat-band{color:#ff2d2d;text-shadow:0 0 12px rgba(255,45,45,0.65);}",
+      ".cas-heat--redhot .cas-heat-bulb.lit{animation:cas-heat-pulse 1.7s ease-in-out infinite;}",
+      "@keyframes cas-heat-pulse{0%,100%{box-shadow:0 0 5px var(--cas-heat-bulb-c);}50%{box-shadow:0 0 14px var(--cas-heat-bulb-c);}}",
+      ".cas-heat--strip{max-width:none;}",
+      ".cas-heat--strip .cas-heat-track{height:6px;}",
+      ".cas-heat--strip .cas-heat-meta{margin-top:5px;}",
+      ".cas-heat--strip .cas-heat-word{font-size:8px;letter-spacing:0.35em;}",
+      ".cas-heat--strip .cas-heat-band{font-size:10px;letter-spacing:0.18em;}",
+      "@media (prefers-reduced-motion: reduce){.cas-heat-fillwrap{transition:none;}.cas-heat-shimmer{animation:none;}.cas-heat--redhot .cas-heat-bulb.lit{animation:none;}}"
+    ].join("\n");
+    var st = document.createElement("style");
+    st.id = HEAT_CSS_ID;
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  /* The heat rows: one per registered character. Until migration
+     0016 is applied the view does not exist and this resolves [] —
+     every gauge then reads Cold, the honest state of a registry
+     with no heat recorded yet. */
+  function listCharacterHeat() {
+    if (!client) return Promise.resolve([]);
+    return client.from("character_heat")
+      .select("vssn, slug, heat_points")
+      .then(function (res) {
+        if (res.error) return [];
+        return res.data || [];
+      })
+      .catch(function () { return []; });
+  }
+
+  function heatBandForFill(fill) {
+    if (fill >= 85) return { band: "Red Hot", key: "redhot" };
+    if (fill >= 65) return { band: "Hot", key: "hot" };
+    if (fill >= 40) return { band: "Heating Up", key: "heating" };
+    if (fill >= 10) return { band: "Warming Up", key: "warming" };
+    return { band: "Cold", key: "cold" };
+  }
+
+  /* Points -> { fill, band, key }. The curve saturates: the first
+     lights move the needle fast, the red zone takes real momentum.
+     Points themselves are never shown; fill and band are the UI. */
+  function heatFor(points) {
+    var p = Math.max(0, Number(points) || 0);
+    var fill = Math.round(100 * (1 - Math.exp(-p / 28)));
+    var b = heatBandForFill(fill);
+    return { fill: fill, band: b.band, key: b.key };
+  }
+
+  function heatBulbsHtml(fill) {
+    var lit = Math.round(fill / 100 * HEAT_BULB_COLORS.length);
+    var out = "";
+    for (var i = 0; i < HEAT_BULB_COLORS.length; i++) {
+      out += '<span class="cas-heat-bulb' + (i < lit ? " lit" : "") +
+        '" style="--cas-heat-bulb-c:' + HEAT_BULB_COLORS[i] + '"></span>';
+    }
+    return out;
+  }
+
+  function heatGaugeHtmlForFill(fill, compact) {
+    var b = heatBandForFill(fill);
+    var track =
+      '<div class="cas-heat-track"><div class="cas-heat-grad"></div>' +
+      '<div class="cas-heat-fillwrap" data-heat-fill="' + fill + '">' +
+      '<div class="cas-heat-fill"><div class="cas-heat-shimmer"></div></div>' +
+      "</div></div>";
+    var meta =
+      '<div class="cas-heat-meta"><span class="cas-heat-word">Heat</span>' +
+      '<span class="cas-heat-band">' + b.band + "</span></div>";
+    if (compact) {
+      return '<div class="cas-heat cas-heat--strip cas-heat--' + b.key +
+        '" role="img" aria-label="Star heat: ' + b.band + '">' + track + meta + "</div>";
+    }
+    return '<div class="cas-heat cas-heat--' + b.key +
+      '" role="img" aria-label="Star heat: ' + b.band + '">' +
+      '<div class="cas-heat-bulbs">' + heatBulbsHtml(fill) + "</div>" +
+      track + meta + "</div>";
+  }
+
+  function heatGaugeHTML(points) {
+    injectHeatCss();
+    return heatGaugeHtmlForFill(heatFor(points).fill, false);
+  }
+
+  /* Grow every rendered gauge in scope from 0 to its fill. The
+     bright gradient layer is first pinned to the track's pixel
+     width, so the spectrum stays geographically true (red only
+     ever appears at the hot end) while the clip window widens. */
+  function animateHeatGauges(scope) {
+    var wraps = (scope || document).querySelectorAll(".cas-heat-fillwrap");
+    Array.prototype.forEach.call(wraps, function (wrap) {
+      var fill = Number(wrap.getAttribute("data-heat-fill")) || 0;
+      var track = wrap.parentNode;
+      var inner = wrap.firstChild;
+      if (track && inner) inner.style.width = track.clientWidth + "px";
+      var target = fill + "%";
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(function () {
+          window.setTimeout(function () { wrap.style.width = target; }, 30);
+        });
+      } else {
+        wrap.style.width = target;
+      }
+    });
+  }
+
+  function heatPointsByVssn(rows) {
+    var map = {};
+    (rows || []).forEach(function (r) {
+      if (r && r.vssn) map[r.vssn] = Number(r.heat_points) || 0;
+    });
+    return map;
+  }
+
+  /* Full marquee gauges into every [data-heat-vssn] mount in scope.
+     A character with no heat row reads Cold at zero — the honest
+     state of a star nobody has lit yet. */
+  function renderHeatGauges(scopeEl, heatRows) {
+    injectHeatCss();
+    var scope = scopeEl || document;
+    var map = heatPointsByVssn(heatRows);
+    var mounts = scope.querySelectorAll("[data-heat-vssn]:not(.cas-heat-strip-mount)");
+    Array.prototype.forEach.call(mounts, function (el) {
+      var vssn = el.getAttribute("data-heat-vssn");
+      var points = Object.prototype.hasOwnProperty.call(map, vssn) ? map[vssn] : 0;
+      el.innerHTML = heatGaugeHtmlForFill(heatFor(points).fill, false);
+    });
+    animateHeatGauges(scope);
+  }
+
+  /* The Backlot's compact form: fill bar + band, no bulbs. Mounts
+     are the .cas-heat-strip-mount elements inside the cards, each
+     carrying its character's data-heat-vssn. */
+  function renderHeatStrips(scopeEl, heatRows) {
+    injectHeatCss();
+    var scope = scopeEl || document;
+    var map = heatPointsByVssn(heatRows);
+    var mounts = scope.querySelectorAll(".cas-heat-strip-mount[data-heat-vssn]");
+    Array.prototype.forEach.call(mounts, function (el) {
+      var vssn = el.getAttribute("data-heat-vssn");
+      var points = Object.prototype.hasOwnProperty.call(map, vssn) ? map[vssn] : 0;
+      el.innerHTML = heatGaugeHtmlForFill(heatFor(points).fill, true);
+    });
+    animateHeatGauges(scope);
+  }
+
+  /* A parent's Roster Heat: the gauge of the roster's AVERAGE
+     fill — one star in the red does not make a hot roster, and a
+     deep bench of warm stars out-glows a single flame. Banded by
+     the same cutoffs as a single star's fill. */
+  function renderRosterHeat(mountEl, heatRows, vssns) {
+    if (!mountEl) return;
+    injectHeatCss();
+    var map = heatPointsByVssn(heatRows);
+    var list = (vssns && vssns.length) ? vssns : Object.keys(map);
+    if (!list.length) return;
+    var total = 0;
+    list.forEach(function (v) { total += heatFor(map[v] || 0).fill; });
+    var avg = Math.round(total / list.length);
+    mountEl.innerHTML = heatGaugeHtmlForFill(avg, false);
+    animateHeatGauges(mountEl);
+  }
+
   /* ---------- the engagement block (follow / hype / comments) ------
      renderEngagement(targetType, targetRef, mountEl, opts?)
      Mounts the audience block for one character or work: follow
@@ -1243,6 +1442,13 @@
     myHypesThisWeek: myHypesThisWeek,
     listPublicWorks: listPublicWorks,
     listPublicParents: listPublicParents,
+    /* Star heat (migration 0016) */
+    listCharacterHeat: listCharacterHeat,
+    heatFor: heatFor,
+    heatGaugeHTML: heatGaugeHTML,
+    renderHeatGauges: renderHeatGauges,
+    renderHeatStrips: renderHeatStrips,
+    renderRosterHeat: renderRosterHeat,
     renderEngagement: renderEngagement,
     workFormatLabel: workFormatLabel,
     workMediaKind: workMediaKind,
