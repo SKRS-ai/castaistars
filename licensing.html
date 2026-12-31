@@ -38,16 +38,7 @@
             height: 80px; 
         }
 
-        .supreme-logo {
-            height: 300px;
-            width: auto;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            left: 2rem;
-            z-index: 10001;
-            filter: drop-shadow(0 15px 30px rgba(0,229,255,0.15));
-        }
+        .supreme-logo { height: 72px; width: auto; transition: 0.5s; cursor: pointer; }
 
         .legal-workspace {
             background-color: #F5F5DC; 
@@ -129,7 +120,7 @@
         }
         @media (max-width: 860px) {
             .supreme-header { padding: 0 1rem !important; height: 72px !important; }
-            .supreme-logo { height: 104px !important; left: 1rem !important; }
+            .supreme-logo { height: 56px !important; }
             [class*="w-[320px]"] { width: 150px !important; }
             [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
             [class*="pt-[400px]"] { padding-top: 190px !important; }
@@ -210,6 +201,7 @@
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
     <nav class="skr-mnav" id="skrMnav">
         <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
         <a href="studio-access.html">Studio Portal</a>
         <a href="directors.html">Directors</a>
@@ -243,7 +235,7 @@
     <nav class="supreme-header">
         <div class="flex items-center">
             <a href="index.html" class="relative block w-[320px]" aria-label="CASTAISTARS">
-                <img src="castaistars.png" alt="CASTAISTARS" class="supreme-logo">
+                <img src="assets/cast-ai-stars-logo-transparent.png" alt="CASTAISTARS" class="supreme-logo">
             </a>
             <div class="hidden xl:flex gap-10 text-[10px] font-black uppercase tracking-[0.5em] text-gray-500">
                 <a href="backlot.html" class="hover:text-cyan-400 transition text-white">Backlot</a>
