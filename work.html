@@ -12,6 +12,10 @@
     <meta property="og:description" content="The certified title profile of a registered work on the Cast AI Stars registry.">
     <meta property="og:url" content="https://castaistars.com/work.html">
     <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Certified Work | CASTAISTARS">
+    <meta name="twitter:description" content="The certified title profile of a registered work on the Cast AI Stars registry.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -107,7 +111,7 @@
 </head>
 <body>
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
-    <nav class="skr-mnav" id="skrMnav">
+    <nav class="skr-mnav" id="skrMnav" aria-label="Mobile navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="backlot.html">Registry — The Backlot</a>
@@ -141,7 +145,7 @@
     (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
     </script>
 
-    <nav class="supreme-header">
+    <nav class="supreme-header" aria-label="Primary navigation">
         <a href="index.html" aria-label="CASTAISTARS">
             <img src="castaistars.png" class="supreme-logo" alt="CASTAISTARS">
         </a>
@@ -316,6 +320,7 @@
         </div>
     <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 <p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
+<p>Business directory: <a href="https://kinyellow.com">Kin Yellow — Tri-State Minority Yellow Pages, digital edition</a></p>
 </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
