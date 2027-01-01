@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certified Work | CASTAISTARS</title>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="description" content="A certified Cast AI Stars work record: the title profile of a registered AI film, series, music video, or music release — WSSN registry number, Parent of Record, and registry fingerprint.">
+    <meta name="description" content="A certified Cast AI Stars work record: a registered AI film, series, music video, or release — WSSN number, Parent of Record, and registry fingerprint.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CASTAISTARS">
     <meta property="og:title" content="Certified Work | CASTAISTARS">
@@ -16,6 +16,7 @@
     <meta name="twitter:title" content="Certified Work | CASTAISTARS">
     <meta name="twitter:description" content="The certified title profile of a registered work on the Cast AI Stars registry.">
     <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="canonical" href="https://castaistars.com/work.html">
     <link rel="icon" type="image/png" href="castaistars.png">
     <link rel="apple-touch-icon" href="castaistars.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -108,6 +109,62 @@
             .talent-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)) !important; }
         }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://castaistars.com/#organization",
+      "name": "Cast AI Stars",
+      "url": "https://castaistars.com/",
+      "logo": "https://castaistars.com/castaistars.png",
+      "description": "Cast AI Stars is the certified AI character registry and casting agency for synthetic talent: registered AI characters with vSSN-verified identity, certified birth records, and licensing under plain-English terms.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Solomon Kin Records LLC",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Solomon Kin LLC",
+          "url": "https://www.solomonkinllc.com/"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Philadelphia",
+        "addressRegion": "PA",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://castaistars.com/#website",
+      "name": "Cast AI Stars",
+      "url": "https://castaistars.com/",
+      "publisher": {
+        "@id": "https://castaistars.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://castaistars.com/work.html#webpage",
+      "url": "https://castaistars.com/work.html",
+      "name": "Certified Work | CASTAISTARS",
+      "description": "A certified Cast AI Stars work record: a registered AI film, series, music video, or release — WSSN number, Parent of Record, and registry fingerprint.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://castaistars.com/#website"
+      },
+      "primaryImageOfPage": "https://castaistars.com/castaistars.png",
+      "relatedLink": [
+        "https://kinrealmpictures.com/",
+        "https://www.solomonkinllc.com/"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
     <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
