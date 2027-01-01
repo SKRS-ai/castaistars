@@ -491,6 +491,18 @@
         </div>
     </section>
 
+    <!--KT-NETWORK-AD-SLOT-->
+    <aside class="ktnad" aria-label="Advertisement">
+    <style>
+    .ktnad{display:none}
+    .ktnad:has([data-kt-network-ad] > article){display:block;position:relative;margin:34px auto 40px;width:calc(100% - 32px);max-width:1180px;border:1px solid rgba(140,140,140,.45);border-radius:14px;background:rgba(127,127,127,.055);padding:34px 18px 30px;box-sizing:border-box}
+    .ktnad:has([data-kt-network-ad] > article)::before{content:"Advertisement";position:absolute;top:-9px;left:20px;background:#111;color:#f2c230;font-size:9.5px;letter-spacing:.30em;text-transform:uppercase;padding:3px 10px;border-radius:9px;font-family:Arial,Helvetica,sans-serif;font-weight:700}
+    .ktnad [data-kt-network-ad]{justify-content:center}
+    </style>
+    <div data-kt-network-ad></div>
+    </aside>
+    <!--/KT-NETWORK-AD-SLOT-->
+
     <footer class="py-20 bg-black border-t border-white/5">
         <div class="footer-link-grid">
             <div class="footer-col">
@@ -549,6 +561,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="assets/cas-config.js"></script>
     <script src="assets/cas-auth.js"></script>
+    <script src="assets/promoted-network.js" defer></script>
     <script>
     /* Live registry count (Dec 30, 2026): the roster total fills
        from the public_parents view via CAS.listPublicParents —
