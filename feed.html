@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast AI TV — The Video Feed | Cast AI Stars</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="description" content="Cast AI TV is the video home of Cast AI Stars — a free live feed running the network's films and featured star videos in constant rotation, and a members' library where subscribers watch the same catalog on demand.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CASTAISTARS">
+    <meta property="og:title" content="Cast AI TV — The Video Feed | Cast AI Stars">
+    <meta property="og:description" content="Cast AI TV is the video home of Cast AI Stars — a free live feed running the network's films and featured star videos in constant rotation, and a members' library where subscribers watch the same catalog on demand.">
+    <meta property="og:url" content="https://castaistars.com/feed.html">
+    <meta property="og:image" content="https://castaistars.com/castaistars.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cast AI TV — The Video Feed | Cast AI Stars">
+    <meta name="twitter:description" content="Cast AI TV is the video home of Cast AI Stars — a free live feed running the network's films and featured star videos in constant rotation, and a members' library where subscribers watch the same catalog on demand.">
+    <meta name="twitter:image" content="https://castaistars.com/castaistars.png">
+    <link rel="icon" type="image/png" href="castaistars.png">
+    <link rel="apple-touch-icon" href="castaistars.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: white; margin: 0; overflow-x: hidden; }
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .mega-logo { width: 400px; height: 100px; object-fit: cover; object-position: 50.5% 48.3%; }
+        @media (min-width: 1024px) { .mega-logo { width: 400px; height: 100px; } }
+
+        .talent-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .talent-card:hover {
+            border-color: #00e5ff;
+            transform: translateY(-10px);
+            background: rgba(0, 229, 255, 0.05);
+        }
+        .status-badge {
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 100px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+    </style>
+    <style id="cas-feed-2027-01-02">
+        /* === Cast AI TV 2027-01-02: the video feed — 16:9 player frames in work cards === */
+        .feed-frame { position: relative; padding-top: 56.25%; border: 1px solid rgba(0,229,255,0.35); background: #070707; border-radius: 1rem; overflow: hidden; margin-bottom: 1.2rem; }
+        .feed-frame iframe, .feed-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+        .feed-frame .poster-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.5rem; text-align: center; background: rgba(0,229,255,0.03); }
+        .poster-placeholder .fmt { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.35em; color: #00e5ff; }
+        .poster-placeholder .ttl { font-size: 1.3rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; line-height: 1.15; }
+        .poster-placeholder .sub { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em; color: #6b7280; line-height: 2; }
+        .aud-band { border: 1px solid rgba(0,229,255,0.4); background: linear-gradient(160deg, rgba(0,229,255,0.07), rgba(0,0,0,0.4)); border-radius: 1.5rem; padding: 3rem 2rem; text-align: center; }
+    </style>
+    <style id="skr-fix-2026-12-25">
+        /* === Enhancement pass 2026-12-25: fluid type, mobile layout, mobile menu (design preserved) === */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .text-6xl { font-size: clamp(2.2rem, 7vw, 3.75rem) !important; }
+        .text-7xl { font-size: clamp(2.5rem, 8.5vw, 4.5rem) !important; }
+        .text-8xl { font-size: clamp(2.7rem, 10vw, 6rem) !important; }
+        .text-9xl { font-size: clamp(3rem, 12vw, 8rem) !important; }
+        .gate-btn { font-size: clamp(2rem, 5vw, 4rem) !important; }
+        .footer-logo { display: block; }
+        .skr-burger { display: none; }
+        .skr-mnav { display: none; }
+        @media (max-width: 1023px) {
+            .skr-burger { display: flex; position: fixed; top: 12px; right: 12px; z-index: 30000; align-items: center; gap: 8px; background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; }
+            .skr-mnav { position: fixed; top: 56px; right: 12px; z-index: 29999; width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,0.98); border: 1px solid #00e5ff; padding: 10px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+            .skr-mnav.open { display: block; }
+            .skr-mnav a { display: block; padding: 12px 22px; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; border-bottom: 1px solid #161616; }
+            .skr-mnav a:last-child { border-bottom: none; }
+            .skr-mnav a:hover { color: #00e5ff; }
+            .supreme-header > div:last-child:not(:first-child), .supreme-header > a:last-child:not(:first-child) { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            .auth-visual { display: flex !important; }
+        }
+        @media (max-width: 860px) {
+            .supreme-header { padding: 0 1rem !important; height: 72px !important; }
+            .supreme-logo { width: 224px !important; height: 56px !important; }
+            .mega-logo { width: 224px !important; height: 56px !important; }
+            [class*="w-[320px]"] { width: 150px !important; }
+            [class*="-workspace"] { padding-top: 118px !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+            [class*="pt-[400px]"] { padding-top: 190px !important; }
+            .hero-split { flex-direction: column !important; height: auto !important; }
+            .gate { padding: 3rem 1.4rem !important; }
+            .gate:first-child { border-right: none !important; border-bottom: 1px solid #222; }
+            .intro-axiom, .auth-axiom, .onboard-axiom, [class*="axiom"] { letter-spacing: 0.22em !important; font-size: 9px !important; padding-left: 10px !important; padding-right: 10px !important; line-height: 2 !important; }
+            .step-indicator { gap: 1.2rem !important; flex-wrap: wrap; padding: 1.2rem 0.6rem !important; }
+            .ledger-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .ledger-row td { word-break: break-word; }
+            footer img { max-height: 150px !important; width: auto !important; }
+            [class*="tracking-[2em]"], [class*="tracking-[1em]"], [class*="tracking-[1.2em]"] { letter-spacing: 0.3em !important; }
+            .auth-wrapper { height: auto !important; min-height: calc(100vh - 55px); }
+            .auth-portal { padding: 2.5rem 1.2rem !important; }
+            .apply-card { padding: 2rem 1.2rem !important; }
+            .footer-link-grid { grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+        }
+    </style>
+  <link rel="canonical" href="https://castaistars.com/feed.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://castaistars.com/#organization",
+      "name": "Cast AI Stars",
+      "url": "https://castaistars.com/",
+      "logo": "https://castaistars.com/castaistars.png",
+      "description": "Cast AI Stars is the certified AI character registry and casting agency for synthetic talent: registered AI characters with vSSN-verified identity, certified birth records, and licensing under plain-English terms.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Solomon Kin Records LLC",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Solomon Kin LLC",
+          "url": "https://www.solomonkinllc.com/"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Philadelphia",
+        "addressRegion": "PA",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://castaistars.com/#website",
+      "name": "Cast AI Stars",
+      "url": "https://castaistars.com/",
+      "publisher": {
+        "@id": "https://castaistars.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://castaistars.com/feed.html#webpage",
+      "url": "https://castaistars.com/feed.html",
+      "name": "Cast AI TV — The Video Feed | Cast AI Stars",
+      "description": "Cast AI TV is the video home of Cast AI Stars — a free live feed running the network's films and featured star videos in constant rotation, and a members' library where subscribers watch the same catalog on demand.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://castaistars.com/#website"
+      },
+      "primaryImageOfPage": "https://castaistars.com/castaistars.png",
+      "relatedLink": [
+        "https://aipremieres.com/channel.html?ch=cast-ai-stars",
+        "https://kinrealmpictures.com/",
+        "https://www.solomonkinllc.com/"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+    <button class="skr-burger" id="skrBurger" aria-label="Open menu" aria-expanded="false">Menu &#9776;</button>
+    <nav class="skr-mnav" id="skrMnav" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="backlot.html">Registry — The Backlot</a>
+        <a href="backlot.html">Stars — The Backlot</a>
+        <a href="works.html">Works — The Theater</a>
+        <a href="feed.html">Cast AI TV — The Video Feed</a>
+        <a href="parents.html">Parents of Record</a>
+        <a href="studio-access.html">Studio Portal</a>
+        <a href="directors.html">Directors</a>
+        <a href="studios.html">For Studios &amp; Producers</a>
+        <a href="casting.html">Casting Agencies</a>
+        <a href="inquiry.html">Talent Inquiry</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="representation.html">Representation</a>
+        <a href="onboard.html">Start Synthesis</a>
+        <a href="apply.html">Submit Talent</a>
+        <a href="creator-council.html">Creator Council</a>
+        <a href="kin-pages.html">Kin Pages</a>
+        <a href="member.html">Member Console</a>
+        <a href="profile.html">Member Profile — Sample</a>
+        <a href="character-profile.html">Character Profile — Sample</a>
+        <a href="community.html">Kin Pages — Community</a>
+        <a href="ip-vault.html">IP Vault</a>
+        <a href="licensing.html">Licensing — Shield</a>
+        <a href="compliance.html">vSSN Compliance</a>
+        <a href="voices.html">Voice Registry</a>
+        <a href="verify.html">Verify a vSSN</a>
+        <a href="invitation.html">Request Invitation</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="accounts.html">My Account</a>
+    </nav>
+    <script>
+    (function(){var b=document.getElementById('skrBurger'),m=document.getElementById('skrMnav');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
+
+
+    <nav class="fixed w-full z-[100] glass-panel" aria-label="Primary navigation">
+        <div class="max-w-7xl mx-auto px-6 h-20 lg:h-28 flex items-center justify-between">
+            <a href="index.html" aria-label="CASTAISTARS"><img src="castaistars.png" alt="CASTAISTARS" class="mega-logo"></a>
+            <div class="hidden lg:flex gap-8 text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="backlot.html" class="hover:text-white transition">Registry</a>
+                <a href="backlot.html" class="hover:text-white transition">Stars</a>
+                <a href="works.html" class="hover:text-white transition">Works</a>
+                <a href="feed.html" class="text-white transition">TV</a>
+                <a href="parents.html" class="hover:text-white transition">Parents</a>
+                <a href="directors.html" class="hover:text-white transition">Directors</a>
+                <a href="contact.html" class="hover:text-white transition">Contact</a>
+            </div>
+            <a href="invitation.html" class="hidden md:inline-block bg-cyan-500 text-black px-6 py-2 rounded-full font-black text-[9px] uppercase tracking-widest">Beta Access</a>
+        </div>
+    </nav>
+
+    <style id="cas-tv-2027-01-02">
+        /* === Cast AI TV live feed 2027-01-02: stage, now/next bar, program guide (station model) === */
+        .tv-live { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(0,229,255,0.5); color: #00e5ff; font-size: 10px; font-weight: 900; letter-spacing: 0.35em; text-transform: uppercase; padding: 10px 20px; border-radius: 100px; }
+        .tv-live .dot { width: 9px; height: 9px; border-radius: 50%; background: #00e5ff; box-shadow: 0 0 12px #00e5ff; animation: tvpulse 1.6s ease-in-out infinite; }
+        @keyframes tvpulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+        .tv-stage { position: relative; border: 1px solid rgba(0,229,255,0.35); background: #070707; border-radius: 1.5rem; overflow: hidden; }
+        .tv-stage video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+        .tv-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.1rem; padding: 2rem; background: rgba(0,0,0,0.72); }
+        .tv-start h3 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; }
+        .tv-start p { color: #9ca3af; font-size: 13px; line-height: 1.9; max-width: 34rem; }
+        .tv-start button { background: #fff; color: #000; border: 0; padding: 16px 42px; border-radius: 100px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 11px; text-transform: uppercase; letter-spacing: 0.25em; cursor: pointer; transition: 0.3s; }
+        .tv-start button:hover { background: #00e5ff; }
+        .tv-now { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; justify-content: space-between; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 1.5rem; padding: 1.8rem 2rem; margin-top: 1.5rem; }
+        .np-label { display: block; font-size: 9px; font-weight: 900; letter-spacing: 0.35em; text-transform: uppercase; color: #00e5ff; margin-bottom: 0.5rem; }
+        .np-title { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.25; }
+        .np-kind { font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #6b7280; }
+        .guide-row { display: flex; align-items: center; gap: 1.2rem; padding: 1.1rem 1.4rem; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); border-radius: 1rem; margin-bottom: 0.7rem; }
+        .guide-row .no { font-size: 11px; font-weight: 900; color: #00e5ff; letter-spacing: 0.2em; min-width: 2rem; }
+        .guide-row .gt { flex: 1; }
+        .guide-row .gt .t { font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; font-size: 0.95rem; line-height: 1.3; }
+        .guide-row .gt .k { font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #6b7280; margin-top: 0.3rem; }
+        .guide-row .dur { font-size: 11px; font-weight: 900; color: #9ca3af; letter-spacing: 0.15em; }
+        .guide-row button, .guide-row a.gbtn { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 10px 18px; border-radius: 100px; font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; cursor: pointer; transition: 0.3s; text-decoration: none; white-space: nowrap; }
+        .guide-row button:hover, .guide-row a.gbtn:hover { border-color: #00e5ff; color: #00e5ff; }
+        .guide-row.onair { border-color: rgba(0,229,255,0.55); background: rgba(0,229,255,0.05); }
+    </style>
+
+    <!-- CAST AI TV — the video home of Cast AI Stars (Jan 2, 2027).
+         Two ways to watch, on the station model: the LIVE FEED is
+         free — the network's programs in constant rotation, features
+         airing at their place in the running order — and MEMBERS
+         watch the same catalog on demand, immediately. The feed's
+         stage streams the channel films from the same files AI
+         Premieres streams; the featured character videos screen in
+         their own block below, in the running order the guide shows.
+         Nothing is listed here that does not already exist. -->
+    <section class="pt-40 pb-16 px-6 text-center">
+        <p class="text-cyan-400 tracking-[0.5em] uppercase text-[10px] mb-6">Cast AI Stars Presents</p>
+        <h1 class="font-black uppercase tracking-tighter leading-[0.85]" style="font-size:clamp(3.4rem, 11vw, 8.5rem);">Cast AI TV</h1>
+        <p class="text-white tracking-[0.45em] uppercase text-xs md:text-sm font-black mt-4">The Video Feed <span class="text-cyan-400">— Free Live Feed · Members On Demand</span></p>
+        <p class="text-gray-500 tracking-[0.3em] uppercase text-[10px] mt-6 max-w-xl mx-auto leading-loose">Cast AI TV is the video home of Cast AI Stars. The live feed is free: premieres and features air in a constant rotation, like a station. Members skip the schedule — the whole library, on demand, the moment it exists.</p>
+        <div class="mt-10 flex flex-wrap gap-4 justify-center">
+            <a href="#live" class="inline-block bg-white text-black px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Watch the Live Feed — Free</a>
+            <a href="#members" class="inline-block border border-gray-700 px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Members — Watch On Demand</a>
+        </div>
+    </section>
+
+    <section id="live" class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="flex flex-wrap items-center gap-5 mb-4">
+            <span class="tv-live"><span class="dot"></span> On Air — The Live Feed</span>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.3em]">Free for everyone · No account needed</p>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-4">The Live <span class="text-cyan-400">Feed</span></h2>
+        <p class="text-gray-400 text-sm leading-loose max-w-2xl mb-10">One press starts the feed — the channel films in constant rotation, with the featured videos of the stars in the running order below. When the last program closes, the first one opens again. The feed runs what we have now — nine programs — and grows as the portfolio builds: every new Cast AI Stars film and featured star video joins the rotation as it is released.</p>
+
+        <div class="tv-stage">
+            <video id="castTvVideo" controls playsinline preload="metadata" poster="https://aipremieres.com/assets/thumbs/cast-original-film.jpg"></video>
+            <div class="tv-start" id="castTvStart">
+                <h3>The feed is on the air.</h3>
+                <p>One press starts the program — the Cast AI Stars channel films, in rotation, exactly as the feed runs them. Free, around the clock.</p>
+                <button id="castTvStartBtn" type="button">▶ Start the Feed</button>
+            </div>
+        </div>
+
+        <div class="tv-now">
+            <div>
+                <span class="np-label">Now Playing</span>
+                <span class="np-title" id="npTitle">The Original Film — Where Cast AI Stars Began</span><br>
+                <span class="np-kind" id="npKind">Film · 2:38 · Cast AI Stars Channel</span>
+            </div>
+            <div>
+                <span class="np-label">Up Next</span>
+                <span class="np-title" id="nxTitle">Cast AI Stars — The Presenter Explains the Registry</span><br>
+                <span class="np-kind" id="nxKind">Presenter Film · 3:32 · Cast AI Stars Channel</span>
+            </div>
+        </div>
+
+        <div class="mt-14">
+            <h3 class="text-2xl font-black uppercase tracking-tighter mb-2">Program Guide</h3>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.3em] leading-loose max-w-2xl mb-8">The running order, on loop. The channel films play on the feed stage above; the featured star videos screen in their block below — jump straight to any of them. Nine programs in rotation, and the order grows with every release.</p>
+            <div id="tvGuide">
+                <div class="guide-row onair" data-film="0">
+                    <span class="no">01</span>
+                    <div class="gt"><div class="t">The Original Film — Where Cast AI Stars Began</div><div class="k">Film · Cast AI Stars Channel · On the feed stage</div></div>
+                    <span class="dur">2:38</span>
+                    <button type="button" data-jump="0">Play on the Feed</button>
+                </div>
+                <div class="guide-row">
+                    <span class="no">02</span>
+                    <div class="gt"><div class="t">Song of Desire — Official Video</div><div class="k">Music Film · 3Dayz Ahead · Featured video</div></div>
+                    <a class="gbtn" href="#feat-3dayz">Watch Below</a>
+                </div>
+                <div class="guide-row" data-film="1">
+                    <span class="no">03</span>
+                    <div class="gt"><div class="t">Cast AI Stars — The Presenter Explains the Registry</div><div class="k">Presenter Film · Cast AI Stars Channel · On the feed stage</div></div>
+                    <span class="dur">3:32</span>
+                    <button type="button" data-jump="1">Play on the Feed</button>
+                </div>
+                <div class="guide-row">
+                    <span class="no">04</span>
+                    <div class="gt"><div class="t">Eva: The Kinetic Hunger</div><div class="k">Velvet Vocabularies: Chapter 2 · Eva · Featured video</div></div>
+                    <span class="dur">6:44</span>
+                    <a class="gbtn" href="#feat-eva">Watch Below</a>
+                </div>
+                <div class="guide-row" data-film="2">
+                    <span class="no">05</span>
+                    <div class="gt"><div class="t">The Artist Interview — Why Creators Register Their Characters</div><div class="k">Interview · Cast AI Stars Channel · On the feed stage</div></div>
+                    <span class="dur">2:21</span>
+                    <button type="button" data-jump="2">Play on the Feed</button>
+                </div>
+                <div class="guide-row">
+                    <span class="no">06</span>
+                    <div class="gt"><div class="t">Hana Heat — The Birth of Cloudy</div><div class="k">Velvet Vocabularies: Chapter 7 · Hana Heat · Featured video</div></div>
+                    <span class="dur">4:41</span>
+                    <a class="gbtn" href="#feat-hana">Watch Below</a>
+                </div>
+                <div class="guide-row">
+                    <span class="no">07</span>
+                    <div class="gt"><div class="t">Lethal Ledger: The Fission of Vision — Official Teaser</div><div class="k">Teaser · KinRealm Pictures · Malachi &amp; Black Beauty · Featured video</div></div>
+                    <a class="gbtn" href="#feat-malachi">Watch Below</a>
+                </div>
+                <div class="guide-row">
+                    <span class="no">08</span>
+                    <div class="gt"><div class="t">Mr. Kenny K — The Staff of Filth</div><div class="k">Velvet Vocabularies: Chapter 8 · Mr. Kenny K · Featured video</div></div>
+                    <span class="dur">3:58</span>
+                    <a class="gbtn" href="#feat-kenny">Watch Below</a>
+                </div>
+                <div class="guide-row">
+                    <span class="no">09</span>
+                    <div class="gt"><div class="t">Prince Raz — The Album Playlist</div><div class="k">Album Playlist · Prince Raz · Featured video</div></div>
+                    <a class="gbtn" href="#feat-raz">Watch Below</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    /* Cast AI TV live feed: the three Cast AI Stars channel films in
+       constant rotation on the stage — the same files AI Premieres
+       streams for the channel (kt-data.js src values). The guide's
+       film rows jump the stage; the featured star videos hold their
+       own block below, in the running order the guide shows. */
+    (function(){
+        var FILMS = [
+            { title: "The Original Film — Where Cast AI Stars Began", kind: "Film · 2:38 · Cast AI Stars Channel",
+              src: "https://skrs-ai.github.io/castaistars/videos/cast-original-film.mp4",
+              poster: "https://aipremieres.com/assets/thumbs/cast-original-film.jpg" },
+            { title: "Cast AI Stars — The Presenter Explains the Registry", kind: "Presenter Film · 3:32 · Cast AI Stars Channel",
+              src: "https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4",
+              poster: "https://aipremieres.com/assets/thumbs/cast-presenter.jpg" },
+            { title: "The Artist Interview — Why Creators Register Their Characters", kind: "Interview · 2:21 · Cast AI Stars Channel",
+              src: "https://skrs-ai.github.io/castaistars/videos/cast-artist-interview.mp4",
+              poster: "https://aipremieres.com/assets/thumbs/cast-artist-interview.jpg" }
+        ];
+        var video = document.getElementById('castTvVideo');
+        var start = document.getElementById('castTvStart');
+        var btn = document.getElementById('castTvStartBtn');
+        var npT = document.getElementById('npTitle'), npK = document.getElementById('npKind');
+        var nxT = document.getElementById('nxTitle'), nxK = document.getElementById('nxKind');
+        var rows = document.querySelectorAll('#tvGuide .guide-row[data-film]');
+        if (!video) return;
+        var cur = 0;
+        function show(i){
+            cur = ((i % FILMS.length) + FILMS.length) % FILMS.length;
+            var f = FILMS[cur], n = FILMS[(cur + 1) % FILMS.length];
+            video.src = f.src;
+            video.poster = f.poster;
+            if (npT) npT.textContent = f.title;
+            if (npK) npK.textContent = f.kind;
+            if (nxT) nxT.textContent = n.title;
+            if (nxK) nxK.textContent = n.kind;
+            for (var r = 0; r < rows.length; r++) {
+                rows[r].classList.toggle('onair', parseInt(rows[r].getAttribute('data-film'), 10) === cur);
+            }
+        }
+        function play(i){ show(i); var p = video.play(); if (p && p.catch) p.catch(function(){}); }
+        video.addEventListener('ended', function(){ play(cur + 1); });
+        if (btn) btn.addEventListener('click', function(){
+            if (start) start.style.display = 'none';
+            play(cur);
+        });
+        var jumps = document.querySelectorAll('#tvGuide [data-jump]');
+        for (var j = 0; j < jumps.length; j++) {
+            jumps[j].addEventListener('click', function(){
+                if (start) start.style.display = 'none';
+                play(parseInt(this.getAttribute('data-jump'), 10));
+                video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        }
+        show(0);
+    })();
+    </script>
+
+    <section id="members" class="max-w-7xl mx-auto px-6 pb-6">
+        <p class="text-cyan-400 tracking-[0.5em] uppercase text-[10px] mb-4">Cast AI TV — Membership</p>
+        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-4">Members Watch It <span class="text-cyan-400">Now</span></h2>
+        <p class="text-gray-400 text-sm leading-loose max-w-2xl mb-6">On the live feed, a feature airs at its place in the rotation — you watch it when the feed reaches it. Members don't wait for the schedule: the subscription library below is the same catalog, on demand, ready the moment it exists. Join through the Cast AI Stars membership system — one account, your seat, your console.</p>
+        <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.3em] leading-loose max-w-2xl mb-8">Membership plans and pricing are set on the membership pages — choose your seat when you register. Audience accounts are free forever: follow the stars, comment, and hype — the live feed is free for everyone, always.</p>
+        <div class="flex flex-wrap gap-4 mb-4">
+            <a href="accounts.html" class="inline-block bg-white text-black px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Join — Create Your Account</a>
+            <a href="pricing.html" class="inline-block border border-gray-700 px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">See Membership &amp; Pricing</a>
+            <a href="https://aipremieres.com/channel.html?ch=cast-ai-stars" target="_blank" rel="noopener" class="inline-block border border-gray-700 px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">The Full Channel — @CastAIStars</a>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+        <h3 class="text-2xl font-black uppercase tracking-tighter mb-8">The Library — <span class="text-cyan-400">Watch Anytime</span></h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="talent-card p-6 rounded-3xl">
+                <div class="feed-frame">
+                    <iframe src="https://aipremieres.com/watch.html?v=cast-original-film&embed=1" title="The Original Film — Where Cast AI Stars Began — AI Premieres" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="status-badge mb-4">Members — On Demand</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">The Original Film — Where Cast AI Stars Began</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Film · 2:38 · Network Mirror</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">The film that started Cast AI Stars: a director hunting for his lead discovers the registry of certified AI stars. The network's original film, screening on the Cast AI Stars About page — mirrored here under the network mirroring rule.</p>
+                <div class="flex gap-3">
+                    <a href="https://aipremieres.com/watch.html?v=cast-original-film" target="_blank" rel="noopener" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Watch on AI Premieres</a>
+                    <a href="https://aipremieres.com/channel.html?ch=cast-ai-stars" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">The Channel</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl">
+                <div class="feed-frame">
+                    <iframe src="https://aipremieres.com/watch.html?v=cast-presenter&embed=1" title="Cast AI Stars — The Presenter Explains the Registry — AI Premieres" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="status-badge mb-4">Members — On Demand</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Cast AI Stars — The Presenter Explains the Registry</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Presenter Film · 3:32 · Founding Upload</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">The Cast AI Stars presenter walks the registry: how an AI character is certified, sealed, and credited — the birth record of a star.</p>
+                <div class="flex gap-3">
+                    <a href="https://aipremieres.com/watch.html?v=cast-presenter" target="_blank" rel="noopener" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Watch on AI Premieres</a>
+                    <a href="https://aipremieres.com/channel.html?ch=cast-ai-stars" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">The Channel</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl">
+                <div class="feed-frame">
+                    <iframe src="https://aipremieres.com/watch.html?v=cast-artist-interview&embed=1" title="The Artist Interview — Why Creators Register Their Characters — AI Premieres" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="status-badge mb-4">Members — On Demand</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">The Artist Interview — Why Creators Register Their Characters</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Interview · 2:21 · Founding Upload</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">An independent animator presents his character and the two years of craft behind him — and why he registered him with Cast AI Stars.</p>
+                <div class="flex gap-3">
+                    <a href="https://aipremieres.com/watch.html?v=cast-artist-interview" target="_blank" rel="noopener" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Watch on AI Premieres</a>
+                    <a href="https://aipremieres.com/channel.html?ch=cast-ai-stars" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">The Channel</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl">
+                <div class="feed-frame">
+                    <div class="poster-placeholder">
+                        <span class="fmt">Playlist — AI Premieres</span>
+                        <span class="ttl">Cast AI Stars Films</span>
+                        <span class="sub">The registry explainer · The Artist Interview · The Original Film</span>
+                    </div>
+                </div>
+                <div class="status-badge mb-4">The Collection</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Cast AI Stars Films — The Playlist</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Playlist · 3 Films · AI Premieres</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">Films from Cast AI Stars, the certified AI character registry — the registry explainer, the Artist Interview, and the Original Film where it all began, gathered in one playlist on AI Premieres.</p>
+                <div class="flex gap-3">
+                    <a href="https://aipremieres.com/channel.html?ch=cast-ai-stars" target="_blank" rel="noopener" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Open the Channel</a>
+                    <a href="works.html" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">The Works</a>
+                </div>
+            </div>
+
+        </div>
+        <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.3em] leading-loose max-w-2xl mt-10">The featured character videos below are in the library too — members reach every one of them from this page, anytime, alongside the stars' registry pages.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-6">
+        <p class="text-cyan-400 tracking-[0.5em] uppercase text-[10px] mb-4">From The Registry Pages</p>
+        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-4">Featured <span class="text-cyan-400">Character Videos</span></h2>
+        <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.3em] leading-loose max-w-2xl">The featured video of each star, exactly as it screens on their own registry page — credited to the character, and linked back to their page. These are programs 02, 04, 06, 07, 08 and 09 in the live feed's running order.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="talent-card p-6 rounded-3xl" id="feat-3dayz">
+                <div class="feed-frame">
+                    <iframe src="https://www.youtube.com/embed/VrTZrCbfmkU" title="Song of Desire — Official Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="status-badge mb-4">Featured Character Video</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Song of Desire — Official Video</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Music Film · 3Dayz Ahead</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">The official video from 3Dayz Ahead — the band's featured film, as carried on their registry page.</p>
+                <div class="flex gap-3">
+                    <a href="character-3dayz-ahead.html" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Character Page</a>
+                    <a href="https://www.youtube.com/watch?v=VrTZrCbfmkU" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Watch on YouTube</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl" id="feat-eva">
+                <div class="feed-frame">
+                    <iframe src="https://www.youtube.com/embed/r_wvT_COVb8" title="Eva: The Kinetic Hunger — Velvet Vocabularies: Chapter 2" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="status-badge mb-4">Featured Character Video</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Eva: The Kinetic Hunger</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Velvet Vocabularies: Chapter 2 · Filthy Seduction · 6:44</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">Eva's featured video — Chapter 2 of Velvet Vocabularies, as it screens on her registry page.</p>
+                <div class="flex gap-3">
+                    <a href="character-eva.html" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Character Page</a>
+                    <a href="https://www.youtube.com/watch?v=r_wvT_COVb8" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Watch on YouTube</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl" id="feat-hana">
+                <div class="feed-frame">
+                    <iframe src="https://www.youtube.com/embed/4qQVsl51CyQ" title="Hana Heat — The Birth of Cloudy — Velvet Vocabularies: Chapter 7" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="status-badge mb-4">Featured Character Video</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Hana Heat — The Birth of Cloudy</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Velvet Vocabularies: Chapter 7 · Filthy Seduction · 4:41</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">Hana Heat's featured video — Chapter 7 of Velvet Vocabularies, as it screens on her registry page.</p>
+                <div class="flex gap-3">
+                    <a href="character-hana-heat.html" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Character Page</a>
+                    <a href="https://www.youtube.com/watch?v=4qQVsl51CyQ" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Watch on YouTube</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl" id="feat-kenny">
+                <div class="feed-frame">
+                    <iframe src="https://www.youtube.com/embed/YC61ZA99wLQ" title="Mr. Kenny K — The Staff of Filth — Velvet Vocabularies: Chapter 8" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="status-badge mb-4">Featured Character Video</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Mr. Kenny K — The Staff of Filth</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Velvet Vocabularies: Chapter 8 · Filthy Seduction · 3:58</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">Mr. Kenny K's featured video — Chapter 8 of Velvet Vocabularies, as it screens on his registry page.</p>
+                <div class="flex gap-3">
+                    <a href="character-mr-kenny-k.html" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Character Page</a>
+                    <a href="https://www.youtube.com/watch?v=YC61ZA99wLQ" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Watch on YouTube</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl" id="feat-raz">
+                <div class="feed-frame">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=OLAK5uy_mKrd1GN8ZuijvUNfOk8qj1ubrzh80Rl-E" title="Prince Raz — YouTube Album Playlist" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="status-badge mb-4">Featured Character Video</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Prince Raz — The Album Playlist</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Album Playlist · Prince Raz</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">Prince Raz's album playlist, featured on his registry page — the record, playing in full.</p>
+                <div class="flex gap-3">
+                    <a href="character-prince-raz.html" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Character Page</a>
+                    <a href="https://www.youtube.com/playlist?list=OLAK5uy_mKrd1GN8ZuijvUNfOk8qj1ubrzh80Rl-E" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">Open the Playlist</a>
+                </div>
+            </div>
+
+            <div class="talent-card p-6 rounded-3xl" id="feat-malachi">
+                <div class="feed-frame">
+                    <video controls preload="none" poster="https://kinrealmpictures.com/lethalledgertfov.png" src="https://www.kinrealmpictures.com/videos/lethal-ledger-teaser.mp4"></video>
+                </div>
+                <div class="status-badge mb-4">Featured Character Video</div>
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-1 text-white">Lethal Ledger: The Fission of Vision — Official Teaser</h3>
+                <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4">Teaser · KinRealm Pictures · Malachi &amp; Black Beauty</p>
+                <p class="text-gray-400 text-xs leading-relaxed mb-6">The official theatrical teaser for the KinRealm Pictures treatment hosted by Malachi &amp; Black Beauty — their featured video, as it screens on their registry page.</p>
+                <div class="flex gap-3">
+                    <a href="character-malachi-black-beauty.html" class="flex-1 bg-white text-black text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition">Character Page</a>
+                    <a href="https://kinrealmpictures.com/16-lethal-ledger.html" target="_blank" rel="noopener" class="flex-1 border border-gray-800 text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:border-cyan-400 transition">The Treatment</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-24 text-center">
+        <p class="text-gray-500 text-xs leading-loose max-w-2xl mx-auto">Looking for the certified works themselves? They live in <a href="works.html" style="color:#00e5ff;">The Works</a>. Looking for the stars? They live on <a href="backlot.html" style="color:#00e5ff;">The Backlot</a>. And the whole channel screens on <a href="https://aipremieres.com/channel.html?ch=cast-ai-stars" target="_blank" rel="noopener" style="color:#00e5ff;">AI Premieres — @CastAIStars</a>.</p>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 text-center">
+        <a href="https://brneo059.wixsite.com/solomon-kin-records" target="_blank" class="inline-block mb-10 text-[12px] font-black uppercase tracking-[0.4em] text-cyan-400 hover:text-white transition underline">Visit Solomon Kin Records Main Website</a>
+        <p class="text-[9px] font-black uppercase tracking-[1em] text-gray-700">CASTAISTARS &bull; Solomon Kin Records LLC</p>
+    <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
+    <p>Movie treatments: <a href="https://kinrealmpictures.com">KinRealm Pictures — The Ledger of Visions</a></p>
+    <p>Business directory: <a href="https://kinyellow.com">Kin Yellow — Tri-State Minority Yellow Pages, digital edition</a></p>
+</footer>
+
+<!-- ============================================================
+     KIN YELLOW OSCILLATING AD UNIT — drop-in snippet
+     Replaces the static SK-NETWORK-BAND block at the same footer
+     position. One advertiser at a time: logo + name lockup beside
+     a 10–15s video spot (or the animated logo-card fallback),
+     rotating in random order. See INTEGRATION-NOTES.md.
+     ============================================================ -->
+<link rel="stylesheet" href="/adband/adband.css">
+<aside class="kyad" aria-label="Advertisement — The Solomon Kin Network, powered by Kin Yellow">
+  <span class="kyad-adlabel">Advertisement</span>
+  <div class="kyad-head"><span class="kyad-rule"></span><p class="kyad-signame">The Solomon Kin Network</p><span class="kyad-rule"></span></div>
+  <p class="kyad-sub">One family of brands — now showing</p>
+  <div class="kyad-stage">
+    <a class="kyad-lockup" href="#" aria-label="">
+      <span class="kyad-group"></span>
+      <span class="kyad-logo"><img src="" alt=""></span>
+      <span class="kyad-name"></span>
+    </a>
+    <div class="kyad-media"></div>
+  </div>
+  <p class="kyad-tag"></p>
+  <div class="kyad-progress" aria-hidden="true"><i></i></div>
+  <div class="kyad-ky">
+    <a class="kyad-ky-brand" href="https://kinyellow.com/" aria-label="Kin Yellow">
+      <span class="kyad-ky-chip"><img src="" alt="Kin Yellow logo"></span>
+      <span class="kyad-ky-powered">Powered by <strong>Kin Yellow</strong></span>
+    </a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/advertise">Advertise with Kin Yellow — Register your business</a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/kinos-intake?type=registry">Register your business with Kin Yellow</a>
+  </div>
+</aside>
+<script>
+  window.KYAD = {
+    assetBase: "/",
+    spotBase: null,
+    logoOverrides: {"harborlink-partners": "harborlink-logo.png", "kinrealm-pictures": "kinrealm-logo.svg", "realai-machines": "aim-logo.png", "realaiid": "realaiid-logo.png", "skr-media-group": "records-logo-light.png", "solomon-kin-llc": "llc-seal-light.png"},
+    kyLogo: "kinyellow-logo.svg"
+  };
+</script>
+<script src="/adband/ads-playlist.js"></script>
+<script src="/adband/adband.js"></script>
+<!-- /KIN YELLOW OSCILLATING AD UNIT -->
+</body>
+</html>
