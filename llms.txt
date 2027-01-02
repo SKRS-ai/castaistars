@@ -6,24 +6,25 @@ The movie treatments that feature registered characters are held by KinRealm Pic
 
 ## Registered Characters
 
-- 3dayz Ahead — AI music collective — RDA Disruption — https://castaistars.com/character-3dayz-ahead.html
-- Cypher Grey — Piano player — RDA Disruption — https://castaistars.com/character-cypher-grey.html
-- Dante Vex — Lead vocalist — RDA Disruption — https://castaistars.com/character-dante-vex.html
-- Echo Grey — Lead guitarist — RDA Disruption — https://castaistars.com/character-echo-grey.html
-- Echo Synth — Synthetic music talent — futuristic and goth projects — https://castaistars.com/character-echo-synth.html
-- Eva — The Hunter — Filth Factor — https://castaistars.com/character-eva.html
-- Hana Heat — AI performer — Filth Factor — https://castaistars.com/character-hana-heat.html
-- Kaelen Vane — Digital human performer — cinematic and editorial — https://castaistars.com/character-kaelen-vane.html
-- M3 — DJ and synth lead — electronic scores and sound design — https://castaistars.com/character-m3.html
 - Malachi & Black Beauty — Anthology hosts of Lethal Ledger — https://castaistars.com/character-malachi-black-beauty.html
-- Mr. Kenny K — Captain — Staff of Filth — https://castaistars.com/character-mr-kenny-k.html
-- Prince Raz — Afrobeat and dancehall artist — The Island King — https://castaistars.com/character-prince-raz.html
 - Sloane Richter — Registered AI character — https://castaistars.com/character-sloane-richter.html
+- Cypher Grey — Piano player — RDA Disruption — https://castaistars.com/character-cypher-grey.html
+- Echo Grey — Lead guitarist — RDA Disruption — https://castaistars.com/character-echo-grey.html
+- Mr. Kenny K — Captain — Staff of Filth — https://castaistars.com/character-mr-kenny-k.html
+- Hana Heat — AI performer — Filth Factor — https://castaistars.com/character-hana-heat.html
+- Eva — The Hunter — Filth Factor — https://castaistars.com/character-eva.html
+- Dante Vex — Lead vocalist — RDA Disruption — https://castaistars.com/character-dante-vex.html
+- Echo Synth — Synthetic music talent — futuristic and goth projects — https://castaistars.com/character-echo-synth.html
+- Kaelen Vane — Digital human performer — cinematic and editorial — https://castaistars.com/character-kaelen-vane.html
 - Vester Neo — Electronic identity and indie DJ — https://castaistars.com/character-vester-neo.html
+- Prince Raz — Afrobeat and dancehall artist — The Island King — https://castaistars.com/character-prince-raz.html
 - Yungbro — Recording artist — SKRMG — https://castaistars.com/character-yungbro.html
+- 3dayz Ahead — AI music collective — RDA Disruption — https://castaistars.com/character-3dayz-ahead.html
+- M3 — DJ and synth lead — electronic scores and sound design — https://castaistars.com/character-m3.html
 
 ## Key Pages
 
+- About Cast AI Stars: https://castaistars.com/about.html
 - The Backlot Registry: https://castaistars.com/backlot.html
 - Kin Pages Directory: https://castaistars.com/kin-pages.html
 - Voice Registry: https://castaistars.com/voices.html
